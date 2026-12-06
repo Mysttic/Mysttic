@@ -5,72 +5,141 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MystticRock, learn guitar and bass on the real instrument</title>
 <meta name="description" content="A free rhythm game for a real guitar or bass. Notes fly down a 3D neck in time with the music, and the game listens to your instrument and scores every note, chord and technique. For Windows, in English and Polish.">
+<link rel="canonical" href="https://programistticsolutions.com/mystticrock/">
+<link rel="alternate" hreflang="en" href="https://programistticsolutions.com/mystticrock/">
+<link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/mystticrock/">
+<link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/mystticrock/">
+<script src="../assets/lang.js"></script>
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProgramistticSolutions">
+<meta property="og:title" content="MystticRock: learn guitar and bass on the real instrument">
+<meta property="og:description" content="A free rhythm game for a real guitar or bass. It listens to your instrument and scores every note, chord and technique. For Windows.">
+<meta property="og:url" content="https://programistticsolutions.com/mystticrock/">
+<meta property="og:image" content="https://programistticsolutions.com/mystticrock/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MystticRock: a song on string lanes, with notes travelling along the strings to the play line">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css">
-<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["VideoGame", "SoftwareApplication"],
+      "@id": "https://programistticsolutions.com/mystticrock/#game",
+      "name": "MystticRock",
+      "url": "https://programistticsolutions.com/mystticrock/",
+      "description": "A free rhythm game for a real guitar or bass. Notes fly down a 3D neck in time with the music, and the game listens to your instrument and scores every note, chord and technique.",
+      "image": "https://programistticsolutions.com/mystticrock/img/game.jpg",
+      "screenshot": [
+        "https://programistticsolutions.com/mystticrock/img/neck.jpg",
+        "https://programistticsolutions.com/mystticrock/img/tablature.jpg",
+        "https://programistticsolutions.com/mystticrock/img/library.jpg"
+      ],
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "gamePlatform": "PC",
+      "genre": "Rhythm game",
+      "inLanguage": ["en", "pl"],
+      "installUrl": "https://apps.microsoft.com/detail/9N5F6B6KSSC8",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ProgramistticSolutions",
+        "url": "https://programistticsolutions.com/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "MystticRock: one minute of the game",
+      "description": "The library, a song on the 3D neck, on string lanes and as tablature, the score after the song, a loop, the tuner, the metronome and your instruments.",
+      "thumbnailUrl": "https://programistticsolutions.com/mystticrock/img/demo-poster.jpg",
+      "contentUrl": "https://programistticsolutions.com/mystticrock/img/mystticrock-demo.mp4",
+      "uploadDate": "2026-11-25T00:00:00+01:00",
+      "duration": "PT1M"
+    }
+  ]
+}
+</script>
 </head>
-<body>
+<body data-scene="start">
+<a class="skip" href="#main">Skip to the content</a>
+<div class="stage" aria-hidden="true"></div>
 
-<header class="top">
-  <div class="wrap">
-    <img src="img/icon.svg" alt="" loading="lazy" decoding="async">
-    <b>MystticRock</b>
-    <nav>
-      <a href="#download">Download</a>
-      <a href="#features">Features</a>
-      <a href="#videos">Videos</a>
-      <a href="../">Other projects</a>
-      <button class="theme" type="button" data-theme-toggle hidden></button>
+<header class="hud">
+  <a class="brand" href="#top">
+    <img src="img/icon.svg" alt="" width="30" height="30">
+    <span>MystticRock</span>
+  </a>
+  <div class="track">
+    <nav class="bar" aria-label="Page sections">
+      <a href="#top"><span>Start</span></a>
+      <a href="#features"><span>What it does</span></a>
+      <a href="#videos"><span>How it looks</span></a>
+      <a href="#download"><span>Get it</span></a>
+      <a href="#privacy"><span>Good to know</span></a>
     </nav>
+    <span class="tick" aria-hidden="true"></span>
+    <p class="now" aria-hidden="true"></p>
+  </div>
+  <div class="langs">
+    <a href="./" hreflang="en" lang="en" data-lang="en" aria-current="true" aria-label="English">EN</a>
+    <a href="../pl/mystticrock/" hreflang="pl" lang="pl" data-lang="pl" aria-label="Polski">PL</a>
   </div>
 </header>
 
-<div class="hero wrap">
-  <h1>Learn guitar and bass<br>on the real instrument</h1>
-  <p class="lead">
-    Plug in your guitar and the notes come at you in time with the music: on
-    string lanes, on a 3D neck or as tablature. The game listens to every
-    string and scores each note, chord and technique as you play.
-  </p>
-  <p class="claim">Free, for Windows. The game speaks English and Polish.</p>
-  <img class="banner" src="img/game.jpg" alt="MystticRock in a song on string lanes: notes travel along the strings to the play line, with the score and the song's sections at the top">
-</div>
+<main id="main">
 
-<div class="downloads wrap" id="download">
-  <h2>Download</h2>
-
-  <div class="tiles">
-    <div class="tile">
-      <h3>Windows</h3>
-      <p class="what">
-        Install it from the Microsoft Store. Updates come from the store, like
-        any other app's. For now the store offers it in Poland only.
-      </p>
-      <a class="button" href="https://apps.microsoft.com/detail/9N5F6B6KSSC8">Open in Microsoft Store</a>
-      <span class="size">Free</span>
-    </div>
-  </div>
-
-  <p class="note">
-    Needs Windows 10 or 11 (64-bit) and a way to get the guitar into the
-    computer: any audio interface or a USB guitar cable. On the first start
-    Setup walks you through the input, your instrument, tuning and latency;
-    the video below shows every step.
-  </p>
-</div>
-
-<section class="band">
+<section class="scene hero" id="top" data-scene="start">
   <div class="wrap">
-    <h2 id="features">What it does</h2>
+    <h1>Learn guitar and bass on the real instrument</h1>
+    <p class="lead">
+      Plug in your guitar and the notes come at you in time with the music: on
+      string lanes, on a 3D neck or as tablature. The game listens to every
+      string and scores each note, chord and technique as you play.
+    </p>
+    <div class="cta">
+      <a class="button" href="https://apps.microsoft.com/detail/9N5F6B6KSSC8">Open in Microsoft Store</a>
+      <p class="claim">Free, for Windows. The game speaks English and Polish.</p>
+    </div>
+    <figure class="screen">
+      <video id="demo" muted loop playsinline controls preload="metadata" width="1280" height="720"
+        poster="img/demo-poster.jpg" aria-describedby="demo-caption">
+        <source src="img/mystticrock-demo.mp4" type="video/mp4">
+      </video>
+      <figcaption id="demo-caption">
+        One minute of the game: the library, a song in time with the music on
+        the 3D neck, on string lanes and as tablature, the score after the song,
+        a loop, the tuner, the metronome and your instruments. The video has
+        music; turn the sound on in the controls.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="scene what" id="features" data-scene="features">
+  <div class="wrap">
+    <h2>What it does</h2>
     <p class="intro">
       The rhythm game you know from Rocksmith, written from scratch: your own
       instrument, live scoring and songs you bring yourself.
     </p>
+  </div>
 
-    <div class="features">
-      <div class="feature">
+  <div class="lanes">
+    <ul class="strings">
+      <li class="string" style="--c: #fe2b31">
+        <span class="name" aria-hidden="true">E</span>
+        <span class="wire" aria-hidden="true"></span>
+        <span class="note" aria-hidden="true">3</span>
+        <span class="chordname" aria-hidden="true">G</span>
         <h3>Notes on a 3D neck</h3>
         <p>
           Notes, chords and techniques fly toward you on a neck like on stage,
@@ -78,127 +147,168 @@
           and the same song moves to string lanes or turns into tablature with
           its rhythm.
         </p>
-      </div>
-      <div class="feature">
+      </li>
+      <li class="string" style="--c: #fcd706">
+        <span class="name" aria-hidden="true">A</span>
+        <span class="wire" aria-hidden="true"></span>
+        <span class="note" aria-hidden="true">2</span>
         <h3>It listens to your playing</h3>
         <p>
           Pitch, chords and techniques are scored live: slides, bends, mutes,
           harmonics, tremolo and legato. Three judging levels, then stars, how
           steady your timing was and your records.
         </p>
-      </div>
-      <div class="feature">
+      </li>
+      <li class="string" style="--c: #2191fb">
+        <span class="name" aria-hidden="true">D</span>
+        <span class="wire" aria-hidden="true"></span>
+        <span class="note" aria-hidden="true">0</span>
         <h3>Any guitar input, low latency</h3>
         <p>
           The Rocksmith Real Tone cable is found by itself, or use any audio
           interface. WASAPI exclusive gets to about 16 ms from the string to
           your headphones.
         </p>
-      </div>
-      <div class="feature">
+      </li>
+      <li class="string" style="--c: #fc8b09">
+        <span class="name" aria-hidden="true">G</span>
+        <span class="wire" aria-hidden="true"></span>
+        <span class="note" aria-hidden="true">0</span>
         <h3>Amps and effects</h3>
         <p>
           Neural Amp Modeler profiles and cabinets, pedals with knobs, four
           slots under the keys 1 to 4, and a tone that follows the song when
           its pack has one.
         </p>
-      </div>
-      <div class="feature">
+      </li>
+      <li class="string" style="--c: #22cc44">
+        <span class="name" aria-hidden="true">B</span>
+        <span class="wire" aria-hidden="true"></span>
+        <span class="note" aria-hidden="true">0</span>
         <h3>Your songs from Guitar Pro</h3>
         <p>
           GP3 to GP8 files become playable songs, with the backing played from
           the notes, your own recording matched to the notes, or a YouTube
           video playing next to the neck.
         </p>
-      </div>
-      <div class="feature">
+      </li>
+      <li class="string" style="--c: #bf46fa">
+        <span class="name" aria-hidden="true">e</span>
+        <span class="wire" aria-hidden="true"></span>
+        <span class="note" aria-hidden="true">3</span>
         <h3>Guitar or bass, any tuning</h3>
         <p>
           From 4 to 8 strings, any tuning, left or right hand. The library
           tells you which songs fit your instrument and which need retuning.
         </p>
-      </div>
-    </div>
-
-    <p class="note">
-      <b>Ten songs and fifteen exercises come with the game</b>, all written
-      for it: a first riff, a techniques workout, punk, rock and roll, heavy
-      metal, power metal, classic rock, a ballad, Beethoven's Ode to Joy and a
-      riff played over a YouTube video, and exercises for guitar and bass from
-      chromatic warm-ups to pentatonic positions. Songs are open
-      <code>.feedpak</code> packages: drop one on the library and it is in.
+      </li>
+    </ul>
+    <p class="heard">
+      Read down the play line: 3, 2, 0, 0, 0, 3. That is a G chord, and the
+      game scores it as you play it.
     </p>
   </div>
-</section>
 
-<section class="wrap">
-  <h2 id="videos">How it looks</h2>
-  <p class="intro">Recorded straight from the game, without any staging.</p>
-  <figure class="shot-wide demo">
-    <video id="demo" muted loop playsinline controls preload="metadata"
-      poster="img/demo-poster.jpg" aria-describedby="demo-caption">
-      <source src="img/mystticrock-demo.mp4" type="video/mp4">
-    </video>
-    <figcaption id="demo-caption">
-      One minute of the game: the library, a song in time with the music on
-      the 3D neck, on string lanes and as tablature, the score after the song,
-      a loop, the tuner, the metronome and your instruments. The video has
-      music; turn the sound on in the controls.
-    </figcaption>
-  </figure>
-  <figure class="shot-wide">
-    <video muted playsinline controls preload="metadata"
-      poster="img/setup-poster.jpg" aria-describedby="setup-caption">
-      <source src="img/mystticrock-setup.mp4" type="video/mp4">
-    </video>
-    <figcaption id="setup-caption">
-      Setup on the first start, step by step: choose the guitar input and test
-      the headphones, describe your instrument, play the open low string, tune
-      string by string, measure the latency, balance the guitar against the
-      music and start playing.
-    </figcaption>
-  </figure>
-  <div class="shots two">
-    <figure>
-      <img src="img/tablature.jpg" alt="A song shown as tablature with its rhythm and a small neck underneath" loading="lazy" decoding="async">
-      <figcaption>The same song as tablature</figcaption>
-    </figure>
-    <figure>
-      <img src="img/library.jpg" alt="The library with the songs that come with the game and the selected song's details" loading="lazy" decoding="async">
-      <figcaption>The library: ten songs and fifteen exercises</figcaption>
-    </figure>
-    <figure>
-      <img src="img/result.jpg" alt="The score after an exercise: accuracy, stars, points, the longest streak, timing and each part" loading="lazy" decoding="async">
-      <figcaption>After every song: accuracy, stars and each part</figcaption>
-    </figure>
-    <figure>
-      <img src="img/neck.jpg" alt="A song on the 3D neck: chords fly toward the strings, with the score and the song's sections at the top" loading="lazy" decoding="async">
-      <figcaption>Notes and chords on the 3D neck</figcaption>
-    </figure>
-    <figure>
-      <img src="img/loop.jpg" alt="The loop panel in the pause: the song's parts, the chosen part and the automatic tempo switch" loading="lazy" decoding="async">
-      <figcaption>A loop of any part of the song</figcaption>
-    </figure>
-    <figure>
-      <img src="img/tuner.jpg" alt="The tuner showing the A string 16 cents sharp" loading="lazy" decoding="async">
-      <figcaption>The tuner, string by string</figcaption>
-    </figure>
-    <figure>
-      <img src="img/metronome.jpg" alt="The metronome at 100 beats per minute with time signatures, accent, rhythm pattern and volume" loading="lazy" decoding="async">
-      <figcaption>The metronome with time signatures and patterns</figcaption>
-    </figure>
-    <figure>
-      <img src="img/setup.jpg" alt="Setup's tuning step with every string in tune" loading="lazy" decoding="async">
-      <figcaption>Setup: tuning</figcaption>
+  <div class="wrap songs">
+    <div>
+      <h3>Ten songs and fifteen exercises come with the game</h3>
+      <p>
+        All written for it: a first riff, a techniques workout, punk, rock and
+        roll, heavy metal, power metal, classic rock, a ballad, Beethoven's Ode
+        to Joy and a riff played over a YouTube video, and exercises for guitar
+        and bass from chromatic warm-ups to pentatonic positions. Songs are
+        open <code>.feedpak</code> packages: drop one on the library and it is
+        in.
+      </p>
+    </div>
+    <figure class="shot">
+      <img src="img/library.jpg" width="1280" height="720" alt="The library with the songs that come with the game and the selected song's details" loading="lazy" decoding="async">
+      <figcaption>The library, with the selected song's details</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="band">
+<section class="scene looks" id="videos" data-scene="videos">
   <div class="wrap">
-    <h2 id="privacy">Good to know</h2>
-    <div class="features">
-      <div class="feature">
+    <h2>How it looks</h2>
+    <p class="intro">Recorded straight from the game, without any staging.</p>
+    <div class="shots">
+      <figure class="shot wide">
+        <img src="img/neck.jpg" width="1280" height="720" alt="A song on the 3D neck: chords fly toward the strings, with the score and the song's sections at the top" loading="lazy" decoding="async">
+        <figcaption>Notes and chords on the 3D neck</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/tablature.jpg" width="1280" height="720" alt="A song shown as tablature with its rhythm and a small neck underneath" loading="lazy" decoding="async">
+        <figcaption>The same song as tablature</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/result.jpg" width="1280" height="720" alt="The score after an exercise: accuracy, stars, points, the longest streak, timing and each part" loading="lazy" decoding="async">
+        <figcaption>After every song: accuracy, stars and each part</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/loop.jpg" width="1280" height="720" alt="The loop panel in the pause: the song's parts, the chosen part and the automatic tempo switch" loading="lazy" decoding="async">
+        <figcaption>A loop of any part of the song</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/tuner.jpg" width="1280" height="720" alt="The tuner showing the A string 16 cents sharp" loading="lazy" decoding="async">
+        <figcaption>The tuner, string by string</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/metronome.jpg" width="1280" height="720" alt="The metronome at 100 beats per minute with time signatures, accent, rhythm pattern and volume" loading="lazy" decoding="async">
+        <figcaption>The metronome with time signatures and patterns</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/setup.jpg" width="1280" height="720" alt="Setup's tuning step with every string in tune" loading="lazy" decoding="async">
+        <figcaption>Setup: tuning</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="scene get" id="download" data-scene="download">
+  <div class="wrap">
+    <h2>Get MystticRock</h2>
+    <div class="getgrid">
+      <div class="store">
+        <p class="price">Free</p>
+        <a class="button" href="https://apps.microsoft.com/detail/9N5F6B6KSSC8">Open in Microsoft Store</a>
+        <p>
+          Install it from the Microsoft Store. Updates come from the store, like
+          any other app's. For now the store offers it in Poland only.
+        </p>
+      </div>
+      <div class="needs">
+        <h3>What you need</h3>
+        <ul>
+          <li>Windows 10 or 11, 64-bit</li>
+          <li>A way to get the guitar into the computer: any audio interface or a USB guitar cable</li>
+        </ul>
+        <p>
+          On the first start Setup walks you through the input, your
+          instrument, tuning and latency. The video below shows every step.
+        </p>
+      </div>
+    </div>
+    <figure class="screen">
+      <video muted playsinline controls preload="metadata" width="1280" height="720"
+        poster="img/setup-poster.jpg" aria-describedby="setup-caption">
+        <source src="img/mystticrock-setup.mp4" type="video/mp4">
+      </video>
+      <figcaption id="setup-caption">
+        Setup on the first start, step by step: choose the guitar input and test
+        the headphones, describe your instrument, play the open low string, tune
+        string by string, measure the latency, balance the guitar against the
+        music and start playing.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="scene good" id="privacy" data-scene="privacy">
+  <div class="wrap">
+    <h2>Good to know</h2>
+    <div class="know">
+      <div>
         <h3>Nothing to sign up for</h3>
         <p>
           No account, no telemetry, no ads. The game goes online only for
@@ -207,7 +317,7 @@
           the <a href="privacy.html">privacy policy</a>.
         </p>
       </div>
-      <div class="feature">
+      <div>
         <h3>Your data stays yours</h3>
         <p>
           Settings, calibration and records stay on your computer and survive
@@ -216,7 +326,7 @@
           uninstall the game.
         </p>
       </div>
-      <div class="feature">
+      <div>
         <h3>Songs you own</h3>
         <p>
           The game brings no commercial music. What you import from Guitar Pro,
@@ -224,27 +334,33 @@
         </p>
       </div>
     </div>
+    <div class="reach">
+      <p>
+        MystticRock is free. If you want to support the work on it, you can on
+        <a href="https://www.buymeacoffee.com/mysttic">Buy Me a Coffee</a>.
+      </p>
+      <p>
+        Something broke, or something is missing? Write to
+        <a href="mailto:contact@programistticsolutions.com">contact@programistticsolutions.com</a>.
+        It reaches me directly.
+      </p>
+    </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
     <span>© 2026 Mysttic, free game</span>
     <a href="terms.html">Terms of use</a>
     <a href="privacy.html">Privacy policy</a>
-    <span>Needs Windows 10 or 11, 64-bit</span>
-    <a href="../">More projects by Mysttic</a>
+    <a href="../">More from ProgramistticSolutions</a>
+    <span>This page counts visits without cookies.</span>
   </div>
 </footer>
 
-<script>
-// The demo plays by itself unless the system asks for less motion; the
-// controls are there either way.
-const demo = document.getElementById('demo');
-if (demo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  demo.autoplay = true;
-  demo.play().catch(() => {});
-}
-</script>
+<script src="page.js"></script>
+<script src="../assets/visits.js" defer></script>
 </body>
 </html>
