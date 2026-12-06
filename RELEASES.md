@@ -606,8 +606,12 @@ An entry in `apps.json`:
 
 The version and its day come from the first of those three that has them.
 The store goes first because it says what people can install today and on
-which day that became true. Two things about the stores:
+which day that became true. Three things about the stores:
 
+- Google Play and the Chrome Web Store word the day of an update in the time
+  zone they guess for the request, so a run on GitHub can read the day before
+  the one a run in Poland reads. The generator takes the moment itself from
+  the listing's data: every day on the tiles is a UTC day.
 - Google Play answers only for a public listing. An app in a closed test is a
   404 to the generator, so until the test ends its tile shows what the file
   says.

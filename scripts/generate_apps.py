@@ -86,6 +86,22 @@ def day(written, shape):
         return None
 
 
+def update_day(worded, moments):
+    """The day of a listing's last update, in UTC like every other source.
+
+    A store words that moment as a day in the time zone it guesses for the
+    request, so a run in the United States can read the day before the one a
+    run in Europe reads. The page's data also holds the moment itself, in
+    seconds: it is taken when it lies within a day of the worded one, which
+    tells it from any other number of the same shape.
+    """
+    for seconds in moments:
+        exact = dt.datetime.fromtimestamp(int(seconds), dt.timezone.utc).date()
+        if worded and abs((exact - worded).days) <= 1:
+            return exact
+    return worded
+
+
 def google_play(package):
     """(version, day) from a listing on Google Play, or None.
 
@@ -102,8 +118,14 @@ def google_play(package):
     if not version:
         return None
     updated = re.search(r">Updated on</div>\s*<div[^>]*>([^<]+)<", page)
+    if not updated:
+        return version.group(1), None
+    # In the data the worded day comes with its moment:
+    # [["Dec 4, 2026",[1796413676,140000000]]].
+    shown = re.escape(updated.group(1))
+    moments = re.findall(r'"%s",\[(\d{10}),\d+\]' % shown, page)
     return (version.group(1),
-            day(updated.group(1), "%b %d, %Y") if updated else None)
+            update_day(day(updated.group(1), "%b %d, %Y"), moments))
 
 
 def microsoft_store(product):
@@ -143,8 +165,11 @@ def chrome_web_store(extension):
     page = fetch_text("https://chromewebstore.google.com/detail/%s?hl=en"
                       % extension) or ""
     updated = re.search(r">Updated</div>\s*<div[^>]*>([^<]+)<", page)
+    # In the data the moment stands right in front of the manifest:
+    # [1795578159,963935000],"{\n\"update_url\":
     return (version.group(1),
-            day(updated.group(1), "%B %d, %Y") if updated else None)
+            update_day(day(updated.group(1), "%B %d, %Y") if updated else None,
+                       re.findall(r'\[(\d{10}),\d+\],"\{', page)))
 
 
 STORES = (("play", "Google Play", google_play),
