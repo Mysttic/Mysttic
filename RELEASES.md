@@ -220,7 +220,7 @@ installed, so it only changes together with a release that reads the new name.
 ```
 Chatt 0.6.2
 
-https://mysttic.github.io/Mysttic/chatt/
+https://programistticsolutions.com/chatt/
 ```
 
 That is all. Notes generated from pull request history point into a private
@@ -308,7 +308,7 @@ equivalent job under Polish names; there is nothing to rename there.
       PROJECT: chatt
       PREFIX: chatt-v
       NAME: Chatt
-      SITE: https://mysttic.github.io/Mysttic/chatt/
+      SITE: https://programistticsolutions.com/chatt/
       VERSION: ${{ needs.version.outputs.version }}
       TAG: ${{ needs.version.outputs.tag }}
       HUB_TAG: chatt-v${{ needs.version.outputs.version }}
@@ -477,10 +477,10 @@ in its menu, as *Install app* or *Add to Home screen*; Safari on an iPhone
 under *Share*, *Add to Home Screen*. Every page links back to the project list,
 which matters there: an installed app on an iPhone has no back button.
 
-The manifest's `id` is what tells an installed app apart, so it stays
-`/Mysttic/` even if `start_url` changes one day. It is written out because a
-relative one is read against the bare `mysttic.github.io`, not against the
-manifest's own address, and would claim the whole domain.
+The manifest's `id` is what tells an installed app apart, so it stays `/`
+even if `start_url` changes one day. It was `/Mysttic/` while the site lived
+at `mysttic.github.io/Mysttic/`; the site now has its own domain,
+`programistticsolutions.com`, and owns the root.
 
 Phones read PNG, so the icons are `assets/icon.svg` exported at fixed sizes:
 
@@ -503,6 +503,81 @@ the menu offers it all the same.
 `theme.js` keeps the status bar of the installed app the colour of the page,
 in either theme and with the override, since a phone cannot read that from
 the manifest's single `theme_color`.
+
+## The address, the languages and search engines
+
+The site lives at `programistticsolutions.com`, a custom domain on GitHub
+Pages. The `CNAME` file at the root names it; GitHub writes that file when the
+domain is set in the repository's Pages settings, and deleting it takes the
+site off the domain. The DNS records are at Cloudflare, all "DNS only", so
+GitHub serves the pages and keeps the certificate. The old address still
+works: `mysttic.github.io/Mysttic/<path>` answers with a redirect to the same
+path on the domain, which is what keeps the links inside released apps and old
+posts alive. Mail to `contact@` and `kontakt@` is forwarded by Cloudflare
+Email Routing.
+
+A page can come in more than one language. English stays at the project's
+address and is what anyone gets by default; Polish sits under `/pl/<project>/`.
+MystticRock is the first: `mystticrock/index.html` and
+`pl/mystticrock/index.html`. The Polish page keeps no files of its own. It
+loads the stylesheet, the script and the pictures from the project's directory
+(`../../mystticrock/page.css`), and its Polish screenshots are in
+`mystticrock/img/pl/`, cut by `scripts/make_page_shots.py` from the game's
+store screenshots.
+
+Every version names all of them in its head, with whole addresses and itself
+included, and then loads the script that picks one:
+
+```html
+<link rel="canonical" href="https://programistticsolutions.com/mystticrock/">
+<link rel="alternate" hreflang="en" href="https://programistticsolutions.com/mystticrock/">
+<link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/mystticrock/">
+<link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/mystticrock/">
+<script src="../assets/lang.js"></script>
+```
+
+`lang.js` reads those links to learn which versions exist, so it goes after
+them, without `defer`: it has to act before the page is drawn. Its rules:
+
+- a language picked with the switch in the header wins from then on, on every
+  page that has it (the switch's links carry `data-lang`, and the choice is
+  kept in the browser);
+- with no choice made, an English page sends a reader whose browser asks for
+  another language first to that version, if the page has one;
+- nobody is ever sent away from a version they opened on purpose, so a link to
+  `/pl/mystticrock/` always shows Polish.
+
+A crawler is not moved by any of this: it asks for English on the English page
+and opens the Polish one by its own address. What tells a search engine about
+the versions is the `hreflang` links, and it shows each reader theirs.
+
+What a search engine or a link preview needs sits in the head of a product
+page: the canonical address, a description, the Open Graph tags with a
+1200x630 picture, and a JSON-LD block that says what the product is. Two files
+at the root go with it: `robots.txt`, which keeps `scripts/` and the two
+Markdown files out of search results, and `sitemap.xml`, the list of pages
+with their language versions. Both pictures and the list are written by hand
+run scripts, and what they write is committed:
+
+| Script | Writes | When to run it |
+|---|---|---|
+| `scripts/make_sitemap.py` | `sitemap.xml` | after adding a page or changing one |
+| `scripts/make_og.py` | `mystticrock/img/og.jpg`, `og-pl.jpg` | after changing the headline or the screenshot (needs Pillow and Windows fonts) |
+| `scripts/make_page_shots.py` | `mystticrock/img/pl/*.jpg` | when the game's look changes (needs Pillow and the game's repository) |
+
+The sitemap leaves out a page that carries `noindex` and a page whose
+canonical link points elsewhere, so the directories kept for old addresses
+stay out by themselves.
+
+Visits are counted by Cloudflare Web Analytics, which sets no cookies.
+`assets/visits.js` loads it, and only on the real domain, so a local preview
+counts nothing. Product pages load that script and say so in their footer.
+Privacy policies, terms and licence pages do not: they describe what the apps
+do, and none of the apps counts anything.
+
+The MystticRock page does not use `assets/style.css` and `assets/theme.js`.
+It has its own look in `mystticrock/page.css` and `mystticrock/page.js`, built
+on the game's string lanes, and it is dark only, like the game.
 
 ## Updating from inside the app
 
@@ -649,6 +724,9 @@ workflow by hand.
       `assets/style.css`, `assets/theme.js` and `assets/releases.js`, and one
       `initDownloads()` call per prefix;
 - [ ] a project card in the root `index.html`;
+- [ ] `python scripts/make_sitemap.py`, so the new page is in `sitemap.xml`;
+- [ ] for a page in two languages: the `hreflang` links and `assets/lang.js`
+      in the head of both, and the switch in the header;
 - [ ] an entry in `scripts/apps.json`, its belt picture in `assets/readme/`
       and a tile in the readme;
 - [ ] after the first release: the page shows the number and downloads the

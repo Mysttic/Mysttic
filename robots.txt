@@ -1,0 +1,8 @@
+# The pages are for everyone. The notes and scripts that keep the site running
+# are public in the repository, but they are not pages of the site.
+User-agent: *
+Disallow: /scripts/
+Disallow: /README.md
+Disallow: /RELEASES.md
+
+Sitemap: https://programistticsolutions.com/sitemap.xml
