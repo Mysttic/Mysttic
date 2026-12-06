@@ -3,6 +3,10 @@
 
 Fetches public data for a user via the GitHub GraphQL API (GITHUB_TOKEN)
 and renders light/dark variants into the output directory. Stdlib only.
+
+The readme no longer shows these cards and the workflow no longer runs this
+script. It stays because generate_drift.py and generate_apps.py import its
+helpers, and it still draws the cards when run by hand.
 """
 import argparse
 import datetime as dt

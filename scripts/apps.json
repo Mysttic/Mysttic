@@ -1,0 +1,74 @@
+[
+  {
+    "id": "chatt",
+    "name": "Chatt",
+    "icon": "chatt/img/icon.svg",
+    "shot": ["chatt/img/promo.png"],
+    "store": { "play": "com.mysttic.chatt" },
+    "releases": { "repo": "Mysttic/Chatt", "prefix": "v" },
+    "version": "1.0.2",
+    "published": "2026-12-02"
+  },
+  {
+    "id": "mysttrainings",
+    "name": "mysttrainings",
+    "icon": "mysttrainings/img/icon.svg",
+    "shot": ["mysttrainings/img/banner.png"],
+    "store": { "play": "pl.mysttic.trainings" },
+    "releases": { "repo": "Mysttic/mysttrainings", "prefix": "v" },
+    "version": "1.7.0",
+    "published": "2026-11-26"
+  },
+  {
+    "id": "mysttic-barcode-scanner",
+    "name": "mysttic-barcode-scanner",
+    "icon": "mysttic-barcode-scanner/img/icon.svg",
+    "shot": ["mysttic-barcode-scanner/img/device.jpg"],
+    "releases": { "prefix": "mysttic-barcode-scanner-v" }
+  },
+  {
+    "id": "tunnelbox",
+    "name": "Tunnelbox",
+    "icon": "tunnelbox/img/icon.svg",
+    "shot": ["tunnelbox/img/panel.png"],
+    "releases": { "repo": "Mysttic/tunnelbox", "prefix": "v" }
+  },
+  {
+    "id": "simple-rest",
+    "name": "simple-rest",
+    "icon": "simple-rest/img/icon.svg",
+    "shot": ["simple-rest/img/promo.png"],
+    "releases": { "prefix": "simple-rest-v" }
+  },
+  {
+    "id": "simple-hl7",
+    "name": "simple-hl7",
+    "icon": "simple-hl7/img/icon.svg",
+    "shot": ["simple-hl7/img/promo.png"],
+    "releases": { "prefix": "simple-hl7-v" }
+  },
+  {
+    "id": "mystticrock",
+    "name": "MystticRock",
+    "icon": "mystticrock/img/icon.svg",
+    "shot": ["mystticrock/img/neck.jpg"],
+    "store": { "microsoft": "9N5F6B6KSSC8" },
+    "releases": { "repo": "Mysttic/MystticRock", "prefix": "v" },
+    "version": "1.0.1",
+    "published": "2026-11-25"
+  },
+  {
+    "id": "save-link-to-notion",
+    "name": "Save Link to Notion",
+    "icon": "save-link-to-notion/img/icon.png",
+    "shot": [
+      "save-link-to-notion/img/save-tab.png",
+      "save-link-to-notion/img/saved-list.png",
+      "save-link-to-notion/img/ai-approval.png"
+    ],
+    "store": { "chrome": "lbgglpfijgojehpdeilncbacpgdceekh" },
+    "releases": { "repo": "Mysttic/save-link-to-notion", "prefix": "v" },
+    "version": "1.2.0",
+    "published": "2026-11-25"
+  }
+]

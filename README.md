@@ -15,46 +15,21 @@
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-%E2%98%95-FFDD00?logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/mysttic)
 ![Profile views](https://komarev.com/ghpvc/?username=Mysttic&color=2496ED&style=flat)
 
-<br>
-
-📦 **My apps, ready to download:** [mysttic.github.io/Mysttic](https://mysttic.github.io/Mysttic/)
-
 </div>
 
-## 🧰 Tech stack
+## 📦 Apps
 
 <div align="center">
-
-**Languages**
-
-<a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=cs,ts,js,py,c,bash,powershell" alt="C#, TypeScript, JavaScript, Python, C, Bash, PowerShell"></a>
-
-**Frameworks & runtimes**
-
-<a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=dotnet,react,nodejs,express,vite,tailwind,electron,arduino,raspberrypi" alt=".NET, React, Node.js, Express, Vite, Tailwind CSS, Electron, Arduino, Raspberry Pi"></a>
-
-**Infra, tools & databases**
-
-<a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=docker,linux,git,githubactions,postgres,mysql,sqlite" alt="Docker, Linux, Git, GitHub Actions, PostgreSQL, MySQL, SQLite"></a>
-
-</div>
-
-## 📊 GitHub stats
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/stats-dark.svg">
-    <img alt="Mysttic's GitHub stats" src="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/stats.svg">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/top-langs-dark.svg">
-    <img alt="Most used languages" src="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/top-langs.svg">
-  </picture>
+  <a href="https://mysttic.github.io/Mysttic/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/apps-belt-dark.svg"><img alt="Screenshots of my apps sliding past, the newest release first" src="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/apps-belt.svg"></picture></a>
   <br>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/streak-dark.svg">
-    <img alt="Contribution streak" src="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/streak.svg">
-  </picture>
+  <a href="https://mysttic.github.io/Mysttic/chatt/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-chatt-dark.svg"><img alt="Chatt, a messenger for your local network" src="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-chatt.svg"></picture></a>
+  <a href="https://mysttic.github.io/Mysttic/mysttrainings/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-mysttrainings-dark.svg"><img alt="mysttrainings, workout plans for home or the gym" src="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-mysttrainings.svg"></picture></a>
+  <a href="https://mysttic.github.io/Mysttic/mysttic-barcode-scanner/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-mysttic-barcode-scanner-dark.svg"><img alt="mysttic-barcode-scanner, a programmable USB barcode scanner" src="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-mysttic-barcode-scanner.svg"></picture></a>
+  <a href="https://mysttic.github.io/Mysttic/tunnelbox/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-tunnelbox-dark.svg"><img alt="Tunnelbox, Fortinet VPN tunnels in a Docker container" src="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-tunnelbox.svg"></picture></a>
+  <a href="https://mysttic.github.io/Mysttic/simple-rest/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-simple-rest-dark.svg"><img alt="simple-rest, a REST client that is one file" src="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-simple-rest.svg"></picture></a>
+  <a href="https://mysttic.github.io/Mysttic/simple-hl7/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-simple-hl7-dark.svg"><img alt="simple-hl7, an HL7 gateway tester that is one file" src="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-simple-hl7.svg"></picture></a>
+  <a href="https://mysttic.github.io/Mysttic/mystticrock/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-mystticrock-dark.svg"><img alt="MystticRock, a rhythm game for a real guitar or bass" src="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-mystticrock.svg"></picture></a>
+  <a href="https://mysttic.github.io/Mysttic/save-link-to-notion/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-save-link-to-notion-dark.svg"><img alt="Save Link to Notion, a browser extension that saves pages to your Notion" src="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-save-link-to-notion.svg"></picture></a>
 </div>
 
 ## 🏁 Contributions

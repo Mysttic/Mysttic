@@ -2,16 +2,25 @@ name: Generate profile stats
 
 on:
   schedule:
-    # Monthly: the cards and the drift card follow the last year without a
-    # click, at one run a month (~12 a year) instead of the old daily cron.
+    # Monthly: the drift card follows the last year and the app tiles follow
+    # the stores without a click, at one run a month (~12 a year) instead of
+    # the old daily cron.
     - cron: "17 4 1 * *"
   workflow_dispatch:
+  # A release published here changes the version on an app's tile.
+  release:
+    types: [published]
   push:
     branches:
       - master
     paths:
+      # Not run any more, but the two generators below import from it.
       - "scripts/generate_stats.py"
       - "scripts/generate_drift.py"
+      - "scripts/generate_apps.py"
+      - "scripts/apps.json"
+      - "assets/readme/**"
+      - "*/img/icon.*"
       - ".github/workflows/stats.yml"
 
 permissions:
@@ -33,10 +42,14 @@ jobs:
       - name: Generate SVG cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional: a token that can read the private project repositories,
+          # for the versions on the app tiles. Without it an app that no
+          # store listing answers for shows what scripts/apps.json says.
+          APPS_TOKEN: ${{ secrets.APPS_TOKEN }}
           USER_LOGIN: ${{ github.repository_owner }}
         run: |
-          python3 scripts/generate_stats.py --out out
           python3 scripts/generate_drift.py --out out
+          python3 scripts/generate_apps.py --out out
 
       - name: Push cards to the stats branch
         run: |

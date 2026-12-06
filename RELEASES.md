@@ -464,7 +464,8 @@ initDownloads({
 ```
 
 A new project also joins as a card in `index.html` at the root; the shape to
-copy sits there as a comment.
+copy sits there as a comment. And it joins [the apps in the profile
+readme](#the-apps-in-the-profile-readme).
 
 ## The site on a phone's home screen
 
@@ -582,6 +583,56 @@ something here has to change, the version that reads the new scheme ships
 first, and the scheme changes after that. The same goes for this site: the
 Treningi page learned the database prefix before the first database release.
 
+## The apps in the profile readme
+
+The readme shows every app twice: on a tile with its icon, its newest version
+and the day that version was published, linked to the app's page, and on a
+card of the belt of screenshots above the tiles, newest release first. Both
+are SVG files that `scripts/generate_apps.py` draws from `scripts/apps.json`;
+the workflow pushes them to the `stats` branch next to the contributions
+card, so nothing generated lands on `master`.
+
+An entry in `apps.json`:
+
+| Key | What it is |
+|---|---|
+| `id` | the project's directory here; it names the generated files |
+| `name` | as written on the tile |
+| `icon` | the icon on the tile, SVG or PNG |
+| `shot` | the pictures for the belt card, side by side when there are several |
+| `store` | where the app is published: `play` with the package name, `microsoft` with the product id or `chrome` with the extension id |
+| `releases` | `prefix` and, for releases kept in another repository, `repo`: the pair the page gives `initDownloads()` |
+| `version`, `published` | what to show when neither of the two above answers |
+
+The version and its day come from the first of those three that has them.
+The store goes first because it says what people can install today and on
+which day that became true. Two things about the stores:
+
+- Google Play answers only for a public listing. An app in a closed test is a
+  404 to the generator, so until the test ends its tile shows what the file
+  says.
+- The Microsoft Store gives the package's version. That is the app's own
+  version only when the two are numbered alike: Chatt's packages count builds
+  (`1.0.330.0` is 1.0.2), so Chatt does not name that store.
+
+The workflow's own token reads the releases of public repositories only. A
+fine-grained token that can read the contents of the private project
+repositories, saved here as the secret `APPS_TOKEN`, lets the generator read
+theirs as well. Without it, `version` and `published` of an app that is
+neither in a readable store nor in a public repository are changed by hand
+with each release.
+
+After adding an app or changing a picture, `python scripts/make_shots.py`
+cuts the belt pictures into `assets/readme/` (it needs Pillow; the workflow
+does not run it), and the readme gets one more tile: a line copied from the
+ones under `## Apps`.
+
+The cards are redrawn on the first of each month, when a release is published
+in this repository, and when `apps.json`, an icon or a belt picture changes
+on `master`. A release anywhere else, a store included, is picked up by the
+next of those runs, or at once by running the "Generate profile stats"
+workflow by hand.
+
 ## Checklist
 
 - [ ] `HUB_TOKEN` in the project repository's secrets;
@@ -594,5 +645,7 @@ Treningi page learned the database prefix before the first database release.
       `assets/style.css`, `assets/theme.js` and `assets/releases.js`, and one
       `initDownloads()` call per prefix;
 - [ ] a project card in the root `index.html`;
+- [ ] an entry in `scripts/apps.json`, its belt picture in `assets/readme/`
+      and a tile in the readme;
 - [ ] after the first release: the page shows the number and downloads the
       files, and the project's older releases are gone from the release list.
