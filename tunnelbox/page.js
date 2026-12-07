@@ -1,10 +1,7 @@
 // Tunnelbox page: the header's line once the page moves, the section in view
-// in the header, the screens as tabs and the theme switch. Without this script
-// the page is complete: every screen stands one under another and the theme
-// follows the system, or the choice assets/theme.js already applied.
+// in the header, and the screenshot viewer. Without this script the page is
+// complete: a tile of the gallery opens its screenshot as a plain picture.
 (() => {
-  const root = document.documentElement;
-
   // The header gets its bottom line once the page has moved.
   const header = document.querySelector('.site-header');
   const links = [...document.querySelectorAll('.nav a[href^="#"]')];
@@ -35,77 +32,49 @@
   addEventListener('resize', queue);
   draw();
 
-  // The screens: one list of figures, turned into tabs.
-  for (const tour of document.querySelectorAll('[data-tabs]')) {
-    const list = tour.querySelector('[role="tablist"]');
-    const tabs = list ? [...list.querySelectorAll('[role="tab"]')] : [];
-    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
-    if (!tabs.length || panels.some((panel) => !panel)) continue;
+  // The gallery: a tile opens its whole screenshot over the page, with the
+  // previous and next ones a click or an arrow key away. The screenshots are
+  // taken at twice the panel's size, so they are shown at half their pixels,
+  // or narrower when the window is.
+  const viewer = document.querySelector('.viewer');
+  const shots = [...document.querySelectorAll('.gallery .shot')];
+  if (viewer && shots.length && typeof viewer.showModal === 'function') {
+    const picture = viewer.querySelector('.viewer-body img');
+    const body = viewer.querySelector('.viewer-body');
+    const title = viewer.querySelector('.viewer-title');
+    const count = viewer.querySelector('.viewer-count');
+    let at = 0;
 
-    const select = (index, focus) => {
-      tabs.forEach((tab, i) => {
-        const on = i === index;
-        tab.setAttribute('aria-selected', String(on));
-        tab.tabIndex = on ? 0 : -1;
-        panels[i].hidden = !on;
-      });
-      if (focus) tabs[index].focus();
+    const show = (index) => {
+      at = (index + shots.length) % shots.length;
+      const shot = shots[at];
+      picture.removeAttribute('src');
+      picture.width = Math.round(Number(shot.dataset.width) / 2);
+      picture.height = Math.round(Number(shot.dataset.height) / 2);
+      picture.alt = shot.querySelector('img').alt;
+      picture.src = shot.href;
+      title.textContent = shot.querySelector('strong').textContent;
+      count.textContent = (at + 1) + ' / ' + shots.length;
+      body.scrollTop = 0;
     };
-    tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i)));
-    list.addEventListener('keydown', (event) => {
-      const i = tabs.indexOf(document.activeElement);
-      if (i < 0) return;
-      const last = tabs.length - 1;
-      const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[event.key];
-      if (next === undefined) return;
+
+    shots.forEach((shot, i) => shot.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
       event.preventDefault();
-      select(next, true);
+      show(i);
+      viewer.showModal();
+    }));
+    viewer.querySelector('.viewer-prev').addEventListener('click', () => show(at - 1));
+    viewer.querySelector('.viewer-next').addEventListener('click', () => show(at + 1));
+    viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(at - 1);
+      else if (event.key === 'ArrowRight') show(at + 1);
     });
-    list.hidden = false;
-    tour.classList.add('is-tabs');
-    select(0);
-  }
-
-  // The theme switch: the system setting, light, dark, and round again. The
-  // choice goes where assets/theme.js keeps it, so every page of the site
-  // opens in it. The button names each state in the page's language.
-  const KEY = 'mysttic-theme';
-  const MODES = ['system', 'light', 'dark'];
-  const button = document.querySelector('.theme-toggle');
-  if (button) {
-    let mode = 'system';
-    try {
-      const saved = localStorage.getItem(KEY);
-      if (MODES.includes(saved)) mode = saved;
-    } catch (e) { /* site data blocked: stay with the system */ }
-
-    const paint = () => {
-      const label = button.getAttribute('data-label-' + mode) || mode;
-      button.dataset.mode = mode;
-      button.title = label;
-      button.setAttribute('aria-label', label);
-    };
-    // The browser's bars take the page's background, as theme.js does.
-    const bar = () => {
-      let meta = document.querySelector('meta[name="theme-color"]');
-      if (!meta) {
-        meta = document.createElement('meta');
-        meta.name = 'theme-color';
-        document.head.appendChild(meta);
-      }
-      const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
-      if (bg) meta.content = bg;
-    };
-
-    button.addEventListener('click', () => {
-      mode = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
-      try { localStorage.setItem(KEY, mode); } catch (e) { /* nothing to keep it in */ }
-      if (mode === 'system') root.removeAttribute('data-theme');
-      else root.setAttribute('data-theme', mode);
-      bar();
-      paint();
+    // A click on the dark around the picture closes it, as Escape does.
+    viewer.addEventListener('click', (event) => {
+      if (event.target === viewer || event.target === body) viewer.close();
     });
-    paint();
-    button.hidden = false;
+    viewer.addEventListener('close', () => shots[at].focus());
   }
 })();

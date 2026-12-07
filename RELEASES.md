@@ -528,11 +528,11 @@ store screenshots.
 Tunnelbox is the second, the same way: `tunnelbox/index.html` and
 `pl/tunnelbox/index.html`, with the Polish page loading
 `../../tunnelbox/page.css` and its pictures from `tunnelbox/img/pl/`. Those
-are the Polish screenshots of the panel from the project's repository
-(`docs/img/pl/` there), copied under the names the English ones have here:
-`12-kilka-polaczen.png` is `panel.png`, `09-polaczony.png` is `connected.png`,
-`08-certyfikat.png` is `certificate.png` and `15-aktualizacja.png` is
-`update.png`.
+are the panel's screenshots from the project's repository (`docs/img/en/` and
+`docs/img/pl/` there), which `scripts/make_tunnelbox_shots.py` copies
+unchanged under the page's names (`12-kilka-polaczen.png` is `panel.png`,
+`05-formularz-wypelniony.png` is `connection.png`, and so on) and cuts the
+16:10 tiles of the screenshot gallery from, into `tiles/` next to them.
 
 Every version names all of them in its head, with whole addresses and itself
 included, and then loads the script that picks one:
@@ -574,6 +574,7 @@ run scripts, and what they write is committed:
 | `scripts/make_og.py` | `mystticrock/img/og.jpg`, `og-pl.jpg` | after changing the headline or the screenshot (needs Pillow and Windows fonts) |
 | `scripts/make_og_tunnelbox.py` | `tunnelbox/img/og.jpg`, `og-pl.jpg` | after changing the headline or the panel screenshot (needs Pillow and Windows fonts; `--fallback` draws with Inter and DejaVu Sans Mono elsewhere) |
 | `scripts/make_page_shots.py` | `mystticrock/img/pl/*.jpg` | when the game's look changes (needs Pillow and the game's repository) |
+| `scripts/make_tunnelbox_shots.py` | `tunnelbox/img/*.png`, `tunnelbox/img/tiles/*.webp`, and the same under `tunnelbox/img/pl/` | when the panel's screenshots change (needs Pillow with WebP and the tunnelbox repository's `docs/img/`) |
 
 The sitemap leaves out a page that carries `noindex` and a page whose
 canonical link points elsewhere, so the directories kept for old addresses
@@ -593,13 +594,17 @@ The Tunnelbox page does not use `assets/style.css` either. Its look is in
 `tunnelbox/page.css` and `tunnelbox/page.js`, and it is meant for the people
 who look after other companies' networks, so it reads like a tool's
 documentation rather than a game's poster: Segoe UI in sentence case, white
-or near black with one blue, plain section headings, four steps of how a
-connection runs from the RDP or SSH client to the machine at the client, and
-the panel's screens under tabs. It does load `assets/theme.js` and follows the
-site's light or dark choice, with its own switch in the header. The download
-tiles still come from `assets/releases.js`, as on every other page. The page
-says nothing of FortiVPN 2: that name is dropped, and only `fortivpn2/` stays,
-as the redirect old panels link to.
+or near black with one blue, plain section headings. How it works shows one
+connection's machines with their addresses in the client's network and on the
+user's computer, then the four steps of setting a connection up. The
+screenshots are a gallery of tiles, each opening the whole screenshot in a
+viewer that steps through all of them. It does load `assets/theme.js` and
+follows the system's light or dark, or the choice made elsewhere on the site,
+but has no switch of its own. The download tiles still come from
+`assets/releases.js`, as on every other page, and the footer ends with a link
+to the home page, "More from ProgramistticSolutions", as MystticRock's does.
+The page says nothing of FortiVPN 2: that name is dropped, and only
+`fortivpn2/` stays, as the redirect old panels link to.
 
 ## Updating from inside the app
 
