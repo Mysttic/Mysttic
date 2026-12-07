@@ -47,7 +47,7 @@ body {
   color: var(--text);
 }
 
-h1, h2, h3, .button, .brand, .price, .chordname, .string .name, .string .note {
+h1, h2, h3, .button, .brand, .chordname, .string .name, .string .note {
   font-family: var(--display);
   font-stretch: 75%;
   font-weight: 700;
@@ -277,28 +277,22 @@ h2 {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .1);
 }
 .screen video { aspect-ratio: 16 / 9; }
-/* A caption is as wide as the picture or film above it. */
-figcaption {
-  margin-top: .65rem;
-  color: var(--quiet);
-  font-size: .9rem;
-  line-height: 1.45;
-  text-wrap: pretty;
-}
 
 /* Start. */
 .hero { padding-top: calc(var(--hud) + clamp(2.25rem, 9vh, 5.5rem)); }
+/* The heading spans the full width: page.js sizes each line so it reaches
+   from edge to edge. Without the script it wraps like any heading. */
 h1 {
-  max-width: 13.5em;
   font-size: clamp(2.6rem, 8vw, 5.6rem);
   line-height: .9;
   letter-spacing: .005em;
   text-transform: uppercase;
 }
+h1.is-fit .line { display: block; width: max-content; white-space: nowrap; }
+h1.is-fit .line + .line { margin-top: .04em; }
 .lead {
-  max-width: 39rem;
-  margin-top: 1.5rem;
-  font-size: clamp(1.1rem, 1.6vw, 1.28rem);
+  margin-top: 1.75rem;
+  font-size: clamp(1.1rem, 1.75vw, 1.4rem);
   line-height: 1.55;
   color: var(--soft);
 }
@@ -476,12 +470,6 @@ h1 {
   letter-spacing: .01em;
 }
 .string p { max-width: 35rem; color: var(--soft); font-size: 1rem; line-height: 1.55; }
-.heard {
-  padding: .9rem var(--gutter) 1.5rem var(--textx);
-  color: var(--quiet);
-  font-size: .95rem;
-  text-wrap: pretty;
-}
 
 /* With page.js running: a tile that has not reached the play line is dimmer,
    the ring answers the hit once, and the chord frame waits for all six. */
@@ -509,14 +497,152 @@ h1 {
 }
 .songs p { color: var(--soft); }
 
-/* How it looks. */
-.shots {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.6rem 1.25rem;
-  margin-top: 2.25rem;
+.zoom { display: block; cursor: zoom-in; border-radius: .8rem; }
+.zoom img { transition: transform .35s ease, box-shadow .35s ease; }
+.zoom:hover img { box-shadow: 0 0 0 1px rgba(255, 51, 71, .6), 0 24px 70px -30px rgba(196, 0, 26, .9); }
+
+/* How it looks: one big screen and the strip of shots under it, like a
+   monitor over a rack. Any shot opens full size in the lightbox. */
+.gallery { margin-top: 2.25rem; }
+.view {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+  background: #07090f;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 40px 120px -40px rgba(196, 0, 26, .75);
 }
-.shots .wide { grid-column: 1 / -1; }
+.view .open { display: block; height: 100%; cursor: zoom-in; border-radius: inherit; }
+.view img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity .22s ease, transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+.view img.is-out { opacity: 0; transform: scale(1.015); }
+.view .open:hover img { transform: scale(1.012); }
+.nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity .2s ease, background-color .15s ease, border-color .15s ease;
+}
+.nav::before {
+  content: "";
+  width: .7rem;
+  height: .7rem;
+  border: solid currentColor;
+  border-width: 0 2.5px 2.5px 0;
+  transform: translateX(-.12rem) rotate(-45deg);
+}
+.nav.prev::before { transform: translateX(.12rem) rotate(135deg); }
+.nav:hover { background: var(--crimson); border-color: var(--hot); }
+.view .prev { left: 1rem; }
+.view .next { right: 1rem; }
+@media (hover: hover) {
+  .view .nav { opacity: 0; }
+  .view:hover .nav, .view .nav:focus-visible { opacity: 1; }
+}
+.count {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  padding: .3rem .7rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .65);
+  color: var(--text);
+  font: 600 .8rem/1 var(--body);
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.thumbs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: .6rem;
+  margin: .9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.thumbs a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: .55rem;
+  opacity: .5;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .12);
+  transition: opacity .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.thumbs a:hover { opacity: .9; transform: translateY(-2px); }
+.thumbs a[aria-current] {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--hot), 0 10px 30px -12px rgba(255, 51, 71, .9);
+}
+.thumbs img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+/* The lightbox: one shot as big as the window allows. */
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, .9);
+  color: var(--text);
+  overscroll-behavior: contain;
+}
+.lightbox[open] { display: grid; place-items: center; }
+.lightbox::backdrop { background: rgba(0, 0, 0, .6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.lightbox img {
+  display: block;
+  width: min(100vw - 9rem, (100dvh - 6rem) * 16 / 9);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: .7rem;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 30px 120px -30px rgba(196, 0, 26, .8);
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity .2s ease;
+}
+.lightbox img.is-out { opacity: 0; }
+.lightbox .prev { left: 1.5rem; }
+.lightbox .next { right: 1.5rem; }
+.lightbox.single .nav, .lightbox.single .count { display: none; }
+.lightbox .count { right: auto; left: 50%; bottom: 1.1rem; transform: translateX(-50%); }
+.lightbox .close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .6);
+  color: #fff;
+  font: 300 1.9rem/1 var(--body);
+  cursor: pointer;
+}
+.lightbox .close:hover { background: var(--crimson); border-color: var(--hot); }
+html.has-lightbox { overflow: hidden; }
 
 /* Get it. */
 .getgrid {
@@ -532,14 +658,8 @@ h1 {
   background: rgba(196, 0, 26, .09);
   box-shadow: 0 0 44px -14px rgba(196, 0, 26, .85);
 }
-.price {
-  margin-bottom: 1.1rem;
-  font-size: clamp(2.8rem, 6vw, 3.8rem);
-  line-height: .9;
-  text-transform: uppercase;
-}
 .store .button + p { margin-top: 1.2rem; }
-.store p:not(.price) { color: var(--soft); }
+.store p { color: var(--soft); }
 .needs h3 { margin-bottom: .7rem; font-size: 1.6rem; line-height: 1.1; }
 .needs ul { margin: 0 0 1rem; padding-left: 1.2rem; color: var(--soft); }
 .needs li + li { margin-top: .4rem; }
@@ -590,9 +710,6 @@ footer a { color: var(--text); }
   .string h3 { margin-bottom: 0; }
 }
 
-@media (max-width: 63.99rem) {
-  .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 
 @media (max-width: 47.99rem) {
   :root { --hud: 3.4rem; }
@@ -641,23 +758,26 @@ footer a { color: var(--text); }
   .string .note { border-radius: .5rem; font-size: 1.25rem; }
   .string h3 { font-size: 1.45rem; }
   .string p { font-size: .97rem; }
-  .heard { padding-right: 1rem; }
+  .lightbox img { width: min(100vw - 1rem, (100dvh - 9rem) * 16 / 9); }
+  .lightbox .nav { top: auto; bottom: 1.5rem; transform: none; }
+  .lightbox .count { bottom: 2.4rem; }
 }
 
 @media (max-width: 39.99rem) {
-  /* On a phone the screenshots become one strip to swipe through. */
-  .shots {
-    display: flex;
-    gap: .9rem;
+  /* On a phone the strip of shots scrolls sideways. */
+  .thumbs {
+    grid-auto-columns: 7.5rem;
     margin-inline: calc(var(--gutter) * -1);
-    padding: 0 var(--gutter) .75rem;
+    padding: .2rem var(--gutter) .6rem;
     overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x proximity;
     scroll-padding-inline: var(--gutter);
   }
-  .shots figure { flex: 0 0 86%; scroll-snap-align: start; }
+  .thumbs li { scroll-snap-align: start; }
+  .nav { width: 2.7rem; height: 2.7rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage::before, .stage::after, .string::after, .chordname, .button { transition: none; }
+  .stage::before, .stage::after, .string::after, .chordname, .button,
+  .view img, .thumbs a, .zoom img, .lightbox img { transition: none; }
 }
