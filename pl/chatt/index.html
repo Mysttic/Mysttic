@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatt: komputer i telefon w jednej rozmowie</title>
+<meta name="description" content="Chatt przesyła wiadomości i pliki prosto między komputerem z Windows a telefonem z Androidem, przez Twoje Wi-Fi. Bez serwera, bez konta, bez chmury, szyfrowane od pierwszej wiadomości. Za darmo.">
+<link rel="canonical" href="https://programistticsolutions.com/pl/chatt/">
+<link rel="alternate" hreflang="en" href="https://programistticsolutions.com/chatt/">
+<link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/chatt/">
+<link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/chatt/">
+<script src="../../assets/lang.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProgramistticSolutions">
+<meta property="og:title" content="Chatt: komputer i telefon w jednej rozmowie">
+<meta property="og:description" content="Wiadomości i pliki prosto między komputerem a telefonem przez Twoje Wi-Fi. Bez serwera, bez konta, szyfrowane. Na Windows i Androida, za darmo.">
+<meta property="og:url" content="https://programistticsolutions.com/pl/chatt/">
+<meta property="og:image" content="https://programistticsolutions.com/chatt/img/og-pl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chatt na telefonie: rozmowa ze zdjęciem i plikiem z laptopa">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../chatt/img/icon.svg">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../chatt/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../chatt/page.css">
+<script src="../../assets/theme.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://programistticsolutions.com/chatt/#app",
+  "name": "Chatt",
+  "url": "https://programistticsolutions.com/pl/chatt/",
+  "description": "Wiadomości i pliki prosto między komputerem z Windows a telefonem z Androidem, przez Twoje Wi-Fi. Bez serwera, bez konta, szyfrowane od pierwszej wiadomości.",
+  "image": "https://programistticsolutions.com/chatt/img/og-pl.jpg",
+  "screenshot": [
+    "https://programistticsolutions.com/chatt/img/shots/pl-pc-conversation.webp",
+    "https://programistticsolutions.com/chatt/img/shots/pl-conversation.webp",
+    "https://programistticsolutions.com/chatt/img/shots/pl-file-request.webp",
+    "https://programistticsolutions.com/chatt/img/shots/pl-pc-group.webp"
+  ],
+  "applicationCategory": "CommunicationApplication",
+  "operatingSystem": "Windows 10, Windows 11, Android 7.0+",
+  "inLanguage": ["pl", "en"],
+  "installUrl": "https://apps.microsoft.com/detail/9P2TCX8ZS1PV",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ProgramistticSolutions",
+    "url": "https://programistticsolutions.com/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#start">
+      <img src="../../chatt/img/icon.svg" alt="" width="36" height="36">
+      <span><b>Chatt</b><small>dostępny</small></span>
+    </a>
+    <nav class="sets" aria-label="Części strony">
+      <a href="#jak">Jak to działa</a>
+      <a href="#dla-kogo">Dla kogo</a>
+      <a href="#funkcje">Co potrafi</a>
+      <a href="#prywatnosc">Prywatność</a>
+      <a href="#zobacz">Zobacz</a>
+      <a href="#pobierz">Pobierz</a>
+      <a href="#pytania">Pytania</a>
+    </nav>
+    <div class="langs">
+      <a href="../../chatt/" hreflang="en" lang="en" data-lang="en" aria-label="English">EN</a>
+      <a href="./" hreflang="pl" lang="pl" data-lang="pl" aria-current="true" aria-label="Polski">PL</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="start" data-part>
+  <div class="wrap">
+    <div class="copy">
+      <span class="pill">Windows · Android · za darmo</span>
+      <h1><span>Komputer i telefon,</span> jedna rozmowa</h1>
+      <p class="lead">
+        Link z telefonu na komputer, zdjęcie w drugą stronę, dokument na
+        laptop w pokoju obok. Chatt wysyła je prosto z jednego urządzenia na
+        drugie przez Twoje Wi-Fi, a rozmowa zostaje na obu.
+      </p>
+      <div class="cta">
+        <a class="button" href="#pobierz">Pobierz Chatta</a>
+        <a class="button ghost" href="#zobacz">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          Zobacz film
+        </a>
+      </div>
+      <ul class="claims" aria-label="W skrócie">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Bez serwera</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Bez konta</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Szyfrowane od pierwszej wiadomości</li>
+      </ul>
+    </div>
+    <div class="devices" role="img" aria-label="Chatt na komputerze i na telefonie, ta sama rozmowa na obu">
+      <figure class="pc">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="../../chatt/img/shots/pl-pc-conversation.webp" width="1600" height="900" alt="" fetchpriority="high">
+      </figure>
+      <figure class="phone">
+        <img src="../../chatt/img/shots/pl-conversation-s.webp" width="360" height="803" alt="">
+      </figure>
+      <span class="wifi" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.3a9.5 9.5 0 0 1 13 0M8.6 15.6a5 5 0 0 1 6.8 0M12 19.2v.01"/></svg>
+        Twoje Wi-Fi
+        <span class="dots"><i></i><i></i><i></i></span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="jak" data-part>
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Jak to działa</span>
+      <h2>Cztery wiadomości na start</h2>
+    </div>
+    <div class="thread">
+      <span class="pill day">Dzisiaj</span>
+      <div class="msg">
+        <span class="who">Mój komputer</span>
+        <div class="bubble">
+          <h3><span class="n">1</span>Zainstaluj Chatta na obu</h3>
+          <p>Na komputerze z Windows ze Sklepu Microsoft, na telefonie z Androidem z Google Play. Bez zakładania konta.</p>
+          <span class="meta">16:27</span>
+        </div>
+      </div>
+      <div class="msg mine">
+        <span class="who">Telefon</span>
+        <div class="bubble">
+          <h3><span class="n">2</span>Same się znajdą</h3>
+          <p>W tej samej sieci Wi-Fi otwórz <b>W pobliżu</b>, a drugie urządzenie się pokaże. Jeśli router oddziela urządzenia od siebie, dodaj je po adresie IP.</p>
+          <span class="meta">16:27 <svg class="tick" viewBox="0 0 22 16" aria-hidden="true"><path d="M1.5 8.5l4 4 8-9"/><path class="two" d="M9 11.5l1 1 8-9"/></svg></span>
+        </div>
+      </div>
+      <div class="msg">
+        <span class="who">Mój komputer</span>
+        <div class="bubble">
+          <h3><span class="n">3</span>Sprawdź, że to naprawdę Twoje</h3>
+          <p>Zeskanuj kod QR z drugiego ekranu albo porównaj sześć cyfr. Raz na urządzenie, a przy jego nazwie stanie zielony znak.</p>
+          <span class="meta">16:28</span>
+        </div>
+      </div>
+      <div class="msg mine">
+        <span class="who">Telefon</span>
+        <div class="bubble">
+          <h3><span class="n">4</span>Pisz, udostępniaj, wrzucaj pliki</h3>
+          <p>Wiadomości dochodzą od razu. Plik czeka, aż druga strona stuknie <b>Akceptuj</b>, i wtedy idzie prosto na drugie urządzenie.</p>
+          <span class="meta">16:28 <svg class="tick" viewBox="0 0 22 16" aria-hidden="true"><path d="M1.5 8.5l4 4 8-9"/><path class="two" d="M9 11.5l1 1 8-9"/></svg></span>
+        </div>
+      </div>
+    </div>
+    <p class="after">
+      <b>Internet nie jest potrzebny.</b> Wystarczą dwa urządzenia w jednej
+      sieci. Pliki bez limitu rozmiaru, zdjęcia bez kompresji.
+    </p>
+  </div>
+</section>
+
+<section class="part tint" id="dla-kogo" data-part>
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Dla kogo</span>
+      <h2>Dla urządzeń, które już masz</h2>
+      <p>Dla każdego, kto ma komputer z Windows i telefon z Androidem i ma dość wysyłania sobie maili z plikami.</p>
+    </div>
+    <div class="who-grid">
+      <article>
+        <div class="scene" aria-hidden="true">
+          <span class="b mine file"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l4.5-4.5 4 4 2.5-2.5L20 18"/></svg><span>zachod.png<em>113,4 KB</em></span></span>
+          <span class="b"><small>Mój komputer</small>Mam, dzięki!</span>
+        </div>
+        <div>
+          <h3>Z telefonu na komputer i z powrotem</h3>
+          <p>Udostępnij link, zdjęcie albo dokument z dowolnej aplikacji na Androidzie prosto do rozmowy. Na komputerze przeciągnij pliki na okno albo je wklej.</p>
+        </div>
+      </article>
+      <article>
+        <div class="scene ocean" aria-hidden="true">
+          <span class="b"><small>Laptop Ani</small>Kto jedzie w sobotę w góry?</span>
+          <span class="b"><small>Komputer w biurze</small>Ja! Widzimy się o 8 na dworcu?</span>
+          <span class="b mine">Super, do soboty!</span>
+        </div>
+        <div>
+          <h3>Dom w jednym Wi-Fi</h3>
+          <p>Zbierz laptopy i telefony domowników w jednej grupie. Do 32 urządzeń i nadal bez serwera: każda wiadomość idzie od autora prosto do każdego członka.</p>
+        </div>
+      </article>
+      <article>
+        <div class="scene" aria-hidden="true">
+          <span class="card"><b>Komputer w biurze chce wysłać plik</b>raport.pdf · 2,0 MB<span class="row"><span>Odrzuć</span><span>Akceptuj</span></span></span>
+        </div>
+        <div>
+          <h3>Małe biuro</h3>
+          <p>Podaj dokument na komputer po drugiej stronie pokoju bez maila, pendrive'a i chmury. Trafi tylko do urządzenia, które wybierzesz, i dopiero gdy ono się zgodzi.</p>
+        </div>
+      </article>
+      <article>
+        <div class="scene ocean" aria-hidden="true">
+          <span class="b"><small>Laptop Ani</small>Cześć! Widzisz mnie w sieci?</span>
+          <span class="b mine">Wyraźnie. Nic nie wyszło z domu.</span>
+        </div>
+        <div>
+          <h3>Ci, którzy cenią prywatność</h3>
+          <p>Bez konta, bez numeru telefonu, bez reklam i śledzenia. Chatt działa całkiem bez internetu, więc wiadomości zostają między Twoimi urządzeniami.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="funkcje" data-part>
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Co potrafi</span>
+      <h2>Wszystko, czego potrzebuje rozmowa</h2>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L20 20"/></svg></span>
+        <h3>Historia z wyszukiwaniem</h3>
+        <p>Rozmowy zostają, a oba urządzenia widzą to samo. Każdą wiadomość znajdziesz w kilka sekund.</p>
+      </div>
+      <div class="feature">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg></span>
+        <h3>Pliki za zgodą</h3>
+        <p>Druga strona najpierw widzi nazwę i rozmiar. Kilka plików naraz, a przerwane przesyłanie wznawia się od miejsca, w którym stanęło.</p>
+      </div>
+      <div class="feature">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 12.5v7h14v-7"/></svg></span>
+        <h3>Udostępnij z dowolnej aplikacji</h3>
+        <p>Na Androidzie Chatt jest w menu Udostępnij, razem z ostatnimi rozmowami. Nic nie wychodzi, zanim stukniesz Wyślij.</p>
+      </div>
+      <div class="feature">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5l4 4 8-9M10 15.5l1 1 8-9"/></svg></span>
+        <h3>Widzisz, co doszło</h3>
+        <p>Każda wiadomość pokazuje, czy została doręczona, a nieudaną ponawiasz jednym stuknięciem. W grupie doręczenie liczy się osobno, na przykład 2/3.</p>
+      </div>
+      <div class="feature">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 16.5v-5a5.5 5.5 0 0 1 11 0v5l1.5 2h-14zM10 20.5a2 2 0 0 0 4 0"/></svg></span>
+        <h3>Działa w tle</h3>
+        <p>Telefon odbiera przy zamkniętej aplikacji i zgaszonym ekranie. Na Windows Chatt czeka w zasobniku i może startować z systemem.</p>
+      </div>
+      <div class="feature">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></span>
+        <h3>Historia wraca</h3>
+        <p>Nowy telefon albo ponowna instalacja? Drugie urządzenie oddaje swoją kopię rozmowy, z plikami albo bez.</p>
+      </div>
+      <div class="feature">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h6.5l4 4v13H7zM13.5 3.5v4h4M10 12h4M10 15.5h4"/></svg></span>
+        <h3>Twoje dane w jednym pliku</h3>
+        <p>Wyeksportuj rozmowy, urządzenia i ustawienia do pliku ZIP. Wyczyść historię albo pozwól, by wiadomości starsze niż wybrana liczba dni znikały same.</p>
+      </div>
+      <div class="feature">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.2-1.6 3-3.2 3h-2.1a1.7 1.7 0 0 0-1.2 2.9 1.5 1.5 0 0 1-1 2.6zM7.5 11.5v.01M10 7.5v.01M14.5 7.5v.01"/></svg></span>
+        <h3>Trzy style</h3>
+        <p>Cisza, Precyzja i Ciepło, każdy jasny albo ciemny, na jednym z czterech teł. Po polsku i po angielsku.</p>
+        <span class="styles-row" aria-hidden="true"><i style="background:#0f6a73"></i><i style="background:#4744e6"></i><i style="background:#a84a2b"></i></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part private" id="prywatnosc" data-part>
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Prywatność</span>
+      <h2>Nikogo pośrodku</h2>
+      <p>Chatt nie ma serwera, więc po drodze nie ma gdzie przechowywać Twoich wiadomości. Szczegóły są w <a href="../../chatt/privacy-pl.html">polityce prywatności</a>.</p>
+    </div>
+    <div class="shield">
+      <ul>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9.5H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>
+          <h3>Szyfrowane od pierwszej wiadomości</h3>
+          <p>Każde połączenie uzgadnia własny klucz. Pierwsza wiadomość do nowego urządzenia jest chroniona tak samo jak setna, a nagrany ruch zostaje nieczytelny nawet po późniejszej kradzieży urządzenia.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6c0-1.4 3.1-2.5 7-2.5s7 1.1 7 2.5v12c0 1.4-3.1 2.5-7 2.5S5 19.4 5 18zM5 6c0 1.4 3.1 2.5 7 2.5S19 7.4 19 6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>
+          <h3>Szyfrowane także na urządzeniu</h3>
+          <p>Historia leży w zaszyfrowanej bazie, a klucz do niej trzyma Windows albo Android, nie aplikacja.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 8.5 4.5 9 6-.3.9-1.3 2.5-3 3.8M6.3 7.9C4.5 9.2 3.3 10.9 3 12c.5 1.5 4 6 9 6 1.5 0 2.8-.4 4-1"/></svg>
+          <h3>Nic nie jest zbierane</h3>
+          <p>Bez telemetrii, analityki i reklam. Nic nie wychodzi z Twojej sieci samo.</p>
+        </li>
+      </ul>
+      <div class="code-card">
+        <span class="title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9v-5zM8.8 12l2.2 2.2 4.2-4.4"/></svg>Czy to na pewno Twój komputer?</span>
+        <p class="digits" aria-label="Przykładowy sześciocyfrowy kod">482 913</p>
+        <p>Każdy może nazwać urządzenie „Mój komputer”. Klucza nikt nie podrobi. Porównaj sześć cyfr na obu ekranach albo zeskanuj kod QR i wiesz, kto jest po drugiej stronie.</p>
+        <div class="roads">
+          <h3>Jedyne drogi poza Twoją sieć</h3>
+          <div>Podglądy linków w wiadomościach <span class="off">Wył.</span></div>
+          <div>Dodatek Internet <span class="off">Wył.</span></div>
+          <p>Oba zostają wyłączone, dopóki ich nie włączysz.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part tint" id="dodatki" data-part>
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Dodatki</span>
+      <h2>Gdy Wi-Fi nie wystarcza</h2>
+      <p>Rzeczy, których większość nigdy nie potrzebuje, każda za własnym przełącznikiem w Ustawieniach. Wyłączony dodatek nigdzie się nie pokazuje i niczego nie uruchamia.</p>
+    </div>
+    <div class="addons">
+      <article class="addon">
+        <div class="top-row">
+          <h3>Bluetooth</h3>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Bluetooth" data-on="Włączony tutaj, w aplikacji wyłączony, dopóki nie zdecydujesz"></button>
+        </div>
+        <p>Sieć dla gości, która oddziela urządzenia, telefon na danych komórkowych, pokój bez routera: te same wiadomości i pliki idą przez radio, w promieniu około dziesięciu metrów. Chatt wybiera najpierw sieć, a radio, gdy sieć nie odpowiada.</p>
+        <span class="state">Na start wyłączony</span>
+      </article>
+      <article class="addon">
+        <div class="top-row">
+          <h3>Internet</h3>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Internet" data-on="Włączony tutaj, w aplikacji wyłączony, dopóki nie zdecydujesz"></button>
+        </div>
+        <span class="tag">Eksperymentalny</span>
+        <p>Rozmawiaj z potwierdzonym komputerem w domu, gdy telefon jest na danych komórkowych. Wiadomości i pliki nadal idą prosto z urządzenia na urządzenie i nie są przechowywane na żadnym serwerze.</p>
+        <span class="state">Na start wyłączony</span>
+      </article>
+      <article class="addon">
+        <div class="top-row">
+          <h3>Klawiatura z komputera</h3>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Klawiatura z komputera" data-on="Włączona tutaj, w aplikacji wyłączona, dopóki nie zdecydujesz"></button>
+        </div>
+        <span class="tag">Premium</span>
+        <p>Pisz na telefonie, tablecie albo innym komputerze klawiaturą swojego komputera, w dowolnym otwartym polu. Sesja zaczyna się dopiero po zgodzie na urządzeniu, na którym piszesz.</p>
+        <span class="state">Na start wyłączona</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="zobacz" data-part>
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Zobacz</span>
+      <h2>Chatt w około minutę</h2>
+    </div>
+    <figure class="film">
+      <video id="demo" muted loop playsinline controls preload="metadata" width="1600" height="800"
+        poster="../../chatt/img/demo-poster.jpg" aria-describedby="demo-caption">
+        <source src="../../chatt/img/chatt-demo.webm" type="video/webm">
+        <source src="../../chatt/img/chatt-demo.mp4" type="video/mp4">
+      </video>
+      <figcaption id="demo-caption">
+        Laptop i telefon znajdują się w sieci, potwierdzają ten sam kod i
+        wymieniają wiadomości. Zdjęcie idzie z telefonu na laptop, plik w
+        drugą stronę, a laptop przymierza trzy style. Film jest po angielsku,
+        z cichą muzyką: dźwięk włączysz w kontrolkach.
+      </figcaption>
+    </figure>
+    <div class="strip">
+      <button class="arrow prev" type="button" hidden aria-label="Poprzednie ekrany">‹</button>
+      <button class="arrow next" type="button" hidden aria-label="Następne ekrany">›</button>
+    </div>
+    <ul class="gallery" data-gallery aria-label="Ekrany aplikacji">
+      <li><a href="../../chatt/img/shots/pl-conversation.webp"><img src="../../chatt/img/shots/pl-conversation-s.webp" width="360" height="803" alt="Rozmowa na telefonie z plikiem zip i zdjęciem od laptopa Ani" loading="lazy" decoding="async"><span>Rozmowa</span></a></li>
+      <li class="wide"><a href="../../chatt/img/shots/pl-pc-group.webp"><img src="../../chatt/img/shots/pl-pc-group-s.webp" width="800" height="450" alt="Rozmowa grupowa na komputerze, każda wiadomość z autorem, a Twoja z doręczeniem 2/3" loading="lazy" decoding="async"><span>Grupa na komputerze</span></a></li>
+      <li><a href="../../chatt/img/shots/pl-file-request.webp"><img src="../../chatt/img/shots/pl-file-request-s.webp" width="360" height="803" alt="Karta z prośbą o przyjęcie pliku od laptopa Ani, z przyciskami Odrzuć i Akceptuj" loading="lazy" decoding="async"><span>Pytanie przed plikiem</span></a></li>
+      <li><a href="../../chatt/img/shots/pl-invite.webp"><img src="../../chatt/img/shots/pl-invite-s.webp" width="360" height="803" alt="Zaproszenie do grupy z przyciskami Odrzuć i Dołącz" loading="lazy" decoding="async"><span>Zaproszenie do grupy</span></a></li>
+      <li class="wide"><a href="../../chatt/img/shots/pl-pc-file-request.webp"><img src="../../chatt/img/shots/pl-pc-file-request-s.webp" width="800" height="450" alt="Chatt na komputerze z kartą z prośbą o przyjęcie zdjęcia" loading="lazy" decoding="async"><span>Plik czeka na komputerze</span></a></li>
+      <li><a href="../../chatt/img/shots/pl-search.webp"><img src="../../chatt/img/shots/pl-search-s.webp" width="360" height="803" alt="Szukanie w rozmowie z zaznaczonymi trafieniami" loading="lazy" decoding="async"><span>Szukanie w rozmowie</span></a></li>
+      <li><a href="../../chatt/img/shots/pl-group.webp"><img src="../../chatt/img/shots/pl-group-s.webp" width="360" height="803" alt="Grupa na telefonie, trzy urządzenia, dwa dostępne" loading="lazy" decoding="async"><span>Grupa na telefonie</span></a></li>
+      <li class="wide"><a href="../../chatt/img/shots/pl-pc-keyboard.webp"><img src="../../chatt/img/shots/pl-pc-keyboard-s.webp" width="800" height="450" alt="Klawiatura z komputera: komputer pisze w Notatkach na telefonie Ani, z przyciskiem Zatrzymaj" loading="lazy" decoding="async"><span>Pisanie na telefonie z komputera</span></a></li>
+      <li><a href="../../chatt/img/shots/pl-list-dark.webp"><img src="../../chatt/img/shots/pl-list-dark-s.webp" width="360" height="803" alt="Lista rozmów w ciemnym motywie" loading="lazy" decoding="async"><span>Ciemny motyw</span></a></li>
+      <li class="wide"><a href="../../chatt/img/shots/pl-pc-appearance.webp"><img src="../../chatt/img/shots/pl-pc-appearance-s.webp" width="800" height="450" alt="Ustawienia na komputerze: styl, motyw, tło i język" loading="lazy" decoding="async"><span>Style i tła</span></a></li>
+      <li><a href="../../chatt/img/shots/pl-settings.webp"><img src="../../chatt/img/shots/pl-settings-s.webp" width="360" height="803" alt="Ustawienia na telefonie w kategoriach" loading="lazy" decoding="async"><span>Ustawienia</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="part tint" id="pobierz" data-part>
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Pobierz</span>
+      <h2>Zainstaluj Chatta na obu urządzeniach</h2>
+      <p>Za darmo w obu sklepach, a sklepy dbają o aktualizacje.</p>
+    </div>
+    <div class="stores">
+      <article class="store">
+        <div class="os">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.6l7.4-1v7H3zM11.4 4.4L21 3v8.6h-9.6zM3 12.4h7.4v7.1L3 18.4zM11.4 12.4H21V21l-9.6-1.4z"/></svg>
+          <div><h3>Windows</h3><small>Windows 10 lub 11</small></div>
+        </div>
+        <p>Zainstaluj ze Sklepu Microsoft. Po zamknięciu okna Chatt zostaje w zasobniku i nasłuchuje dalej.</p>
+        <a class="button" href="https://apps.microsoft.com/detail/9P2TCX8ZS1PV">Otwórz w Sklepie Microsoft</a>
+      </article>
+      <article class="store">
+        <div class="os">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 10h11v7.5a1.5 1.5 0 0 1-1.5 1.5h-.5v2.3a1.2 1.2 0 0 1-2.4 0V19h-2.2v2.3a1.2 1.2 0 0 1-2.4 0V19H8a1.5 1.5 0 0 1-1.5-1.5zM6.6 9a5.4 5 0 0 1 10.8 0zM8.3 3.3l1.3 2M15.7 3.3l-1.3 2M3.7 10.2a1.2 1.2 0 0 1 2.4 0v5a1.2 1.2 0 0 1-2.4 0zM17.9 10.2a1.2 1.2 0 0 1 2.4 0v5a1.2 1.2 0 0 1-2.4 0z"/></svg>
+          <div><h3>Android</h3><small>Android 7 lub nowszy · zamknięty test w Google Play</small></div>
+        </div>
+        <ol class="join">
+          <li><b>Poproś o dołączenie do grupy testerów</b><p><a href="https://groups.google.com/g/chatt-testerzy">groups.google.com/g/chatt-testerzy</a>. Prośby przyjmuję sam.</p></li>
+          <li><b>Zapisz się na test</b><p><a href="https://play.google.com/apps/testing/com.mysttic.chatt">Tym samym kontem Google</a>, gdy już zostaniesz przyjęty.</p></li>
+          <li><b>Zainstaluj z Google Play</b><p>Strona w sklepie otworzy się, gdy będziesz zapisany.</p></li>
+        </ol>
+        <a class="button" href="https://play.google.com/store/apps/details?id=com.mysttic.chatt">Otwórz w Google Play</a>
+      </article>
+    </div>
+    <p class="download-note">
+      Chatt potrzebuje drugiego urządzenia z Chattem: telefonu lub tabletu z
+      Androidem albo drugiego komputera z Windows. Coś nie działa albo czegoś
+      brakuje? Napisz na
+      <a href="mailto:kontakt@programistticsolutions.com">kontakt@programistticsolutions.com</a>.
+    </p>
+  </div>
+</section>
+
+<section class="part" id="pytania" data-part>
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Pytania</span>
+      <h2>Dobrze wiedzieć</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Ile to kosztuje?</summary>
+        <p>Nic. Chatt jest za darmo na Windows i Androidzie. Jeden dodatek, Klawiatura z komputera, jest funkcją premium i działa, gdy premium ma którekolwiek z dwóch urządzeń.</p>
+      </details>
+      <details>
+        <summary>Czy potrzebuję internetu?</summary>
+        <p>Nie. Wystarczą dwa urządzenia w tej samej sieci, nawet w sieci w ogóle bez internetu. Tylko dodatek Internet, na start wyłączony, pozwala sięgnąć do urządzenia w innej sieci.</p>
+      </details>
+      <details>
+        <summary>Moje urządzenia się nie widzą. Co teraz?</summary>
+        <p>Niektóre routery, często w sieciach dla gości, oddzielają podłączone urządzenia od siebie. Dodaj drugie urządzenie po adresie IP w zakładce W pobliżu albo włącz dodatek Bluetooth i pozwól, by rozmowę niosło radio.</p>
+      </details>
+      <details>
+        <summary>Czy działa na iPhonie albo Macu?</summary>
+        <p>Nie. Chatt jest na Windows 10 i 11 oraz na Androida 7 lub nowszego.</p>
+      </details>
+      <details>
+        <summary>Gdzie są moje wiadomości?</summary>
+        <p>Tylko na Twoich urządzeniach, w zaszyfrowanej bazie. Nigdzie indziej nie ma kopii, bo nie ma żadnego „gdzie indziej”: Chatt nie ma serwera ani kont.</p>
+      </details>
+      <details>
+        <summary>Czy ktoś może udawać mój komputer?</summary>
+        <p>Może nadać swojemu urządzeniu tę samą nazwę, ale nie ten sam klucz. Potwierdź urządzenie raz kodem QR albo sześcioma cyframi, a przy jego nazwie stanie zielony znak.</p>
+      </details>
+      <details>
+        <summary>Zainstalowałem Chatta wcześniej z tej strony. Co teraz?</summary>
+        <p>Ta kopia zostaje przy swojej wersji, bo nowe wersje trafiają już tylko do sklepów. Na Windows wersja ze Sklepu otworzy tę samą historię. Na Androidzie najpierw odinstaluj starą kopię, bo wersja z Google Play jest podpisana innym kluczem, a potem poproś komputer o oddanie historii.</p>
+      </details>
+      <details>
+        <summary>W jakich językach jest aplikacja?</summary>
+        <p>Po polsku i po angielsku. Idzie za językiem systemu, a drugi wybierzesz w Ustawieniach.</p>
+      </details>
+    </div>
+    <p class="support">
+      Jeśli chcesz wesprzeć pracę nad Chattem, możesz to zrobić na
+      <a href="https://www.buymeacoffee.com/mysttic">Buy Me a Coffee</a>.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mysttic</span>
+    <a href="../../chatt/privacy-pl.html">Polityka prywatności</a>
+    <span>Licencja Apache 2.0</span>
+    <a href="../../">Więcej od ProgramistticSolutions</a>
+    <span>Ta strona liczy odwiedziny bez ciasteczek.</span>
+  </div>
+</footer>
+
+<dialog class="viewer" aria-label="Ekran aplikacji">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="close" type="button" aria-label="Zamknij">×</button>
+  <button class="nav prev" type="button" aria-label="Poprzedni ekran">‹</button>
+  <button class="nav next" type="button" aria-label="Następny ekran">›</button>
+</dialog>
+
+<script src="../../chatt/page.js"></script>
+<script src="../../assets/visits.js" defer></script>
+</body>
+</html>

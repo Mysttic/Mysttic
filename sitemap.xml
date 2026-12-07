@@ -6,7 +6,10 @@
   </url>
   <url>
     <loc>https://programistticsolutions.com/chatt/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/chatt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/chatt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/chatt/"/>
   </url>
   <url>
     <loc>https://programistticsolutions.com/chatt/privacy-pl.html</loc>
@@ -69,6 +72,13 @@
   <url>
     <loc>https://programistticsolutions.com/mysttrainings/privacy.html</loc>
     <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://programistticsolutions.com/pl/chatt/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/chatt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/chatt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/chatt/"/>
   </url>
   <url>
     <loc>https://programistticsolutions.com/pl/mystticrock/</loc>

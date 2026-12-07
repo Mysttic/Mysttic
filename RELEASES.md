@@ -628,6 +628,25 @@ version. Its Download section says how to get the app while it is in the
 closed test on Google Play; that section is the one to replace when the app
 goes to production. It is dark only, like the app's default theme.
 
+The Chatt page does not use `assets/style.css` either. Its look is in
+`chatt/page.css` and `chatt/page.js` and is the app's default style, Calm:
+deep teal for what you press, a soft grey-green underneath, rounded cards,
+and Figtree, the style's typeface, served from `chatt/fonts/figtree.woff2`
+(SIL OFL 1.1). The first screen lies on the app's Dusk background, section
+labels are the app's day separators, and How it works is a conversation
+whose messages arrive one by one and get their second tick. It is meant for
+people with a Windows PC and an Android phone, a household on one Wi-Fi or a
+small office, not for developers: plain words, the protocol left to the
+Chatt README. Like Tunnelbox it loads `assets/theme.js` and follows the
+system's light or dark, or the choice made elsewhere on the site, with no
+switch of its own. The Polish version lives under `pl/chatt/`.
+`scripts/make_chatt_page.py` cuts the screenshots, the font and the link
+previews from the Chatt repository. The Android part of Download says how to
+join the closed test on Google Play; that is the part to replace when the
+app goes to production. The demo video and its poster stay at
+`chatt/img/chatt-demo.*` and `chatt/img/demo-poster.jpg`, where the Chatt
+README links to them.
+
 ## Updating from inside the app
 
 If the app checks for new releases itself, it reads the same list its page
