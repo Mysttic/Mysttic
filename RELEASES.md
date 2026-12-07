@@ -525,6 +525,15 @@ loads the stylesheet, the script and the pictures from the project's directory
 `mystticrock/img/pl/`, cut by `scripts/make_page_shots.py` from the game's
 store screenshots.
 
+Tunnelbox is the second, the same way: `tunnelbox/index.html` and
+`pl/tunnelbox/index.html`, with the Polish page loading
+`../../tunnelbox/page.css` and its pictures from `tunnelbox/img/pl/`. Those
+are the Polish screenshots of the panel from the project's repository
+(`docs/img/pl/` there), copied under the names the English ones have here:
+`12-kilka-polaczen.png` is `panel.png`, `09-polaczony.png` is `connected.png`,
+`08-certyfikat.png` is `certificate.png` and `15-aktualizacja.png` is
+`update.png`.
+
 Every version names all of them in its head, with whole addresses and itself
 included, and then loads the script that picks one:
 
@@ -563,6 +572,7 @@ run scripts, and what they write is committed:
 |---|---|---|
 | `scripts/make_sitemap.py` | `sitemap.xml` | after adding a page or changing one |
 | `scripts/make_og.py` | `mystticrock/img/og.jpg`, `og-pl.jpg` | after changing the headline or the screenshot (needs Pillow and Windows fonts) |
+| `scripts/make_og_tunnelbox.py` | `tunnelbox/img/og.jpg`, `og-pl.jpg` | after changing the headline or the panel screenshot (needs Pillow and Windows fonts; `--fallback` draws with Inter elsewhere) |
 | `scripts/make_page_shots.py` | `mystticrock/img/pl/*.jpg` | when the game's look changes (needs Pillow and the game's repository) |
 
 The sitemap leaves out a page that carries `noindex` and a page whose
@@ -578,6 +588,12 @@ do, and none of the apps counts anything.
 The MystticRock page does not use `assets/style.css` and `assets/theme.js`.
 It has its own look in `mystticrock/page.css` and `mystticrock/page.js`, built
 on the game's string lanes, and it is dark only, like the game.
+
+The Tunnelbox page does not use them either. Its look is in
+`tunnelbox/page.css` and `tunnelbox/page.js`, built on the panel: its navy and
+blue, the features as six connections that come up one after another, each
+with its own local address. It is dark only, like the panel. The download
+tiles still come from `assets/releases.js`, as on every other page.
 
 ## Updating from inside the app
 

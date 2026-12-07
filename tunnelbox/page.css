@@ -1,0 +1,850 @@
+/* Tunnelbox. The page is laid out like the panel it sells: the panel's navy
+   and blue, a tunnel of rings behind the headline, the top bar as a line a
+   packet travels along while the page scrolls, and the features as six
+   connections that come up one after another, each with its own local
+   address. Colours are the panel's own (app/static/style.css in the
+   project's repository). */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --stage: #070a12;
+  --bg: #0f1420;
+  --surface: #1a2233;
+  --surface2: #232e45;
+  --border: #2e3b57;
+  --text: #e8edf7;
+  --soft: #c3cbdb;
+  --quiet: #8b97ad;
+  --blue: #3b82f6;
+  --deep: #1d4ed8;
+  --addr: #8ab4ff;
+  --cyan: #38bdf8;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --off: #1f2a40;
+  --played: #1e3a8a;
+
+  /* The same condensed gothic the MystticRock page uses, so the two read as
+     one site. Bahnschrift ships with Windows; the others are its nearest
+     relatives on phones and Macs. */
+  --display: Bahnschrift, "DIN Condensed", "Avenir Next Condensed", "Roboto Condensed", sans-serif-condensed, "Arial Narrow", sans-serif;
+  --body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+
+  --gutter: clamp(1rem, 4.5vw, 2.75rem);
+  --wrap: 72rem;
+  --hud: 3.9rem;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--stage);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--hud) + 1.25rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  font: 1.0625rem/1.6 var(--body);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .button, .brand, .num {
+  font-family: var(--display);
+  font-stretch: 75%;
+  font-weight: 700;
+}
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+figure { margin: 0; }
+
+a {
+  color: inherit;
+  text-decoration-color: var(--blue);
+  text-decoration-thickness: .09em;
+  text-underline-offset: .2em;
+}
+a:hover { color: #fff; text-decoration-thickness: .16em; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 3px; }
+::selection { background: var(--deep); color: #fff; }
+
+code {
+  font: .9em var(--mono);
+  padding: .1em .35em;
+  border-radius: .3em;
+  background: rgba(138, 180, 255, .1);
+  color: #dbe6ff;
+  white-space: nowrap;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 40;
+  padding: .6rem .9rem;
+  border-radius: .4rem;
+  background: #fff;
+  color: #000;
+}
+.skip:focus { top: .6rem; }
+
+/* The stage: two blue lights that move as the page goes from one part to the
+   next (the part in view is named on <body data-scene>), and a tunnel of
+   rounded rings, the icon's shape, that flies toward the reader behind the
+   headline. */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--stage);
+  pointer-events: none;
+}
+.stage::before, .stage::after {
+  content: "";
+  position: absolute;
+  width: 110vmax;
+  height: 110vmax;
+  border-radius: 50%;
+  transition: opacity 1s ease, transform 1.4s cubic-bezier(.2, .7, .2, 1);
+}
+.stage::before {
+  left: -58vmax;
+  top: -64vmax;
+  background: radial-gradient(closest-side, rgba(29, 78, 216, .8), rgba(23, 45, 120, .45) 45%, rgba(0, 0, 0, 0) 100%);
+}
+.stage::after {
+  right: -60vmax;
+  bottom: -68vmax;
+  background: radial-gradient(closest-side, rgba(14, 116, 144, .7), rgba(12, 52, 82, .4) 45%, rgba(0, 0, 0, 0) 100%);
+}
+body[data-scene="download"] .stage::before { opacity: .55; transform: translate(10vmax, 6vmax); }
+body[data-scene="features"] .stage::before { opacity: .35; }
+body[data-scene="features"] .stage::after { opacity: .6; transform: translate(-6vmax, -10vmax); }
+body[data-scene="looks"] .stage::before { opacity: .7; transform: translate(20vmax, 4vmax); }
+body[data-scene="looks"] .stage::after { opacity: .5; }
+body[data-scene="security"] .stage::before { opacity: .4; }
+body[data-scene="security"] .stage::after { transform: translate(-36vmax, -8vmax) scale(1.15); }
+
+.rings {
+  position: absolute;
+  left: 72%;
+  top: 34%;
+  width: 0;
+  height: 0;
+  transition: opacity 1s ease;
+}
+.rings span {
+  position: absolute;
+  left: -18vmax;
+  top: -18vmax;
+  width: 36vmax;
+  height: 36vmax;
+  border: 1px solid rgba(96, 165, 250, .5);
+  border-radius: 22%;
+  opacity: 0;
+  transform: scale(var(--s, 1));
+}
+/* Without motion the rings stand still at fixed depths. */
+.rings span:nth-child(1) { --s: .25; opacity: .5; }
+.rings span:nth-child(2) { --s: .5; opacity: .35; }
+.rings span:nth-child(3) { --s: .85; opacity: .22; }
+.rings span:nth-child(4) { --s: 1.3; opacity: .14; }
+.rings span:nth-child(5) { --s: 1.9; opacity: .08; }
+.rings span:nth-child(6) { --s: 2.7; opacity: .04; }
+@media (prefers-reduced-motion: no-preference) {
+  .rings span { animation: ring-fly 12s linear infinite; animation-delay: calc(var(--i) * -2s); }
+  .rings span:nth-child(1) { --i: 0; }
+  .rings span:nth-child(2) { --i: 1; }
+  .rings span:nth-child(3) { --i: 2; }
+  .rings span:nth-child(4) { --i: 3; }
+  .rings span:nth-child(5) { --i: 4; }
+  .rings span:nth-child(6) { --i: 5; }
+}
+@keyframes ring-fly {
+  0% { transform: scale(.08) rotate(0deg); opacity: 0; }
+  15% { opacity: .55; }
+  100% { transform: scale(3) rotate(8deg); opacity: 0; }
+}
+body:not([data-scene="start"]) .rings { opacity: .25; }
+
+/* The top bar. Its parts are the parts of the page, and a packet travels
+   along them with the scroll. */
+.hud {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(.75rem, 3vw, 2rem);
+  height: var(--hud);
+  padding: 0 var(--gutter);
+  background: rgba(7, 10, 18, .82);
+  border-bottom: 1px solid rgba(46, 59, 87, .6);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: 1.35rem;
+  line-height: 1;
+  letter-spacing: .02em;
+  text-decoration: none;
+}
+.brand img {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: .45rem;
+  box-shadow: 0 0 18px -4px rgba(59, 130, 246, .9);
+}
+
+.track {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 38rem);
+}
+.bar { display: flex; gap: .3rem; }
+.bar a {
+  position: relative;
+  flex: var(--w, 1) 1 0;
+  min-width: max-content;
+  padding: .85rem .5rem .3rem 0;
+  color: var(--quiet);
+  font-size: .78rem;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.bar a::before, .bar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .36rem;
+  height: 3px;
+  border-radius: 2px;
+}
+.bar a::before { right: 0; background: var(--off); }
+.bar a::after { width: calc(var(--f, 0) * 100%); background: var(--played); }
+.bar a:hover { color: var(--text); }
+.bar a[aria-current] { color: var(--text); font-weight: 600; }
+.bar a[aria-current]::after { background: linear-gradient(90deg, var(--deep), var(--blue)); }
+.packet {
+  position: absolute;
+  left: -4px;
+  top: .175rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, .55), 0 0 14px 3px rgba(96, 165, 250, .9);
+  transform: translateX(var(--x, 0px));
+  pointer-events: none;
+}
+.now { display: none; }
+
+.langs { display: flex; gap: .15rem; }
+.langs a {
+  padding: .4rem .5rem;
+  border-radius: .4rem;
+  color: var(--quiet);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-decoration: none;
+}
+.langs a:hover { color: var(--text); }
+.langs a[aria-current] {
+  color: var(--text);
+  background: rgba(59, 130, 246, .12);
+  box-shadow: inset 0 0 0 1.5px rgba(59, 130, 246, .45);
+}
+
+/* Parts of the page. */
+.scene { padding-block: clamp(3.5rem, 11vh, 7rem); }
+
+h2 {
+  font-size: clamp(2.1rem, 4.8vw, 3.5rem);
+  line-height: .95;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+.intro {
+  max-width: 40rem;
+  margin-top: 1rem;
+  font-size: 1.14rem;
+  color: var(--soft);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 3.2rem;
+  padding: .75rem 1.5rem;
+  border-radius: .7rem;
+  background: linear-gradient(180deg, #4f8ff7, var(--blue) 55%, #2f74e8);
+  color: #fff;
+  font-size: 1.2rem;
+  line-height: 1;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, .5), 0 12px 44px -10px rgba(59, 130, 246, .9);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.button:hover {
+  color: #fff;
+  filter: brightness(1.08);
+  box-shadow: 0 0 0 1px rgba(147, 197, 253, .8), 0 14px 54px -8px rgba(59, 130, 246, 1);
+  transform: translateY(-1px);
+}
+.button.ghost {
+  background: rgba(26, 34, 51, .7);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+}
+.button.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--blue), 0 10px 40px -14px rgba(59, 130, 246, .9); }
+.button[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+.button:focus-visible { outline-width: 3px; }
+
+/* A status pill, as the panel draws one. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .28rem .75rem;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, .14);
+  color: #4ade80;
+  font-size: .85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.pill::before {
+  content: "";
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* Start. */
+.hero { padding-top: calc(var(--hud) + clamp(2.25rem, 9vh, 5.5rem)); }
+.eyebrow { margin-bottom: 1.4rem; font-family: var(--mono); font-weight: 500; font-size: .8rem; }
+h1 {
+  max-width: 13em;
+  font-size: clamp(2.6rem, 8vw, 5.8rem);
+  line-height: .9;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+}
+h1 em {
+  display: block;
+  font-style: normal;
+  background: linear-gradient(95deg, #93c5fd, var(--blue) 45%, var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lead {
+  max-width: 39rem;
+  margin-top: 1.5rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.28rem);
+  line-height: 1.55;
+  color: var(--soft);
+}
+.claim { margin-top: 1rem; color: var(--quiet); font-size: 1rem; text-wrap: pretty; }
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .9rem 1rem;
+  margin-top: 2rem;
+}
+
+/* The panel in a browser window, tilted back until the page starts moving
+   (--tilt goes from 1 to 0 in page.js; without the script it lies flat). */
+.window {
+  position: relative;
+  margin-top: clamp(2.75rem, 8vh, 4.5rem);
+  perspective: 1800px;
+}
+.window .frame {
+  overflow: hidden;
+  border-radius: .9rem;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 50px 140px -40px rgba(59, 130, 246, .7), 0 30px 60px -30px rgba(0, 0, 0, .9);
+  transform: rotateX(calc(var(--tilt, 0) * 14deg)) scale(calc(1 - var(--tilt, 0) * .04));
+  transform-origin: 50% 100%;
+}
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  height: 2.5rem;
+  padding: 0 .9rem;
+  background: #141b2a;
+  border-bottom: 1px solid var(--border);
+}
+.chrome i {
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: var(--surface2);
+}
+.chrome b {
+  flex: 0 1 22rem;
+  margin-left: .8rem;
+  overflow: hidden;
+  padding: .25rem .8rem;
+  border-radius: .5rem;
+  background: var(--stage);
+  color: var(--soft);
+  font: 400 .78rem/1.4 var(--mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chrome b span { color: var(--quiet); }
+.window img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Two notes from the panel float over the window. */
+.float {
+  position: absolute;
+  z-index: 2;
+  padding: .55rem .85rem;
+  border: 1px solid var(--border);
+  border-radius: .7rem;
+  background: rgba(26, 34, 51, .92);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .9), 0 0 30px -12px rgba(59, 130, 246, .8);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: .85rem;
+  white-space: nowrap;
+}
+.float.a { right: -1rem; top: 3.75rem; }
+.float.b { left: 2rem; bottom: -1.1rem; color: var(--addr); font-family: var(--mono); }
+.float.b::before { content: "⧉ "; color: var(--quiet); }
+.float .pill { margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .float { animation: bob 6s ease-in-out infinite; }
+  .float.b { animation-delay: -3s; }
+}
+@keyframes bob {
+  50% { transform: translateY(-8px); }
+}
+
+/* Download. */
+.release {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  margin-top: 1.75rem;
+  padding: 1rem 1.25rem;
+  border: 1.5px solid var(--blue);
+  border-radius: .9rem;
+  background: linear-gradient(90deg, rgba(59, 130, 246, .14), rgba(26, 34, 51, .6));
+  box-shadow: 0 0 40px -18px rgba(59, 130, 246, .9);
+  font-weight: 600;
+}
+.release #release-date { color: var(--quiet); font-weight: 400; }
+.badge {
+  display: inline-block;
+  padding: .15rem .6rem;
+  border-radius: .45rem;
+  background: var(--blue);
+  color: #fff;
+  font: 600 .95rem/1.4 var(--mono);
+}
+
+.tiles {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(35, 46, 69, .75), rgba(26, 34, 51, .75));
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.tile:hover {
+  border-color: rgba(59, 130, 246, .7);
+  box-shadow: 0 24px 60px -30px rgba(59, 130, 246, .9);
+}
+.tile h3 { font-size: 1.75rem; line-height: 1.05; letter-spacing: .01em; }
+.tile .what { flex: 1; color: var(--soft); }
+.tile .size { color: var(--quiet); font: .85rem/1.4 var(--mono); overflow-wrap: anywhere; }
+.glyph {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: .75rem;
+  background: linear-gradient(180deg, var(--blue), var(--deep));
+  box-shadow: 0 8px 24px -8px rgba(59, 130, 246, .9);
+  color: #fff;
+}
+.glyph svg { width: 1.45rem; height: 1.45rem; }
+
+.notes {
+  display: grid;
+  gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+  margin-top: clamp(2.25rem, 6vh, 3.5rem);
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+}
+.notes p { color: var(--soft); font-size: 1rem; }
+.kicker {
+  display: block;
+  margin-bottom: .5rem;
+  color: var(--addr);
+  font: 600 .75rem/1.3 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* What it does: six connections. Each one has a pipe from the client's
+   machine to a local address, and page.js sends a packet down the pipe while
+   the card scrolls into view (--p from 0 to 1); when it lands the connection
+   is up. Without the script every connection is already up, and read from the
+   top the six addresses are 127.0.0.2 to 127.0.0.7, one per machine. */
+.tunnels {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin: 2.5rem auto 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(59, 130, 246, .08), transparent 70%),
+    var(--bg);
+  box-shadow: 0 40px 120px -60px rgba(59, 130, 246, .6);
+}
+.tunnels-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .9rem var(--gutter);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.tunnels-head b { font: 500 .8rem/1.3 var(--mono); color: var(--quiet); }
+.tunnels-head .pill { transition: background-color .4s ease, color .4s ease, box-shadow .4s ease; }
+.conns {
+  display: grid;
+  gap: .9rem;
+  margin: 0;
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  list-style: none;
+}
+.conn {
+  --p: 1;
+  position: relative;
+  padding: 1.25rem clamp(1rem, 2.5vw, 1.6rem) 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: .9rem;
+  background: var(--surface);
+  transition: border-color .4s ease, box-shadow .4s ease;
+}
+.conn .top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.conn h3 { font-size: 1.55rem; line-height: 1.08; letter-spacing: .01em; }
+.conn p { max-width: 44rem; margin-top: .5rem; color: var(--soft); font-size: 1rem; line-height: 1.55; }
+.state { flex: none; }
+.state .wait { display: none; }
+
+/* One machine behind the connection: its name, the pipe and its address. */
+.fwd {
+  display: grid;
+  grid-template-columns: auto minmax(2rem, 1fr) auto;
+  align-items: center;
+  gap: .9rem;
+  margin-top: 1rem;
+  padding: .55rem .6rem .55rem 1rem;
+  border-radius: .6rem;
+  background: #111726;
+  font-size: .92rem;
+}
+.fwd .machine { color: var(--quiet); white-space: nowrap; }
+.fwd .pipe {
+  position: relative;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, rgba(59, 130, 246, .15), rgba(59, 130, 246, .7));
+  container-type: inline-size;
+}
+.fwd .pipe::before {
+  content: "";
+  position: absolute;
+  inset: -3px 0;
+  background: repeating-linear-gradient(90deg, rgba(147, 197, 253, .35) 0 6px, transparent 6px 14px);
+  -webkit-mask: linear-gradient(#000 0 0) center / 100% 2px no-repeat;
+  mask: linear-gradient(#000 0 0) center / 100% 2px no-repeat;
+  opacity: 0;
+}
+.fwd .packet-dot {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: .7rem;
+  height: .7rem;
+  margin-top: -.35rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, .6), 0 0 14px 3px rgba(96, 165, 250, .85);
+  transform: translateX(calc(var(--p) * 60vw));
+}
+@supports (width: 1cqw) {
+  .fwd .packet-dot { transform: translateX(calc(var(--p) * (100cqw - .7rem))); }
+}
+.fwd .addr {
+  padding: .3rem .6rem;
+  border-radius: .45rem;
+  background: rgba(59, 130, 246, .1);
+  color: var(--addr);
+  font: 500 .95rem/1.3 var(--mono);
+  white-space: nowrap;
+  transition: background-color .3s ease, box-shadow .3s ease, color .3s ease;
+}
+.heard {
+  padding: 0 var(--gutter) 1.5rem;
+  color: var(--quiet);
+  font-size: .95rem;
+  text-wrap: pretty;
+}
+
+/* With page.js running: a connection whose packet is still travelling says
+   so, the address lights up once when it lands, and the summary turns green
+   when all six are up. */
+.tunnels.is-live .conn:not(.up) .state .on { display: none; }
+.tunnels.is-live .conn:not(.up) .state .wait { display: inline-flex; }
+.state .wait.pill { background: rgba(245, 158, 11, .14); color: #fbbf24; }
+.tunnels.is-live .conn:not(.up) .addr { background: rgba(255, 255, 255, .04); color: #5b6b8a; }
+.tunnels.is-live .conn:not(.up) .packet-dot { box-shadow: 0 0 0 2px rgba(59, 130, 246, .3); }
+.tunnels.is-live .conn:not(.up) .pipe { background: rgba(59, 130, 246, .15); }
+.tunnels.is-live .conn.up { border-color: rgba(34, 197, 94, .35); }
+.tunnels.is-live .conn.up .addr { animation: addr-hit .6s ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+  .tunnels.is-live .conn.up .pipe::before { opacity: 1; animation: flow 1.1s linear infinite; }
+}
+@keyframes flow {
+  to { background-position: 14px 0; }
+}
+@keyframes addr-hit {
+  0% { box-shadow: 0 0 0 0 rgba(96, 165, 250, .9); background: rgba(59, 130, 246, .45); color: #fff; }
+  100% { box-shadow: 0 0 0 10px rgba(96, 165, 250, 0); }
+}
+.tunnels.is-live:not(.all) .tunnels-head .pill { background: rgba(59, 130, 246, .14); color: var(--addr); }
+.tunnels.all .tunnels-head .pill { box-shadow: 0 0 24px -4px rgba(34, 197, 94, .7); }
+
+/* How it looks: three moments, numbered, each picture in a frame. */
+.steps {
+  display: grid;
+  gap: clamp(2rem, 6vh, 3.5rem);
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  display: grid;
+  gap: 1rem clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+.num {
+  display: block;
+  font-size: clamp(3.2rem, 7vw, 5rem);
+  line-height: .85;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(96, 165, 250, .75);
+}
+.step figcaption {
+  margin-top: .6rem;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .8rem;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 30px 80px -40px rgba(59, 130, 246, .8);
+}
+
+/* Things that rise into place as they come into view, only with page.js and
+   only when the system allows motion. */
+.rise-live .rise {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+.rise-live .rise.in { opacity: 1; transform: none; }
+
+/* Security: the vault. A strip of ciphertext runs behind the heading. */
+.security .wrap { position: relative; }
+.cipher {
+  position: absolute;
+  inset: -1.5rem -10vw auto;
+  z-index: -1;
+  overflow: hidden;
+  color: rgba(96, 165, 250, .16);
+  font: 500 .8rem/1.5 var(--mono);
+  white-space: nowrap;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+  pointer-events: none;
+}
+.cipher span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .cipher span { animation: drift 40s linear infinite; }
+  .cipher span:nth-child(even) { animation-direction: reverse; }
+}
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.vault {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+}
+.vault > div {
+  position: relative;
+  padding: clamp(1.3rem, 3vw, 1.8rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(26, 34, 51, .85), rgba(15, 20, 32, .85));
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.vault > div:hover {
+  border-color: rgba(59, 130, 246, .6);
+  box-shadow: 0 20px 60px -30px rgba(59, 130, 246, .9);
+}
+.vault .glyph { margin-bottom: 1rem; }
+.vault h3 { margin-bottom: .5rem; font-size: 1.55rem; line-height: 1.1; }
+.vault p { color: var(--soft); }
+
+footer {
+  padding: 2rem 0 3rem;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  color: var(--quiet);
+  font-size: .9rem;
+}
+footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+footer a { color: var(--text); }
+
+@media (min-width: 48rem) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vault { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 56rem) {
+  .notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .step { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); }
+  .steps li:nth-child(even) .step { grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); }
+  .steps li:nth-child(even) .shot { order: -1; }
+}
+
+@media (min-width: 64rem) {
+  /* Side by side: the window turns toward the headline and straightens as
+     the page starts moving. */
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+  .hero h1 { font-size: clamp(2.8rem, 5.4vw, 4.9rem); }
+  .hero .window { margin-top: 0; perspective: 1600px; }
+  .window .frame {
+    transform: rotateY(calc(var(--tilt, 0) * -18deg)) rotateX(calc(var(--tilt, 0) * 6deg));
+    transform-origin: 0% 50%;
+  }
+  .float.a { right: -1.25rem; top: 3.25rem; }
+  .rings { left: 74%; top: 46%; }
+
+  .conn {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+  .conn .top { flex-direction: column; justify-content: flex-start; align-self: start; gap: .75rem; }
+  .conn p { margin-top: 0; }
+  .conn .fwd { grid-column: 1 / -1; }
+}
+
+@media (max-width: 47.99rem) {
+  :root { --hud: 3.4rem; }
+  .brand span, .bar a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* The bar keeps its five parts but names only the one in view. */
+  .bar a { min-width: 1.5rem; height: 1.9rem; padding: 0; }
+  .bar a::before, .bar a::after { top: .4rem; }
+  .packet { top: .22rem; }
+  .now {
+    display: block;
+    position: absolute;
+    inset: .95rem 0 auto;
+    overflow: hidden;
+    color: var(--text);
+    font-size: .74rem;
+    line-height: 1.2;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .float.a { right: .5rem; top: 3.25rem; }
+  .float.b { left: .75rem; bottom: -.9rem; }
+  .float { font-size: .75rem; }
+  .chrome b { font-size: .7rem; }
+
+  .tunnels { width: auto; border-inline: 0; border-radius: 0; }
+  .conn h3 { font-size: 1.4rem; }
+  .fwd { grid-template-columns: minmax(1.5rem, 1fr) auto; padding-left: .8rem; }
+  .fwd .machine { display: none; }
+  .rings { left: 80%; top: 22%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage::before, .stage::after, .button, .tile, .conn, .addr, .rings { transition: none; }
+}
