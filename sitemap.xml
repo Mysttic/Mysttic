@@ -26,38 +26,41 @@
   </url>
   <url>
     <loc>https://programistticsolutions.com/mystticrock/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/mystticrock/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/mystticrock/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/mystticrock/"/>
   </url>
   <url>
     <loc>https://programistticsolutions.com/mystticrock/privacy-pl.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/mystticrock/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/mystticrock/privacy-pl.html"/>
   </url>
   <url>
     <loc>https://programistticsolutions.com/mystticrock/privacy.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/mystticrock/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/mystticrock/privacy-pl.html"/>
   </url>
   <url>
     <loc>https://programistticsolutions.com/mystticrock/terms-pl.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/mystticrock/terms.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/mystticrock/terms-pl.html"/>
   </url>
   <url>
     <loc>https://programistticsolutions.com/mystticrock/terms.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/mystticrock/terms.html"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/mystticrock/terms-pl.html"/>
   </url>
   <url>
     <loc>https://programistticsolutions.com/mysttrainings/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/mysttrainings/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/mysttrainings/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/mysttrainings/"/>
   </url>
   <url>
     <loc>https://programistticsolutions.com/mysttrainings/licenses.html</loc>
@@ -69,10 +72,17 @@
   </url>
   <url>
     <loc>https://programistticsolutions.com/pl/mystticrock/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/mystticrock/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/mystticrock/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/mystticrock/"/>
+  </url>
+  <url>
+    <loc>https://programistticsolutions.com/pl/mysttrainings/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/mysttrainings/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/mysttrainings/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/mysttrainings/"/>
   </url>
   <url>
     <loc>https://programistticsolutions.com/pl/tunnelbox/</loc>

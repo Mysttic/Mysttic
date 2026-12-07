@@ -1,0 +1,413 @@
+/* mysttrainings. The page wears the app's default theme, "Fire and Blood":
+   burnt blood underneath, fire for what you press, ember for labels, Sora
+   for every word, as on the phone. The top bar is the player's progress line:
+   one segment per part of the page, filling with fire as you read. The people
+   in the background are the app's own background photos on the blood-to-clay
+   band (scripts/make_mysttrainings_page.py).
+
+   The page is for people who want to train, not for developers: few words,
+   one action (join the test), big tap targets, and it reads first on a phone. */
+
+@font-face {
+  font-family: "Sora";
+  src: url("fonts/sora.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --blood: #120809;
+  --lowest: #0c0505;
+  --low: #1a0c0b;
+  --card: #23100f;
+  --high: #2e1614;
+  --highest: #391b18;
+  --fire: #ff6a21;
+  --on-fire: #2a0b00;
+  --fire-deep: #7a2a0a;
+  --ember: #ffc24a;
+  --clay: #e3a796;
+  --text: #fbede8;
+  --soft: #baadaa;
+  --outline: #8a6660;
+  --track: #4a1a18;
+  --glass: rgba(35, 16, 15, 0.72);
+  --hair: rgba(138, 102, 96, 0.32);
+
+  --font: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gutter: clamp(1.1rem, 5vw, 3rem);
+  --wrap: 72rem;
+  --top: 4.25rem;
+  --radius: 1.5rem;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--blood);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--top) + 1rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  font: 400 1.0625rem/1.65 var(--font);
+  color: var(--text);
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(140, 32, 10, 0.45), transparent 70%),
+    radial-gradient(50rem 40rem at -10% 40%, rgba(90, 0, 17, 0.35), transparent 70%),
+    linear-gradient(var(--blood), #0e0506 60%, #170606);
+  min-height: 100vh;
+}
+
+h1, h2, h3 { margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+p, ol, ul, dl, dd, figure { margin: 0; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+p a, .aside a, .support a, .faq a { color: var(--fire); text-underline-offset: 0.2em; }
+p a:hover, .aside a:hover, .support a:hover, .faq a:hover { color: var(--ember); }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 0.4rem; }
+
+.wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
+.wrap.narrow { max-width: 50rem; }
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 20;
+  padding: 0.6rem 1rem; border-radius: 999px;
+  background: var(--fire); color: var(--on-fire); font-weight: 700; text-decoration: none;
+}
+.skip:focus { top: 1rem; }
+
+/* Labels in ember, like "ROUND 1 OF 3" over an exercise in the player. */
+.eyebrow {
+  color: var(--ember);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+/* ---------- Buttons: fire means "press" ---------- */
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+  min-height: 3.25rem; padding: 0 1.6rem;
+  border-radius: 999px; border: 1px solid transparent;
+  background: var(--fire); color: var(--on-fire);
+  font: 600 1rem/1 var(--font); text-decoration: none; white-space: nowrap;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.button:hover { background: #ff7d3d; }
+.button:active { transform: scale(0.98); }
+.button.ghost { background: transparent; color: var(--text); border-color: var(--outline); }
+.button.ghost:hover { background: var(--high); border-color: var(--clay); }
+.button svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+.button.small { min-height: 2.4rem; padding: 0 1.05rem; font-size: 0.9rem; }
+
+/* ---------- Top bar: the player's progress line ---------- */
+
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(18, 8, 9, 0.78);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--hair);
+}
+.top .bar {
+  display: flex; align-items: center; gap: 1.25rem;
+  width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto;
+  height: var(--top);
+}
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+.brand img { border-radius: 0.5rem; }
+
+.sets { display: flex; flex: 1; gap: 0.35rem; justify-content: center; }
+.sets a {
+  position: relative; flex: 0 1 auto;
+  padding: 0.4rem 0.55rem; border-radius: 999px;
+  color: var(--soft); font-size: 0.85rem; text-decoration: none; white-space: nowrap;
+}
+.sets a:hover { color: var(--text); background: var(--card); }
+.sets a[aria-current] { color: var(--text); }
+.sets a[aria-current]::after {
+  content: ""; position: absolute; left: 50%; bottom: -0.05rem; width: 0.3rem; height: 0.3rem;
+  margin-left: -0.15rem; border-radius: 50%; background: var(--fire);
+}
+
+.tools { display: flex; align-items: center; gap: 0.75rem; }
+.langs { display: flex; border: 1px solid var(--hair); border-radius: 999px; padding: 0.15rem; }
+.langs a {
+  padding: 0.25rem 0.55rem; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 600; color: var(--soft); text-decoration: none;
+}
+.langs a[aria-current] { background: var(--high); color: var(--text); }
+
+/* The line: done in fire, the rest in the dark red of an empty track. */
+.progress { height: 3px; background: var(--track); }
+.progress i { display: block; height: 100%; width: calc(var(--done, 0) * 100%); background: var(--fire); }
+.now { display: none; }
+
+@media (max-width: 64rem) {
+  .sets { display: none; }
+  .top .bar { justify-content: space-between; }
+  .now {
+    display: block; position: absolute; left: 0; right: 0; top: 100%;
+    width: min(100% - 2 * var(--gutter), var(--wrap)); margin: 0.45rem auto 0;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ember);
+    pointer-events: none; opacity: 0; transition: opacity 0.3s;
+  }
+  .now .count { color: var(--soft); }
+  .now b { font-weight: 600; }
+  body.scrolled .now { opacity: 1; }
+}
+@media (max-width: 30rem) {
+  .brand span { display: none; }
+  .tools { gap: 0.5rem; }
+}
+
+/* ---------- Hero ---------- */
+
+.hero { position: relative; overflow: hidden; padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(3rem, 8vw, 6rem); }
+.hero .wrap {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(2rem, 5vw, 4rem); align-items: center;
+}
+
+/* Four people from the app's background photos, faint, behind the phones. */
+.people {
+  position: absolute; inset: 0 0 0 auto; width: min(62%, 52rem);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%, #000 80%, transparent), linear-gradient(transparent, #000 15%, #000 70%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 35%, #000 80%, transparent), linear-gradient(transparent, #000 15%, #000 70%, transparent);
+  mask-composite: intersect;
+}
+.people img { width: 100%; height: 100%; object-fit: cover; }
+
+.hero h1 {
+  font-size: clamp(2.5rem, 5.3vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.4rem;
+}
+/* As on Today: "Today's" thin, "workout" bold. */
+.hero h1 .light { display: block; font-weight: 250; }
+.hero h1 .bold { display: block; font-weight: 700; color: var(--fire); }
+.lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--soft); max-width: 36rem; }
+.lead b { color: var(--text); font-weight: 600; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 1.1rem; }
+.claim { font-size: 0.92rem; color: var(--soft); }
+
+/* Two phones, the way the app looks in a hand. */
+.phones { position: relative; height: clamp(28rem, 52vw, 38rem); }
+.phone {
+  position: absolute; width: clamp(13rem, 21vw, 16.5rem);
+  aspect-ratio: 720 / 1606;
+  border-radius: 2.1rem; padding: 0.45rem;
+  background: linear-gradient(150deg, #3b1d1a, #1a0c0b 60%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 30px 80px -20px rgba(0, 0, 0, 0.9);
+}
+.phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 1.7rem; }
+.phone.back { left: 4%; top: 7%; transform: rotate(-4deg); filter: brightness(0.82); }
+.phone.front { right: 4%; top: 0; transform: rotate(3deg); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 40px 90px -20px rgba(0, 0, 0, 0.95), 0 0 120px -30px rgba(255, 106, 33, 0.55); }
+
+@media (max-width: 52rem) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .people { width: 100%; opacity: 0.35; }
+  .phones { height: auto; display: flex; justify-content: center; gap: 0.5rem; padding: 1rem 0 0.5rem; }
+  .phone { position: relative; inset: auto; width: min(44vw, 13rem); }
+  .phone.back { top: 1.5rem; }
+}
+
+/* ---------- Parts ---------- */
+
+.part { position: relative; padding: clamp(4rem, 9vw, 7rem) 0; }
+.part.tint { background: linear-gradient(rgba(12, 5, 5, 0.55), rgba(26, 12, 11, 0.55)); border-block: 1px solid var(--hair); }
+.part h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.1; font-weight: 700; margin-bottom: 2.25rem; }
+.intro { color: var(--soft); margin: -1rem 0 2.25rem; font-size: 1.08rem; }
+.aside { margin-top: 2rem; color: var(--soft); }
+.aside b { color: var(--text); font-weight: 600; }
+
+/* How it works: four steps along one track, like a plan's queue. */
+.steps {
+  list-style: none; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem;
+  counter-reset: step;
+}
+.steps li {
+  position: relative; padding: 1.5rem 1.4rem 1.6rem;
+  background: var(--glass); border: 1px solid var(--hair); border-radius: var(--radius);
+}
+.steps li::before {
+  content: ""; position: absolute; left: 1.4rem; right: 1.4rem; top: 0; height: 3px;
+  background: var(--track); border-radius: 3px;
+}
+.steps li.done::before, .no-motion .steps li::before { background: var(--fire); }
+.steps .n {
+  display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  background: var(--high); color: var(--fire); font-weight: 700; margin-bottom: 1.1rem;
+  transition: background-color 0.4s, color 0.4s;
+}
+.steps li.done .n, .no-motion .steps .n { background: var(--fire); color: var(--on-fire); }
+.steps h3 { font-size: 1.15rem; margin-bottom: 0.45rem; }
+.steps p { color: var(--soft); font-size: 0.98rem; }
+.steps i { font-style: normal; color: var(--text); }
+@media (max-width: 60rem) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 34rem) { .steps { grid-template-columns: 1fr; } }
+
+/* Who it is for: four people, four ways in. */
+.who { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.who article {
+  position: relative; overflow: hidden; display: flex; flex-direction: column;
+  border-radius: var(--radius); border: 1px solid var(--hair); background: var(--card);
+  min-height: 27rem;
+}
+.who img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.who article::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 25%, rgba(18, 8, 9, 0.85) 58%, var(--blood)); }
+.who article > div { position: relative; z-index: 1; margin-top: auto; padding: 1.4rem; min-height: 12.5rem; }
+.who h3 { font-size: 1.2rem; margin-bottom: 0.45rem; }
+.who p { color: var(--soft); font-size: 0.96rem; }
+.who i { font-style: normal; color: var(--fire); font-weight: 600; }
+@media (max-width: 64rem) { .who { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .who { grid-template-columns: 1fr; } .who article { min-height: 22rem; } }
+
+/* What it does: eight cards, no counts: the library and the programs keep growing. */
+.features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.feature { padding: 1.5rem; border-radius: var(--radius); background: var(--glass); border: 1px solid var(--hair); }
+.feature svg {
+  width: 2.75rem; height: 2.75rem; padding: 0.55rem; margin-bottom: 1rem;
+  border-radius: 0.9rem; background: var(--high);
+  fill: none; stroke: var(--fire); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.feature h3 { font-size: 1.1rem; margin-bottom: 0.45rem; }
+.feature p { color: var(--soft); font-size: 0.97rem; }
+@media (max-width: 64rem) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .features { grid-template-columns: 1fr; } }
+
+/* See it: the film, then the screens in a row you can swipe. */
+.film { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--hair); background: #000; box-shadow: 0 40px 120px -50px rgba(255, 106, 33, 0.45); }
+.film video { width: 100%; }
+
+.strip { display: flex; justify-content: flex-end; gap: 0.6rem; margin: 2rem 0 1rem; }
+.arrow {
+  display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%;
+  border: 1px solid var(--outline); background: var(--card); color: var(--text);
+  font: 400 1.6rem/1 var(--font); cursor: pointer;
+}
+.arrow:hover:not(:disabled) { border-color: var(--fire); color: var(--fire); }
+.arrow:disabled { opacity: 0.35; cursor: default; }
+.arrow[hidden] { display: none; }
+.gallery {
+  min-width: 0; scrollbar-width: none;
+  list-style: none; padding: 0.25rem 0 0.5rem; margin: 0;
+  display: grid; grid-auto-flow: column; --show: 6; grid-auto-columns: calc((100% - (var(--show) - 1) * 1rem) / var(--show)); gap: 1rem;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+}
+.gallery::-webkit-scrollbar { display: none; }
+@media (max-width: 64rem) { .gallery { --show: 4; } }
+@media (max-width: 40rem) { .gallery { --show: 2; } }
+.gallery li { scroll-snap-align: start; }
+.gallery a { display: block; text-decoration: none; }
+.gallery img {
+  width: 100%; aspect-ratio: 720 / 1606; object-fit: cover;
+  border-radius: 1.1rem; border: 1px solid var(--hair);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.gallery a:hover img { transform: translateY(-4px); border-color: var(--fire); }
+.gallery span { display: block; margin-top: 0.65rem; font-size: 0.85rem; color: var(--soft); }
+
+/* Join the test: the one thing the page asks for. */
+.join { overflow: hidden; }
+.join .backdrop {
+  position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none;
+  opacity: 0.4;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%), linear-gradient(transparent, #000 15%, #000 75%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 50%), linear-gradient(transparent, #000 15%, #000 75%, transparent);
+  mask-composite: intersect;
+}
+@media (max-width: 52rem) { .join .backdrop { opacity: 0.22; } }
+.join .wrap { position: relative; }
+.join-steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.join-steps li {
+  display: flex; flex-direction: column; gap: 0.5rem;
+  padding: 1.6rem; border-radius: var(--radius);
+  background: rgba(46, 22, 20, 0.82); border: 1px solid var(--hair);
+}
+.join-steps .n { color: var(--ember); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; }
+.join-steps .n::before { content: "KROK "; }
+html[lang="en"] .join-steps .n::before { content: "STEP "; }
+.join-steps h3 { font-size: 1.2rem; }
+.join-steps p { color: var(--soft); font-size: 0.97rem; flex: 1; }
+.join-steps .button { margin-top: 0.75rem; align-self: flex-start; }
+@media (max-width: 52rem) {
+  .join-steps { grid-template-columns: 1fr; }
+  .join-steps .button { align-self: stretch; }
+}
+
+/* Questions. */
+.faq { border-top: 1px solid var(--hair); }
+.faq details { border-bottom: 1px solid var(--hair); }
+.faq summary {
+  list-style: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.25rem 0; font-weight: 600; font-size: 1.08rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; flex: none; width: 0.65rem; height: 0.65rem;
+  border-right: 2px solid var(--fire); border-bottom: 2px solid var(--fire);
+  transform: rotate(45deg) translate(-2px, -2px); transition: transform 0.2s;
+}
+.faq details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.faq p { color: var(--soft); padding: 0 0 1.4rem; }
+.support { margin-top: 2.5rem; color: var(--soft); }
+
+/* ---------- Footer ---------- */
+
+footer { border-top: 1px solid var(--hair); padding: 2rem 0 2.5rem; font-size: 0.88rem; color: var(--soft); background: var(--lowest); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; align-items: center; }
+footer a { color: var(--text); text-decoration: none; }
+footer a:hover { color: var(--fire); }
+footer span:last-child { margin-left: auto; }
+@media (max-width: 40rem) { footer span:last-child { margin-left: 0; width: 100%; } }
+
+/* ---------- Viewer for the screens ---------- */
+
+.viewer {
+  width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0;
+  border: 0; background: rgba(8, 3, 4, 0.94); color: var(--text);
+}
+.viewer::backdrop { background: rgba(8, 3, 4, 0.7); }
+.viewer[open] { display: grid; place-items: center; }
+.viewer figure { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
+.viewer img { max-height: calc(100vh - 7rem); width: auto; border-radius: 1.4rem; border: 1px solid var(--hair); }
+.viewer figcaption { color: var(--soft); font-size: 0.95rem; }
+.viewer button {
+  position: absolute; display: grid; place-items: center;
+  width: 3rem; height: 3rem; border-radius: 50%;
+  border: 1px solid var(--outline); background: var(--card); color: var(--text);
+  font: 400 1.6rem/1 var(--font); cursor: pointer;
+}
+.viewer button:hover { border-color: var(--fire); color: var(--fire); }
+.viewer .close { top: 1rem; right: 1rem; }
+.viewer .prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+.viewer .next { right: 1rem; top: 50%; transform: translateY(-50%); }
+@media (max-width: 40rem) {
+  .viewer .prev, .viewer .next { top: auto; bottom: 1rem; transform: none; }
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .rise.in { opacity: 1; transform: none; }
+}

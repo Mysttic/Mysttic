@@ -534,6 +534,13 @@ unchanged under the page's names (`12-kilka-polaczen.png` is `panel.png`,
 `05-formularz-wypelniony.png` is `connection.png`, and so on) and cuts the
 16:10 tiles of the screenshot gallery from, into `tiles/` next to them.
 
+mysttrainings is the third: `mysttrainings/index.html` and
+`pl/mysttrainings/index.html`, with the Polish page loading
+`../../mysttrainings/page.css` and everything else from `mysttrainings/`. The
+Polish page shows the app's Polish screenshots (`mysttrainings/img/*.png`) and
+the Polish film; the English page shows frames of the English films
+(`mysttrainings/video/*.jpg`) and the English film.
+
 Every version names all of them in its head, with whole addresses and itself
 included, and then loads the script that picks one:
 
@@ -573,6 +580,7 @@ run scripts, and what they write is committed:
 | `scripts/make_sitemap.py` | `sitemap.xml` | after adding a page or changing one |
 | `scripts/make_og.py` | `mystticrock/img/og.jpg`, `og-pl.jpg` | after changing the headline or the screenshot (needs Pillow and Windows fonts) |
 | `scripts/make_og_tunnelbox.py` | `tunnelbox/img/og.jpg`, `og-pl.jpg` | after changing the headline or the panel screenshot (needs Pillow and Windows fonts; `--fallback` draws with Inter and DejaVu Sans Mono elsewhere) |
+| `scripts/make_mysttrainings_page.py` | `mysttrainings/img/og.jpg`, `og-pl.jpg`, `img/people/*.webp`, `img/shots/*.webp`, `fonts/sora.woff2` | after changing the headline, a screenshot or a background photo (needs Pillow with WebP, fontTools with Brotli, and the mysttrainings repository) |
 | `scripts/make_page_shots.py` | `mystticrock/img/pl/*.jpg` | when the game's look changes (needs Pillow and the game's repository) |
 | `scripts/make_tunnelbox_shots.py` | `tunnelbox/img/*.png`, `tunnelbox/img/tiles/*.webp`, and the same under `tunnelbox/img/pl/` | when the panel's screenshots change (needs Pillow with WebP and the tunnelbox repository's `docs/img/`) |
 
@@ -605,6 +613,20 @@ but has no switch of its own. The download tiles still come from
 to the home page, "More from ProgramistticSolutions", as MystticRock's does.
 The page says nothing of FortiVPN 2: that name is dropped, and only
 `fortivpn2/` stays, as the redirect old panels link to.
+
+The mysttrainings page does not use `assets/style.css` either. Its look is
+in `mysttrainings/page.css` and `mysttrainings/page.js` and is the app's own
+default theme, "Fire and Blood": burnt blood underneath, fire for what you
+press, ember for labels, and Sora, the app's typeface, served from
+`mysttrainings/fonts/sora.woff2` (SIL OFL 1.1). The people in the background
+are the app's background photos laid on a blood-to-clay band, and the top
+bar is the player's progress line, filling as the page is read. It is meant
+for people who train at home or at the gym, not for developers: plain words,
+no technical terms, and the page reads first on a phone. It names no counts
+(exercises, programs, kinds of equipment), because those grow with every
+version. Its Download section says how to get the app while it is in the
+closed test on Google Play; that section is the one to replace when the app
+goes to production. It is dark only, like the app's default theme.
 
 ## Updating from inside the app
 
