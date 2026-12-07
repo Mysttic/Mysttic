@@ -525,6 +525,15 @@ loads the stylesheet, the script and the pictures from the project's directory
 `mystticrock/img/pl/`, cut by `scripts/make_page_shots.py` from the game's
 store screenshots.
 
+Tunnelbox is the second, the same way: `tunnelbox/index.html` and
+`pl/tunnelbox/index.html`, with the Polish page loading
+`../../tunnelbox/page.css` and its pictures from `tunnelbox/img/pl/`. Those
+are the Polish screenshots of the panel from the project's repository
+(`docs/img/pl/` there), copied under the names the English ones have here:
+`12-kilka-polaczen.png` is `panel.png`, `09-polaczony.png` is `connected.png`,
+`08-certyfikat.png` is `certificate.png` and `15-aktualizacja.png` is
+`update.png`.
+
 Every version names all of them in its head, with whole addresses and itself
 included, and then loads the script that picks one:
 
@@ -563,6 +572,7 @@ run scripts, and what they write is committed:
 |---|---|---|
 | `scripts/make_sitemap.py` | `sitemap.xml` | after adding a page or changing one |
 | `scripts/make_og.py` | `mystticrock/img/og.jpg`, `og-pl.jpg` | after changing the headline or the screenshot (needs Pillow and Windows fonts) |
+| `scripts/make_og_tunnelbox.py` | `tunnelbox/img/og.jpg`, `og-pl.jpg` | after changing the headline or the panel screenshot (needs Pillow and Windows fonts; `--fallback` draws with Inter and DejaVu Sans Mono elsewhere) |
 | `scripts/make_page_shots.py` | `mystticrock/img/pl/*.jpg` | when the game's look changes (needs Pillow and the game's repository) |
 
 The sitemap leaves out a page that carries `noindex` and a page whose
@@ -578,6 +588,18 @@ do, and none of the apps counts anything.
 The MystticRock page does not use `assets/style.css` and `assets/theme.js`.
 It has its own look in `mystticrock/page.css` and `mystticrock/page.js`, built
 on the game's string lanes, and it is dark only, like the game.
+
+The Tunnelbox page does not use `assets/style.css` either. Its look is in
+`tunnelbox/page.css` and `tunnelbox/page.js`, and it is meant for the people
+who look after other companies' networks, so it reads like a tool's
+documentation rather than a game's poster: Segoe UI in sentence case, white
+or near black with one blue, plain section headings, four steps of how a
+connection runs from the RDP or SSH client to the machine at the client, and
+the panel's screens under tabs. It does load `assets/theme.js` and follows the
+site's light or dark choice, with its own switch in the header. The download
+tiles still come from `assets/releases.js`, as on every other page. The page
+says nothing of FortiVPN 2: that name is dropped, and only `fortivpn2/` stays,
+as the redirect old panels link to.
 
 ## Updating from inside the app
 
