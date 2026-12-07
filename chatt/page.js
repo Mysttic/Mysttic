@@ -1,28 +1,26 @@
-// Chatt page. The top bar marks the part being read. How it works is a
-// thread: its messages arrive one by one as it comes into view, and each one
-// gets its second tick, delivered, a moment later. The add-on switches can be
-// flipped to see them move, and say that in the app they start off. The
-// screens open in a viewer. Without this script, or with reduced motion, the
-// page is complete and still: every message is there and delivered.
+// Chatt page. The top bar marks the part being read. The demo film under the
+// headline plays by itself, muted, unless the system asks for less motion.
+// Pointing at a road beside the radar, or moving to it with the keyboard,
+// brings out its ring. The screens open in a viewer. Without this script the
+// page is complete: the film has its controls and the radar shows every road.
 (() => {
   const root = document.documentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const parts = [...document.querySelectorAll('main [data-part]')];
   const links = [...document.querySelectorAll('.sets a')];
-  const motion = !still.matches && 'IntersectionObserver' in window;
 
-  let current = -1;
+  let current = '';
   let queued = false;
   function draw() {
     queued = false;
     document.body.classList.toggle('scrolled', scrollY > 20);
     const line = scrollY + innerHeight * 0.35;
-    let at = 0;
-    parts.forEach((part, i) => { if (part.offsetTop <= line) at = i; });
-    if (scrollY + innerHeight >= root.scrollHeight - 4) at = parts.length - 1;
-    if (at !== current) {
-      current = at;
-      const id = parts[at] && parts[at].id;
+    let at = parts[0];
+    parts.forEach((part) => { if (part.offsetTop <= line) at = part; });
+    if (scrollY + innerHeight >= root.scrollHeight - 4) at = parts[parts.length - 1];
+    const id = at ? at.id : '';
+    if (id !== current) {
+      current = id;
       links.forEach((link) => {
         if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
@@ -34,53 +32,36 @@
   addEventListener('resize', queue);
   draw();
 
-  if (motion) {
-    // The thread: messages arrive in turn, then each is delivered.
-    const thread = document.querySelector('.thread');
-    if (thread) {
-      thread.classList.add('motion');
-      const msgs = [...thread.querySelectorAll('.msg')];
-      const watch = new IntersectionObserver((entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        watch.disconnect();
-        msgs.forEach((msg, i) => {
-          setTimeout(() => msg.classList.add('in'), 450 * i);
-          setTimeout(() => msg.classList.add('done'), 450 * i + 700);
-        });
-      }, { threshold: 0.25 });
-      watch.observe(thread);
-    }
-
-    const cards = [...document.querySelectorAll('.who-grid article, .feature, .addon, .store, .shield li')];
-    cards.forEach((card) => card.classList.add('rise'));
-    const riseWatch = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('in');
-      riseWatch.unobserve(entry.target);
-    }), { threshold: 0.15 });
-    cards.forEach((card) => riseWatch.observe(card));
-
-    // The demo plays by itself, muted; the controls are there either way.
-    const film = document.getElementById('demo');
-    if (film) {
-      const play = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (entry.isIntersecting) film.play().catch(() => {});
-        else film.pause();
-      }), { threshold: 0.4 });
-      play.observe(film);
-    }
+  // The film: muted, looping, playing only while it is in view.
+  const film = document.getElementById('demo');
+  if (film && !still.matches && 'IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) film.play().catch(() => {});
+      else film.pause();
+    }), { threshold: 0.3 }).observe(film);
   }
 
-  // Add-on switches: they move, and the line under them says where they start.
-  document.querySelectorAll('.addon .switch').forEach((sw) => {
-    const state = sw.closest('.addon').querySelector('.state');
-    const off = state ? state.textContent : '';
-    sw.addEventListener('click', () => {
-      const on = sw.getAttribute('aria-checked') !== 'true';
-      sw.setAttribute('aria-checked', String(on));
-      if (state) state.textContent = on ? sw.dataset.on : off;
-    });
+  // The radar: a road in focus brings out its ring.
+  const radar = document.querySelector('.radar');
+  document.querySelectorAll('.road[data-road]').forEach((road) => {
+    const on = () => radar && radar.setAttribute('data-on', road.dataset.road);
+    const off = () => radar && radar.removeAttribute('data-on');
+    road.addEventListener('pointerenter', on);
+    road.addEventListener('pointerleave', off);
+    road.addEventListener('focus', on);
+    road.addEventListener('blur', off);
   });
+
+  if (!still.matches && 'IntersectionObserver' in window) {
+    const cards = [...document.querySelectorAll('.steps li, .who article, .list li, .road, .points > div, .store')];
+    cards.forEach((card) => card.classList.add('rise'));
+    const watch = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      watch.unobserve(entry.target);
+    }), { threshold: 0.15 });
+    cards.forEach((card) => watch.observe(card));
+  }
 
   // The screens scroll sideways: the arrows move them by what is in view.
   const gallery = document.querySelector('.gallery');
@@ -96,6 +77,10 @@
     back.addEventListener('click', () => step(-1));
     forth.addEventListener('click', () => step(1));
     gallery.addEventListener('scroll', ends, { passive: true });
+    gallery.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
+    });
     addEventListener('resize', ends);
     addEventListener('load', ends);
     ends();
