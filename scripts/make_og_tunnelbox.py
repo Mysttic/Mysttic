@@ -50,12 +50,12 @@ ADDRESS_DIM = (95, 108, 132)
 PAGES = {
     "og.jpg": {
         "shot": "panel.png",
-        "title": ["A client's VPN,", "without their VPN client"],
+        "title": ["Fortinet VPN tunnels", "in a Docker container"],
         "claim": "Free · Docker · Windows, macOS, Linux",
     },
     "og-pl.jpg": {
         "shot": os.path.join("pl", "panel.png"),
-        "title": ["VPN klienta,", "bez jego klienta VPN"],
+        "title": ["Tunele VPN Fortinet", "w kontenerze Docker"],
         "claim": "Za darmo · Docker · Windows, macOS, Linux",
     },
 }

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tunnelbox, a client's VPN without their VPN client</title>
-<meta name="description" content="Fortinet SSL-VPN and IPsec tunnels running in a Docker container, driven from a page in your browser. Machines behind the VPN answer at a local address, so you connect with the RDP or SSH client you already use. Formerly FortiVPN 2.">
+<title>Tunnelbox: Fortinet VPN tunnels in a Docker container</title>
+<meta name="description" content="Fortinet SSL-VPN and IPsec tunnels in a Docker container, managed from your browser. Machines behind the VPN get a local address, so you connect with the RDP or SSH client you already use.">
 <link rel="canonical" href="https://programistticsolutions.com/tunnelbox/">
 <link rel="alternate" hreflang="en" href="https://programistticsolutions.com/tunnelbox/">
 <link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/tunnelbox/">
@@ -12,8 +12,8 @@
 <script src="../assets/lang.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ProgramistticSolutions">
-<meta property="og:title" content="Tunnelbox: a client's VPN without their VPN client">
-<meta property="og:description" content="Fortinet SSL-VPN and IPsec tunnels in a Docker container, driven from your browser. Machines behind the VPN answer at a local address.">
+<meta property="og:title" content="Tunnelbox: Fortinet VPN tunnels in a Docker container">
+<meta property="og:description" content="Fortinet SSL-VPN and IPsec tunnels in a Docker container, managed from your browser. Machines behind the VPN get a local address.">
 <meta property="og:url" content="https://programistticsolutions.com/tunnelbox/">
 <meta property="og:image" content="https://programistticsolutions.com/tunnelbox/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -33,9 +33,8 @@
   "@type": "SoftwareApplication",
   "@id": "https://programistticsolutions.com/tunnelbox/#app",
   "name": "Tunnelbox",
-  "alternateName": "FortiVPN 2",
   "url": "https://programistticsolutions.com/tunnelbox/",
-  "description": "Fortinet SSL-VPN and IPsec tunnels running in a Docker container, driven from a page in your browser. Machines behind the VPN answer at a local address.",
+  "description": "Fortinet SSL-VPN and IPsec tunnels in a Docker container, managed from your browser. Machines behind the VPN get a local address.",
   "image": "https://programistticsolutions.com/tunnelbox/img/panel.png",
   "screenshot": [
     "https://programistticsolutions.com/tunnelbox/img/panel.png",
@@ -68,10 +67,10 @@
       <span>Tunnelbox</span>
     </a>
     <nav class="nav" aria-label="Page sections">
+      <a href="#how">How it works</a>
       <a href="#features">Features</a>
-      <a href="#looks">How it looks</a>
+      <a href="#screens">Screenshots</a>
       <a href="#security">Security</a>
-      <a href="https://github.com/Mysttic/tunnelbox">GitHub</a>
     </nav>
     <div class="tools">
       <div class="langs">
@@ -96,14 +95,13 @@
 <section class="hero" id="top">
   <div class="wrap">
     <div class="copy">
-      <a class="notice" href="#migrate">Formerly FortiVPN 2 <span>How to move</span></a>
-      <h1>A client's VPN, <br>without their VPN client</h1>
+      <h1>Fortinet VPN tunnels <br>in a Docker container</h1>
       <p class="lead">
-        Fortinet SSL-VPN and IPsec tunnels run inside a container and are driven from a
-        page in your browser. The machines behind them answer at a local address, so
-        you connect with the RDP or SSH client you already have.
+        Connect to your clients' FortiGate gateways over SSL-VPN or IPsec without
+        installing their VPN client. The tunnels are managed from a page in your
+        browser, and each machine behind them gets a local address for your RDP or
+        SSH client.
       </p>
-      <p class="claim">Your own network stays out of it. Nothing to install but Docker.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#download">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
@@ -116,6 +114,7 @@
       </div>
       <p class="meta">
         <span>Latest release <b id="release-version">checking…</b><span id="release-date"></span></span>
+        <span>Windows, macOS, Linux</span>
         <span>Free and open source, MIT licence</span>
       </p>
     </div>
@@ -132,115 +131,111 @@
   </div>
 </section>
 
-<section class="section soft" id="features">
+<section class="section soft" id="how">
   <div class="wrap">
     <div class="head">
-      <p class="label">What it does</p>
-      <h2>A tunnel per client, each in its own network namespace, and a local address for every machine you need to reach.</h2>
+      <h2>How it works</h2>
     </div>
+    <ol class="flow" aria-label="How a connection runs">
+      <li class="step">
+        <span class="n" aria-hidden="true">1</span>
+        <h3>RDP or SSH client</h3>
+        <p>On your computer, you connect to the local address of the machine.</p>
+        <code class="val">127.0.0.2:13391</code>
+      </li>
+      <li class="step">
+        <span class="n" aria-hidden="true">2</span>
+        <h3>Tunnelbox</h3>
+        <p>Runs in Docker and passes the connection into that client's tunnel.</p>
+        <span class="val">Client Alfa</span>
+      </li>
+      <li class="step">
+        <span class="n" aria-hidden="true">3</span>
+        <h3>VPN tunnel</h3>
+        <p>SSL-VPN or IPsec to the client's FortiGate.</p>
+        <code class="val">vpn.alfa.pl</code>
+      </li>
+      <li class="step">
+        <span class="n" aria-hidden="true">4</span>
+        <h3>Machine at the client</h3>
+        <p>The connection reaches the server in the client's network.</p>
+        <span class="val">RDP server</span>
+      </li>
+    </ol>
+  </div>
+</section>
 
-    <figure class="topo">
-      <div class="topo-grid">
-        <span class="bound pc" aria-hidden="true"></span>
-        <span class="bound box" aria-hidden="true"></span>
-        <div class="col c1">
-          <p class="col-h"><b>This computer</b><span>Your RDP or SSH client connects here</span></p>
-          <div class="node ep r1"><code>127.0.0.2:13391</code><small>RDP server</small></div>
-          <div class="node ep r2"><code>127.0.0.3:13392</code><small>SQL database</small></div>
-          <div class="node ep r3"><code>127.0.0.4:13393</code><small>File server</small></div>
-        </div>
-        <span class="wire w1 r1" aria-hidden="true"></span>
-        <span class="wire w1 r2" aria-hidden="true"></span>
-        <span class="wire w1 r3" aria-hidden="true"></span>
-        <div class="col c2" data-via="Forwarded ports">
-          <p class="col-h"><b>Tunnelbox, in Docker</b><span>A network namespace per client</span></p>
-          <div class="node ns r12"><b>Client Alfa</b><small>netns vpn1 · openfortivpn</small></div>
-          <div class="node ns r3"><b>Client Beta</b><small>netns vpn2 · strongSwan</small></div>
-        </div>
-        <span class="wire w2 r12"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>SSL-VPN</i></span>
-        <span class="wire w2 r3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>IPsec</i></span>
-        <div class="col c3" data-via="SSL-VPN and IPsec tunnels">
-          <p class="col-h"><b>Client networks</b><span>Behind their FortiGate</span></p>
-          <div class="node net r12"><b>vpn.alfa.pl</b><div class="machines"><span>RDP server</span><span>SQL database</span></div></div>
-          <div class="node net r3"><b>brama.beta.pl</b><div class="machines"><span>File server</span></div></div>
-        </div>
-      </div>
-      <figcaption>
-        Two clients, three machines. Each machine answers at its own loopback address on
-        this computer, and each client's tunnel runs in its own network namespace inside
-        the container.
-      </figcaption>
-    </figure>
-
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="head">
+      <h2>Features</h2>
+    </div>
     <div class="grid3">
       <div class="card">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14m-4-4 4 4-4 4M20 16H6m4-4-4 4 4 4"/></svg></span>
-        <h3>Both kinds of tunnel</h3>
+        <h3>SSL-VPN and IPsec</h3>
         <p>
-          Forti SSL-VPN, and IPsec for FortiGate dial-up: IKEv1 with a shared key
-          and XAuth, IKEv1 or IKEv2 on the key alone. A FortiToken is appended to
-          the password, which is how XAuth takes it. Certificate and EAP
-          authentication are not supported; for those, SSL-VPN remains.
+          Forti SSL-VPN, and IPsec for FortiGate dial-up: IKEv1 with a pre-shared
+          key and XAuth, or IKEv1 and IKEv2 with the key alone. A FortiToken code is
+          appended to the password. Certificate and EAP authentication are not
+          supported; for those, use SSL-VPN.
         </p>
       </div>
       <div class="card">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
         <h3>Several clients at once</h3>
         <p>
-          Every connection lives in its own network namespace, so two clients
-          using the same address ranges do not collide. SSL-VPN and IPsec mix
-          freely.
+          Each connection runs in its own network namespace, so clients with the
+          same address ranges do not collide. SSL-VPN and IPsec connections can run
+          side by side.
         </p>
       </div>
       <div class="card">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/></svg></span>
-        <h3>An address per machine</h3>
+        <h3>A local address per machine</h3>
         <p>
-          Each forwarded port gets its own loopback address, <code>13391</code> on
-          <code>127.0.0.2</code> and so on. Windows files RDP credentials under
-          the address without the port, so one shared <code>localhost</code> would
-          have machines overwriting each other's passwords.
+          Each forwarded port gets its own loopback address: <code>127.0.0.2:13391</code>,
+          <code>127.0.0.3:13392</code> and so on. Windows stores RDP credentials per
+          address, without the port, so with a shared <code>localhost</code> the
+          machines would overwrite each other's passwords.
         </p>
       </div>
       <div class="card">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg></span>
-        <h3>An unknown certificate is one click</h3>
+        <h3>Unknown certificates</h3>
         <p>
-          The first connection usually presents a certificate the panel has not
-          seen. It offers to trust it and carry on, instead of asking you to copy
-          hashes between files.
+          When a gateway presents a certificate the panel has not seen, the panel
+          offers to trust it and connect. No hashes to copy between files.
         </p>
       </div>
       <div class="card">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
-        <h3>Remote desktop without the ceremony</h3>
+        <h3>RDP from the panel</h3>
         <p>
-          “Connect over RDP” opens the remote desktop straight at the address:
-          no <code>.rdp</code> file saved, no unknown-publisher warning, clipboard
-          and printers working from the first second. A machine can also be added
-          to a connection that is already up, without dropping it.
+          “Connect over RDP” opens Remote Desktop at the machine's address, with
+          clipboard and printers, without saving an <code>.rdp</code> file and without
+          an unknown-publisher warning. Machines can be added to a running connection
+          without dropping it.
         </p>
       </div>
       <div class="card">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg></span>
-        <h3>It updates itself</h3>
+        <h3>Updates</h3>
         <p>
-          Once a day the panel asks GitHub whether a newer version exists and
-          shows a bar above the list with the version, the date and the size. On
-          Windows one button downloads and installs it, keeping the connections
-          you saved. Turn the check off and the panel talks to nothing but your
-          tunnels.
+          Once a day the panel checks GitHub for a newer version and shows its number,
+          date and size. On Windows one button downloads and installs it and keeps
+          saved connections. The check can be turned off; the panel then connects to
+          nothing but your tunnels.
         </p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="looks">
+<section class="section soft" id="screens">
   <div class="wrap">
     <div class="head">
-      <p class="label">How it looks</p>
-      <h2>The moments that usually cost the most time, and the one that used to cost a download.</h2>
+      <h2>Screenshots</h2>
     </div>
     <div class="tour" data-tabs>
       <div class="tabs" role="tablist" aria-label="Screens of the panel" hidden>
@@ -250,15 +245,12 @@
       </div>
       <figure class="screen" id="screen-certificate" role="tabpanel" aria-labelledby="tab-certificate">
         <div class="stage"><img src="img/certificate.png" width="1624" height="520" alt="A prompt offering to trust an unknown server certificate and connect" loading="lazy" decoding="async"></div>
-        <figcaption>An unknown certificate, answered in place</figcaption>
       </figure>
       <figure class="screen" id="screen-connected" role="tabpanel" aria-labelledby="tab-connected">
         <div class="stage"><img src="img/connected.png" width="1624" height="436" alt="A connected profile showing the local address of a machine with a copy button" loading="lazy" decoding="async"></div>
-        <figcaption>Connected, with the address to paste into your client</figcaption>
       </figure>
       <figure class="screen" id="screen-update" role="tabpanel" aria-labelledby="tab-update">
         <div class="stage"><img src="img/update.png" width="2000" height="938" alt="A bar above the connection list announcing a newer version with its date and size" loading="lazy" decoding="async"></div>
-        <figcaption>A newer version, found on GitHub and installed from the panel</figcaption>
       </figure>
     </div>
   </div>
@@ -267,51 +259,49 @@
 <section class="section invert" id="security">
   <div class="wrap">
     <div class="head">
-      <p class="label">Security</p>
-      <h2>Credentials for someone else's network deserve more care than a text file.</h2>
+      <h2>Security</h2>
     </div>
     <div class="grid2">
       <div class="item">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-        <h3>Profiles encrypted on disk</h3>
+        <h3>Encrypted profiles</h3>
         <p>
-          One master password unlocks the panel, and everything saved sits
-          encrypted under it with scrypt and AES-256-GCM. It cannot be recovered,
-          which is the point, so it is worth remembering.
+          Saved connections are encrypted with scrypt and AES-256-GCM under a
+          master password, which also unlocks the panel. The password cannot be
+          recovered.
         </p>
       </div>
       <div class="item">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg></span>
-        <h3>Reachable from this computer only</h3>
+        <h3>Local access only</h3>
         <p>
-          The panel and every forwarded port listen on the loopback range and
-          nowhere else, and the panel answers only to this computer's own names.
-          Nothing on your network can reach a tunnel you opened.
+          The panel and every forwarded port listen only on the loopback range, and
+          the panel answers only to this computer's own names. Other devices on your
+          network cannot reach the tunnels.
         </p>
       </div>
       <div class="item">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.3-7 10-4-1.7-7-5.6-7-10V6z"/></svg></span>
-        <h3>Your network stays yours</h3>
+        <h3>Separate from your network</h3>
         <p>
-          The tunnel is established inside the container, not in your operating
-          system's routing. Your machine does not join the client's network; it
-          only talks to the forwards you asked for.
+          Tunnels are set up inside the container, not in your system's routing.
+          Your computer does not join the client's network; it only reaches the
+          forwarded ports.
         </p>
       </div>
       <div class="item">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg></span>
-        <h3>A backup you can carry</h3>
+        <h3>Encrypted export</h3>
         <p>
-          Settings export every connection to one <code>.enc</code> file, still
-          encrypted under the master password, for a backup or for moving the
-          panel to another computer. The export button is on the lock screen too,
-          so a copy does not require unlocking the vault.
+          Settings export all connections to one <code>.enc</code> file, encrypted
+          with the master password, for a backup or a move to another computer.
+          Export is also available on the lock screen.
         </p>
       </div>
     </div>
     <p class="policy">
-      Found a vulnerability? The <a href="https://github.com/Mysttic/tunnelbox/blob/main/SECURITY.md">security policy</a>
-      says how to report it privately.
+      To report a vulnerability privately, follow the
+      <a href="https://github.com/Mysttic/tunnelbox/blob/main/SECURITY.md">security policy</a>.
     </p>
   </div>
 </section>
@@ -319,8 +309,7 @@
 <section class="section" id="download">
   <div class="wrap">
     <div class="head">
-      <p class="label">Download</p>
-      <h2>Run it from Docker Hub, or from a package with the image inside.</h2>
+      <h2>Download</h2>
     </div>
 
     <div class="options">
@@ -356,35 +345,12 @@
       </div>
     </div>
 
-    <div class="notes">
-      <div>
-        <h3>What it needs</h3>
-        <p>
-          It needs <a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a>
-          running (on Linux, Docker Engine is enough), and nothing else. Most of the archive
-          is the image itself, which is why it is large; once it is loaded the panel works
-          with no internet beyond Docker. The panel finds later versions by itself.
-        </p>
-      </div>
-      <div>
-        <h3>The panel</h3>
-        <p>
-          The panel speaks English, or Polish if you pick it in the settings. It opens at
-          <code>http://tunnelbox.localhost:25263</code> and keeps running in the background
-          with Docker, so there is no terminal to leave open.
-        </p>
-      </div>
-      <div id="migrate">
-        <h3>Coming from FortiVPN 2</h3>
-        <p>
-          Tunnelbox is its new name, installed from scratch. Export your connections in
-          FortiVPN 2 (Settings, “Export configuration”), remove its container with
-          <code>docker rm -f fortivpn2-panel</code>, then install Tunnelbox and load the
-          file with “Import” on its first screen. The package's readme has the details.
-          Tunnelbox is not affiliated with or endorsed by Fortinet.
-        </p>
-      </div>
-    </div>
+    <p class="after">
+      Requires <a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a>
+      on Windows or macOS, or Docker Engine on Linux. The panel opens at
+      <code>http://tunnelbox.localhost:25263</code>, runs in the background with Docker
+      and is available in English and Polish.
+    </p>
   </div>
 </section>
 
@@ -395,7 +361,7 @@
     <div class="foot">
       <div>
         <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="28" height="28"><span>Tunnelbox</span></a>
-        <p>Tunnelbox, formerly FortiVPN 2. Needs Docker Desktop on Windows, macOS or Linux.</p>
+        <p>Fortinet SSL-VPN and IPsec tunnels in Docker. Not affiliated with or endorsed by Fortinet.</p>
       </div>
       <nav aria-labelledby="foot-project">
         <h2 id="foot-project">Project</h2>

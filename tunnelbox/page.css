@@ -1,6 +1,6 @@
 /* Tunnelbox. A product page for people who look after other companies'
    networks, so it reads like a tool's documentation rather than a poster:
-   plain type, a diagram of where the tunnels run, the panel itself, and the
+   plain type, four steps of how a connection runs, the panel itself, and the
    facts a careful reader checks before installing anything.
 
    Light and dark follow the rest of the site: the system setting, or the
@@ -24,7 +24,6 @@
   --brand-ink: #1d4ed8;
   --brand-soft: #eef4ff;
   --brand-line: #c7d8fb;
-  --wire: #b8c3d3;
   --code-bg: #eef2f7;
   --grid: rgba(15, 23, 42, .055);
   --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 12px 32px -18px rgba(15, 23, 42, .22);
@@ -60,7 +59,6 @@
     --brand-ink: #8ab4ff;
     --brand-soft: rgba(59, 130, 246, .1);
     --brand-line: rgba(96, 165, 250, .32);
-    --wire: #3a4658;
     --code-bg: rgba(255, 255, 255, .07);
     --grid: rgba(255, 255, 255, .04);
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -18px rgba(0, 0, 0, .6);
@@ -83,7 +81,6 @@
   --brand-ink: #8ab4ff;
   --brand-soft: rgba(59, 130, 246, .1);
   --brand-line: rgba(96, 165, 250, .32);
-  --wire: #3a4658;
   --code-bg: rgba(255, 255, 255, .07);
   --grid: rgba(255, 255, 255, .04);
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -18px rgba(0, 0, 0, .6);
@@ -270,28 +267,7 @@ code {
   mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 80%);
 }
 .hero .copy { max-width: 48rem; margin-inline: auto; text-align: center; }
-.notice {
-  display: inline-flex;
-  align-items: center;
-  gap: .6rem;
-  padding: .3rem .4rem .3rem .8rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--body);
-  font-size: .85rem;
-  text-decoration: none;
-}
-.notice span {
-  padding: .1rem .55rem;
-  border-radius: 999px;
-  background: var(--brand-soft);
-  color: var(--brand-ink);
-  font-weight: 600;
-}
-.notice:hover { border-color: var(--brand-line); color: var(--ink); }
 h1 {
-  margin-top: 1.4rem;
   font-size: clamp(2.35rem, 5.2vw, 3.8rem);
   font-weight: 700;
   line-height: 1.06;
@@ -304,7 +280,6 @@ h1 {
   font-size: clamp(1.07rem, 1.5vw, 1.2rem);
   line-height: 1.6;
 }
-.claim { margin-top: .8rem; color: var(--muted); }
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2rem; }
 .meta {
   display: flex;
@@ -363,12 +338,6 @@ h1 {
 .section { padding-block: clamp(4rem, 9vw, 6.5rem); }
 .section.soft { border-block: 1px solid var(--border); background: var(--bg-soft); }
 .head { max-width: 46rem; }
-.label {
-  margin-bottom: .8rem;
-  color: var(--brand-ink);
-  font-size: .9rem;
-  font-weight: 600;
-}
 h2 {
   font-size: clamp(1.65rem, 3vw, 2.3rem);
   font-weight: 680;
@@ -376,140 +345,80 @@ h2 {
   letter-spacing: -.022em;
 }
 
-/* What it does: where the tunnels run. Three machines on two clients'
-   networks, each reached at its own loopback address on this computer, each
-   client's tunnel in its own namespace inside the container. On a wide
-   screen the columns are one grid, so every address lines up with its
-   namespace and its network; on a narrow one they stack. */
-.topo {
-  margin-top: clamp(2.25rem, 5vw, 3.25rem);
-  padding: clamp(1.25rem, 3vw, 2.25rem);
+/* How it works: one connection, from the RDP or SSH client on this computer
+   to the machine at the client, in four steps joined by arrows. The values
+   are the ones in the screenshot of the panel above. */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.75rem;
+  margin: clamp(2rem, 4vw, 2.75rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem 1.35rem 1.45rem;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 14px;
   background: var(--surface);
   box-shadow: var(--shadow);
 }
-.topo-grid {
+.step .n {
   display: grid;
-  grid-template-columns:
-    minmax(0, 1fr) clamp(2.75rem, 6vw, 5rem)
-    minmax(0, 1.05fr) clamp(5rem, 10vw, 8rem)
-    minmax(0, 1fr);
-  grid-template-rows: auto repeat(3, auto);
-  row-gap: .75rem;
-  padding: .75rem;
-}
-.col { display: contents; }
-.c1 > * { grid-column: 1; }
-.c2 > * { grid-column: 3; }
-.c3 > * { grid-column: 5; }
-.r1 { grid-row: 2; }
-.r2 { grid-row: 3; }
-.r3 { grid-row: 4; }
-.r12 { grid-row: 2 / 4; }
-.col-h, .node, .wire { position: relative; z-index: 1; }
-.col-h { grid-row: 1; padding-bottom: .4rem; line-height: 1.35; }
-.col-h b { display: block; color: var(--ink); font-size: .875rem; font-weight: 650; }
-.col-h span { color: var(--muted); font-size: .8rem; }
-
-.bound {
-  grid-row: 1 / 5;
-  margin: -.75rem;
-  border-radius: 14px;
-}
-.bound.pc { grid-column: 1; border: 1px solid var(--border-strong); background: var(--bg-soft); }
-.bound.box { grid-column: 3; border: 1px solid var(--brand-line); background: var(--brand-soft); }
-
-.node {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: .15rem;
-  padding: .7rem .85rem;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, .06);
-}
-.node b { color: var(--ink); font-size: .92rem; font-weight: 650; }
-.node small { color: var(--muted); font-size: .8rem; line-height: 1.35; }
-.ep code {
-  padding: 0;
-  background: none;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid var(--brand-line);
+  border-radius: 50%;
+  background: var(--brand-soft);
   color: var(--brand-ink);
-  font-size: .9rem;
-  font-weight: 600;
+  font-size: .85rem;
+  font-weight: 650;
 }
-.ns small { font-family: var(--mono); font-size: .75rem; }
-.machines { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .45rem; }
-.machines span {
-  padding: .12rem .5rem;
+.step h3 {
+  margin: 1rem 0 .4rem;
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+}
+.step p { flex: 1; font-size: .95rem; }
+.step .val {
+  align-self: flex-start;
+  max-width: 100%;
+  margin-top: 1.1rem;
+  padding: .3rem .6rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 7px;
   background: var(--bg-soft);
-  color: var(--body);
-  font-size: .8rem;
+  color: var(--ink);
+  font: 500 .82rem/1.35 var(--mono);
+  overflow-wrap: anywhere;
 }
-
-/* A forwarded port: a thin line. A tunnel: a pipe with its kind on it. */
-.wire { align-self: stretch; }
-.wire.w1 { grid-column: 2; margin-inline: -.75rem; }
-.wire.w2 { grid-column: 4; }
-.wire::before, .wire::after {
+/* The arrow from the step before. */
+.step + .step::before,
+.step + .step::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
   top: 50%;
+  opacity: .6;
 }
-.w1::before { height: 2px; margin-top: -1px; background: var(--wire); }
-.w2::before {
-  height: .6rem;
-  margin-top: -.3rem;
-  border: 1px solid var(--brand-line);
-  border-radius: 999px;
-  background: var(--brand-soft);
-}
-.wire::after {
+.step + .step::before {
+  left: -2.45rem;
+  width: 1.85rem;
   height: 2px;
   margin-top: -1px;
-  background: repeating-linear-gradient(90deg, var(--brand) 0 6px, transparent 6px 16px);
-  opacity: 0;
+  background: var(--muted);
 }
-.w2::after { left: .35rem; right: .35rem; }
-.wire i {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: .3rem;
-  padding: .15rem .5rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  font: 600 .72rem/1.3 var(--sans);
-  font-style: normal;
-  white-space: nowrap;
-  transform: translate(-50%, -50%);
-}
-.wire i svg { width: .75rem; height: .75rem; color: var(--brand-ink); }
-@media (prefers-reduced-motion: no-preference) {
-  .wire::after { opacity: .85; animation: flow 1.3s linear infinite; }
-}
-@keyframes flow {
-  from { background-position: 0 0; }
-  to { background-position: 16px 0; }
-}
-.topo figcaption {
-  max-width: 48rem;
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: .9rem;
+.step + .step::after {
+  left: -.65rem;
+  margin-top: -.35rem;
+  border: .35rem solid transparent;
+  border-right: 0;
+  border-left: .5rem solid var(--muted);
 }
 
 /* The six features. */
@@ -517,7 +426,7 @@ h2 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
-  margin-top: 1rem;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
 }
 .card {
   padding: 1.5rem;
@@ -597,7 +506,6 @@ h2 {
   max-height: 100%;
   border-radius: 8px;
 }
-.screen figcaption { margin-top: .9rem; color: var(--muted); font-size: .95rem; }
 @media (prefers-reduced-motion: no-preference) {
   .is-tabs .screen { animation: show .25s ease; }
 }
@@ -659,16 +567,8 @@ h2 {
   font: .8rem/1.4 var(--mono);
   overflow-wrap: anywhere;
 }
-.notes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-  margin-top: 3rem;
-  padding-top: 2.25rem;
-  border-top: 1px solid var(--border);
-}
-.notes h3 { margin-bottom: .5rem; font-size: 1rem; font-weight: 650; }
-.notes p { font-size: .93rem; }
+.after { max-width: 46rem; margin-top: 1.75rem; color: var(--muted); font-size: .93rem; }
+.after a { color: var(--brand-ink); }
 
 /* Footer. */
 .site-footer {
@@ -712,41 +612,18 @@ h2 {
   .nav { display: none; }
   .tools { margin-left: auto; }
 
-  .topo-grid { display: flex; flex-direction: column; gap: 3rem; padding: 0; }
-  .bound, .wire { display: none; }
-  .col { display: flex; flex-direction: column; gap: .5rem; position: relative; }
-  .c1, .c2 { padding: .9rem; border-radius: 14px; }
-  .c1 { border: 1px solid var(--border-strong); background: var(--bg-soft); }
-  .c2 { border: 1px solid var(--brand-line); background: var(--brand-soft); }
-  .col-h { padding-bottom: .2rem; }
-  /* Between the stacked columns, what joins them. */
-  .c2::before, .c3::before {
-    content: "";
-    position: absolute;
-    left: 1.6rem;
-    top: -3rem;
-    height: 3rem;
-    width: 2px;
-    background: var(--wire);
-  }
-  .c3::before {
-    width: .55rem;
-    margin-left: -.27rem;
-    border: 1px solid var(--brand-line);
-    border-radius: 999px;
-    background: var(--brand-soft);
-  }
-  .c2::after, .c3::after {
-    content: attr(data-via);
-    position: absolute;
-    left: 2.5rem;
-    top: -2.05rem;
-    color: var(--muted);
-    font-size: .78rem;
-    font-weight: 600;
+  .flow { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+  .step + .step::before { top: -1.95rem; left: calc(2.3rem - 1px); width: 2px; height: 1.2rem; margin: 0; }
+  .step + .step::after {
+    top: -.75rem;
+    left: calc(2.3rem - .35rem);
+    margin: 0;
+    border: .35rem solid transparent;
+    border-bottom: 0;
+    border-top: .5rem solid var(--muted);
   }
 
-  .options, .notes, .grid2 { grid-template-columns: minmax(0, 1fr); }
+  .options, .grid2 { grid-template-columns: minmax(0, 1fr); }
   .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .foot > :first-child { grid-column: 1 / -1; }
 }

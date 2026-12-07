@@ -593,11 +593,13 @@ The Tunnelbox page does not use `assets/style.css` either. Its look is in
 `tunnelbox/page.css` and `tunnelbox/page.js`, and it is meant for the people
 who look after other companies' networks, so it reads like a tool's
 documentation rather than a game's poster: Segoe UI in sentence case, white
-or near black with one blue, a diagram of how a connection runs from this
-computer through the container to the client's network, and the panel's
-screens under tabs. It does load `assets/theme.js` and follows the site's
-light or dark choice, with its own switch in the header. The download tiles
-still come from `assets/releases.js`, as on every other page.
+or near black with one blue, plain section headings, four steps of how a
+connection runs from the RDP or SSH client to the machine at the client, and
+the panel's screens under tabs. It does load `assets/theme.js` and follows the
+site's light or dark choice, with its own switch in the header. The download
+tiles still come from `assets/releases.js`, as on every other page. The page
+says nothing of FortiVPN 2: that name is dropped, and only `fortivpn2/` stays,
+as the redirect old panels link to.
 
 ## Updating from inside the app
 
