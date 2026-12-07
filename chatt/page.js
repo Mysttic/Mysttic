@@ -35,10 +35,10 @@
   }
 
   // The radar: how far each road has scrolled in decides how far the range
-  // reaches. Beside the radar (wide windows) a road counts from the moment
-  // its middle enters the window until it sits level with the radar's centre;
-  // under the radar (phones) from the moment its top comes into view until it
-  // has settled just below the radar.
+  // reaches. Beside the radar (wide windows) a road counts as it rises to the
+  // level of the radar's centre; under the radar (phones) as it rises to
+  // settle just below it. Distances are measured in the road's own height, so
+  // the pace is the same on a small and on a tall screen.
   const scope = document.querySelector('[data-scope]');
   const bar = document.querySelector('.top');
   let range = () => {};
@@ -47,17 +47,28 @@
     const stages = [...scope.querySelectorAll('[data-stage]')];
     const reachers = [...scope.querySelectorAll('[data-reach]')];
     const marks = [...scope.querySelectorAll('[data-r]')].map((el) => ({ el, r: Number(el.dataset.r) }));
-    const stops = [38, 82, 190, 272];
+    const stops = [38, 90, 180, 270];
     const ease = (x) => x * x * (3 - 2 * x);
     let drawn = -1;
+    let sized = [0, 0];
     scope.classList.add('is-live');
     range = () => {
       const height = innerHeight;
       const header = bar ? bar.offsetHeight : 0;
+      const tall = pin.offsetHeight;
+      const size = stages[0].offsetHeight;
       const beside = pin.getBoundingClientRect().right <= stages[0].getBoundingClientRect().left + 1;
-      const under = header + pin.offsetHeight;
-      const from = beside ? height : height - (height - under) * 0.08;
-      const to = beside ? (header + height) / 2 : under + (height - under) * 0.2;
+      const last = stages[stages.length - 1].offsetHeight;
+      if (tall !== sized[0] || last !== sized[1]) {
+        sized = [tall, last];
+        scope.style.setProperty('--pin', tall + 'px');
+        scope.style.setProperty('--last', last + 'px');
+      }
+      // Where the pinned radar sits: its centre (beside) or its lower edge (under).
+      const centre = Math.max(header + 16, (height + header - tall) / 2) + tall / 2;
+      const under = header + tall;
+      const to = beside ? centre - size * 0.12 : under + Math.min((height - under) * 0.12, 48);
+      const from = to + size * (beside ? 0.6 : 0.7);
       let reach = stops[0];
       let now = -1;
       stages.forEach((stage, i) => {

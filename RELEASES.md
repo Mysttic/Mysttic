@@ -638,12 +638,11 @@ under the headline. The page's own picture is the Range section: a radar
 with the reader in the middle stays in view while the three roads scroll
 past it, and the lit range grows with the scroll, from Bluetooth through
 Wi-Fi to the internet. Without the script, or when the system asks for less
-motion, the radar shows every road at once. It shows only roads that work
-today, plus Wi-Fi Direct marked as coming soon (Chatt issue #140); a new
-road gets a ring when it ships. The page is meant for people with a Windows
-PC and an Android phone, not for developers: few words, one heading and one
-short sentence per thing, the protocol left to the Chatt README. The Polish
-version lives under `pl/chatt/`.
+motion, the radar shows every road at once. It shows only the three roads
+that work today; a new road gets a ring when it ships. The page is meant for
+people with a Windows PC and an Android phone, not for developers: few
+words, one heading and one short sentence per thing, the protocol left to
+the Chatt README. The Polish version lives under `pl/chatt/`.
 `scripts/make_chatt_page.py` cuts the screenshots, the font and the link
 previews from the Chatt repository. The Android part of Download says how to
 join the closed test on Google Play; that is the part to replace when the

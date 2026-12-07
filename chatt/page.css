@@ -14,8 +14,8 @@
            width of the page.
    LAYOUT  one pattern for every list: a thin line, a heading, a sentence.
 
-   The radar shows only roads that work today, plus Wi-Fi Direct marked as
-   coming soon (Chatt issue #140). */
+   The radar shows the three roads that work today: Bluetooth, Wi-Fi and the
+   internet. */
 
 @font-face {
   font-family: "Figtree";
@@ -117,14 +117,17 @@ h3 .tag { margin-left: .4rem; }
 
 /* ---------- start ---------- */
 
-.hero { position: relative; isolation: isolate; padding: clamp(2.2rem, 6vw, 4.5rem) 0 clamp(3.5rem, 8vw, 6rem); }
+.hero { position: relative; isolation: isolate; padding: clamp(2.2rem, 6vw, 4.5rem) 0 clamp(2.75rem, 6vw, 4.5rem); }
 .hero::before {
   content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--header)) 0 auto; height: 48rem; pointer-events: none;
   background:
     radial-gradient(58rem 30rem at 18% 0, rgba(124, 205, 213, .17), transparent 70%),
     radial-gradient(40rem 24rem at 92% 6%, rgba(91, 208, 143, .07), transparent 70%);
 }
-.lead { max-width: 44rem; margin-top: clamp(1.2rem, 2.6vw, 2rem); color: var(--text); font-size: clamp(1.15rem, 2.1vw, 1.5rem); line-height: 1.4; }
+.lead { margin-top: clamp(1.2rem, 2.6vw, 2rem); color: var(--text); font-size: clamp(1.15rem, 1.9vw, 1.45rem); line-height: 1.4; text-wrap: pretty; }
+/* Two sentences: side by side where the page is wide enough, else one under
+   the other, never broken in the middle of the second. */
+@media (min-width: 700px) { .lead span { display: inline-block; } }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: clamp(1.5rem, 3vw, 2.2rem); }
 .facts { color: var(--muted); font-size: .97rem; }
 .film {
@@ -136,7 +139,7 @@ h3 .tag { margin-left: .4rem; }
 
 /* ---------- parts ---------- */
 
-.part { padding: clamp(3.5rem, 9vw, 7rem) 0; border-top: 1px solid var(--line); }
+.part { padding: clamp(3rem, 7vw, 5.5rem) 0; border-top: 1px solid var(--line); }
 
 .items {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -151,13 +154,15 @@ h3 .tag { margin-left: .4rem; }
 
 /* ---------- range: the radar stays, the roads scroll past ---------- */
 
-.range { padding-bottom: clamp(2rem, 5vw, 4rem); }
-/* The pin's bottom margin, taken back by the roads' top margin, lets the radar
-   go as the last road reaches it, so that road is not left hidden under it. */
-.scope { position: relative; --stage: 46vh; }
+.range { padding-bottom: clamp(1.5rem, 4vw, 3rem); }
+/* On a phone the radar sticks under the top bar and the roads pass below it.
+   The pin's bottom margin, taken back by the roads' top margin, lets the
+   radar go as the last road reaches it, so that road is not left hidden
+   under it. page.js sets --last to the last road's real height. */
+.scope { position: relative; --stage: min(44vh, 24rem); --last: 13rem; }
 .pin {
-  position: sticky; top: var(--header); z-index: 2; display: grid; justify-items: center; gap: .7rem;
-  margin: 1.5rem 0 var(--stage); padding: .9rem 0 .8rem; background: var(--bg);
+  position: sticky; top: var(--header); z-index: 2; display: grid; justify-items: center; gap: .6rem;
+  margin: .75rem 0 var(--last); padding: 1.1rem 0 .7rem; background: var(--bg);
 }
 .pin::after { content: ""; position: absolute; inset: 100% 0 auto; height: 1.6rem; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
 .radar { width: min(74vw, 26rem, 40vh); aspect-ratio: 1; }
@@ -165,43 +170,45 @@ h3 .tag { margin-left: .4rem; }
 .e2e { display: flex; align-items: center; gap: .5rem; color: var(--ok); font-size: .92rem; font-weight: 600; line-height: 1.3; }
 .e2e svg { flex: none; width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-.stages { margin-top: calc(-1 * var(--stage)); }
-.stage { display: grid; align-content: start; gap: .55rem; min-height: var(--stage); padding: 1.75rem 0 1.5rem; }
-.road { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; color: var(--glow); font-size: 1.05rem; font-weight: 700; letter-spacing: .01em; }
+.stages { margin-top: calc(-1 * var(--last)); }
+.stage { display: grid; align-content: start; gap: .5rem; min-height: var(--stage); padding: 1.5rem 0 1.25rem; }
+.stage:last-child { min-height: 0; }
+.road { color: var(--glow); font-size: 1.1rem; font-weight: 700; letter-spacing: .01em; }
 .reach { font-size: clamp(2.3rem, 4.3vw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
 .stage > p:not(.road) { max-width: 26rem; color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.2rem); }
-.stage .soon { justify-self: start; margin-top: .3rem; padding: .25rem .7rem; border: 1px dashed #3b6266; border-radius: 999px; color: var(--muted); font-size: .88rem; }
 
+/* Wide windows: the radar on the left, level with the middle of the window
+   (page.js sets --pin to its height), the roads passing on the right. */
 @media (min-width: 861px) {
-  .scope { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2.5rem, 6vw, 5rem); }
+  .scope {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2.5rem, 6vw, 5rem);
+    margin-top: clamp(.5rem, 2vw, 1.5rem); --stage: min(58vh, 34rem);
+  }
   .pin {
-    align-self: start; align-content: center; gap: 1.1rem;
-    height: calc(100vh - var(--header)); margin: 0; padding: 1rem 0; background: none;
+    top: max(var(--header) + 1rem, (100vh + var(--header) - var(--pin, 36rem)) / 2);
+    align-self: start; gap: 1rem; margin: 0; padding: .5rem 0; background: none;
   }
   .pin::after { display: none; }
-  .radar { width: min(100%, 37rem, 100vh - var(--header) - 6rem); }
+  .radar { width: min(100%, 34rem, 100vh - var(--header) - 7rem); }
   .e2e { font-size: 1rem; }
-  .stages { margin: 0; padding: 30vh 0 26vh; }
-  .stage { align-content: center; min-height: 78vh; padding: 0; }
+  .stages { margin: 0; padding: min(6vh, 3.5rem) 0 8rem; }
+  .stage { align-content: center; padding: 0; }
+  .stage:last-child { min-height: var(--stage); }
 }
 
 /* The radar itself. Every mark is lit by default; under .is-live (set by
    page.js) a mark is dim until the range reaches it and gets .on. */
-.radar .grid line, .radar .grid circle { fill: none; stroke: var(--line); stroke-width: 1; }
+.radar .grid line { fill: none; stroke: var(--line); stroke-width: 1; }
 .radar .reach-zone { fill: url(#reach-fill); }
 .radar .front { fill: none; stroke: var(--glow-2); stroke-width: 2.5; opacity: 0; }
 .radar .ring { fill: none; stroke: var(--glow); stroke-width: 1.5; transition: stroke .35s ease, stroke-opacity .35s ease; }
-.radar .ring.wd { stroke-dasharray: 3 8; stroke-opacity: .6; }
 .radar .name {
   fill: var(--ink); font: 700 26px var(--font); letter-spacing: .01em; text-anchor: middle; transition: opacity .35s ease;
 }
-.radar .name.soon { fill: var(--muted); font-weight: 600; font-size: 20px; }
 .radar .me circle { fill: var(--glow); }
-
 .radar .me text { fill: var(--on-glow); font: 800 19px var(--font); text-anchor: middle; }
 @media (min-width: 861px) {
   .radar .name { font-size: 19px; }
-  .radar .name.soon { font-size: 15px; }
   .radar .me text { font-size: 16px; }
 }
 .radar .blip { fill: var(--ink); transform-box: fill-box; transform-origin: center; transition: opacity .4s ease, transform .5s cubic-bezier(.2, 1.4, .4, 1); }
@@ -210,12 +217,11 @@ h3 .tag { margin-left: .4rem; }
 .radar .sweep .edge { fill: none; stroke: var(--glow); stroke-width: 1.5; stroke-opacity: .7; }
 
 .is-live .ring:not(.on) { stroke: #2b4a4d; }
-.is-live .ring.wd:not(.on) { stroke-opacity: 1; }
 .is-live .name:not(.on) { opacity: 0; }
 .is-live .blip:not(.on) { opacity: 0; transform: scale(.2); }
 .is-live .halo:not(.on) { opacity: 0; }
 .is-live .front { opacity: .9; filter: drop-shadow(0 0 6px rgba(124, 205, 213, .9)); }
-.is-live .stage { opacity: calc(.25 + .75 * var(--p, 0)); transform: translateY(calc((1 - var(--p, 0)) * 1.25rem)); }
+.is-live .stage { opacity: min(1, .3 + 1.2 * var(--p, 0)); transform: translateY(calc((1 - var(--p, 0)) * 1rem)); }
 .is-live .stage.now .reach { color: var(--glow); }
 .is-live .reach { transition: color .3s ease; }
 
