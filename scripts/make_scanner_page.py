@@ -50,13 +50,10 @@ SHOTS_LIST = [
     ("extension-medicine-5-works.png", "pack-after"),
     ("configurator-preview.png", "preview"),
     ("configurator-profiles.png", "profiles"),
-    ("configurator-test.png", "test"),
     ("configurator-update.png", "update"),
     ("extension-date-format.png", "date-format"),
     ("extension-learn-3-fields.png", "learn-fields"),
     ("agent-learn-3-recording.png", "agent-recording"),
-    ("agent-profiles.png", "agent-profiles"),
-    ("wiring-minimal.png", "wiring"),
 ]
 
 TILE = (960, 600)
