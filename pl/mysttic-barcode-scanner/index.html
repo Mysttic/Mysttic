@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mysttic-barcode-scanner: partia i termin ważności jednym skanem</title>
+<meta name="description" content="Czytnik kodów na USB, który odczytuje kod z etykiety, rozkłada go na kod produktu, termin ważności, partię i numer seryjny i wpisuje każdą wartość w jej pole w Twoim programie. Działa jak klawiatura, niczego nie trzeba instalować.">
+<link rel="canonical" href="https://programistticsolutions.com/pl/mysttic-barcode-scanner/">
+<link rel="alternate" hreflang="en" href="https://programistticsolutions.com/mysttic-barcode-scanner/">
+<link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/mysttic-barcode-scanner/">
+<link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/mysttic-barcode-scanner/">
+<script src="../../assets/lang.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProgramistticSolutions">
+<meta property="og:title" content="mysttic-barcode-scanner: partia i termin ważności jednym skanem">
+<meta property="og:description" content="Czytnik rozkłada kod z etykiety i wpisuje każdą wartość w jej pole: kod produktu, termin ważności, partię, numer seryjny. Klawiatura USB, nic do instalowania.">
+<meta property="og:url" content="https://programistticsolutions.com/pl/mysttic-barcode-scanner/">
+<meta property="og:image" content="https://programistticsolutions.com/mysttic-barcode-scanner/img/og-pl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Etykieta z kodem DataMatrix i formularz z czterema wypełnionymi polami">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../mysttic-barcode-scanner/img/icon.svg">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../mysttic-barcode-scanner/page.css">
+<script src="../../assets/theme.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://programistticsolutions.com/mysttic-barcode-scanner/#app",
+      "name": "mysttic-barcode-scanner",
+      "url": "https://programistticsolutions.com/pl/mysttic-barcode-scanner/",
+      "description": "Firmware i konfigurator programowalnego czytnika kodów na USB: rozkłada kod na pola i wpisuje każdą wartość w jej pole formularza.",
+      "image": "https://programistticsolutions.com/mysttic-barcode-scanner/img/og-pl.jpg",
+      "screenshot": [
+        "https://programistticsolutions.com/mysttic-barcode-scanner/img/shots/pack-after.webp",
+        "https://programistticsolutions.com/mysttic-barcode-scanner/img/shots/preview.webp",
+        "https://programistticsolutions.com/mysttic-barcode-scanner/img/shots/profiles.webp"
+      ],
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Każdy system, który przyjmuje klawiaturę USB",
+      "inLanguage": ["pl", "en"],
+      "downloadUrl": "https://programistticsolutions.com/pl/mysttic-barcode-scanner/#pobierz",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ProgramistticSolutions",
+        "url": "https://programistticsolutions.com/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "mysttic-barcode-scanner: cztery drogi do formularza",
+      "description": "Konfigurator z dysku czytnika, potem formularz wypełniany TAB-ami, strona, która sama rozkłada kod, rozszerzenie przeglądarki wypełniające formularz po nazwach pól i agent Windows wypełniający program.",
+      "thumbnailUrl": "https://programistticsolutions.com/mysttic-barcode-scanner/img/demo-poster.jpg",
+      "contentUrl": "https://programistticsolutions.com/mysttic-barcode-scanner/img/mysttic-barcode-scanner-demo.mp4",
+      "uploadDate": "2026-08-31T00:00:00+02:00",
+      "duration": "PT1M17S",
+      "inLanguage": "pl"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#start"><img src="../../mysttic-barcode-scanner/img/icon.svg" alt="" width="30" height="30"><span>mysttic<i>-</i>barcode<i>-</i>scanner</span></a>
+    <nav class="sets" aria-label="Części strony">
+      <a href="#jak">Jak to działa</a>
+      <a href="#gdzie">Gdzie pomaga</a>
+      <a href="#ekrany">Ekrany</a>
+      <a href="#zbuduj">Zbuduj</a>
+      <a href="#pytania">Pytania</a>
+    </nav>
+    <div class="langs">
+      <a href="../../mysttic-barcode-scanner/" hreflang="en" lang="en" data-lang="en" aria-label="English">EN</a>
+      <a href="./" hreflang="pl" lang="pl" data-lang="pl" aria-current="true" aria-label="Polski">PL</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="start" data-part>
+  <div class="wrap">
+    <div class="copy">
+      <p class="kicker">Na przyjęcie towaru, do magazynu i gabinetu</p>
+      <h1>Partia i termin ważności <em>jednym skanem</em></h1>
+      <p class="lead">Ktoś przy biurku przepisuje z każdej etykiety kod produktu, partię i termin ważności. Czytnik odczytuje kod i wpisuje każdą wartość w jej pole.</p>
+      <div class="cta">
+        <a class="button" href="#sprobuj">Sprawdź na swoim formularzu</a>
+        <a class="button ghost" href="#jak">Jak to działa</a>
+      </div>
+      <ul class="facts">
+        <li>Działa jak klawiatura USB</li>
+        <li>Nic do instalowania</li>
+        <li>Każdy program z formularzem</li>
+      </ul>
+    </div>
+
+    <figure class="scene" data-scene>
+      <div class="label" aria-hidden="true">
+        <img class="dm" src="../../mysttic-barcode-scanner/img/datamatrix.svg" width="120" height="120" alt="">
+        <dl class="hri">
+          <div><dt>(01)</dt><dd>05909991055172</dd></div>
+          <div><dt>(17)</dt><dd>271000</dd></div>
+          <div><dt>(10)</dt><dd>A23G05</dd></div>
+          <div><dt>(21)</dt><dd>K7L9XW24MQ1R</dd></div>
+        </dl>
+        <span class="laser"></span>
+      </div>
+      <div class="form">
+        <div class="field"><span class="name">Kod produktu</span><span class="box" data-box>05909991055172</span></div>
+        <div class="field"><span class="name">Termin ważności</span><span class="box" data-box>31.10.2027</span></div>
+        <div class="field"><span class="name">Partia</span><span class="box" data-box>A23G05</span></div>
+        <div class="field"><span class="name">Numer seryjny</span><span class="box" data-box>K7L9XW24MQ1R</span></div>
+        <p class="done" data-done><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>4 pola wypełnione, 0 naciśniętych klawiszy</p>
+      </div>
+      <figcaption class="sr">Etykieta z kodem DataMatrix. Po jednym skanie formularz pokazuje kod produktu 05909991055172, termin ważności 31.10.2027, partię A23G05 i numer seryjny K7L9XW24MQ1R.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="count" aria-label="Jedna etykieta, ręcznie i skanem">
+  <div class="wrap">
+    <ul class="tally">
+      <li><b data-count="42">42</b><span>znaki do przepisania z jednej etykiety</span></li>
+      <li><b data-count="4">4</b><span>pola, w każdym okazja do literówki</span></li>
+      <li class="win"><b>1</b><span>skan zamiast tego</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="part how" id="jak" data-part>
+  <div class="wrap">
+    <h2>Jak skan rozkłada się na pola</h2>
+    <p class="intro">Zwykły czytnik wpisuje jeden długi ciąg znaków i na tym koniec. Ten wie, co właśnie przeczytał.</p>
+    <div class="scope" data-scope>
+      <div class="pin">
+        <figure class="flow" aria-label="Ten sam kod na każdym etapie">
+          <div class="layer l1">
+            <span class="tag">Odczyt</span>
+            <code class="raw"><span class="f1">0105909991055172</span><span class="f2">17271000</span><span class="f3">10A23G05</span><span class="gs">GS</span><span class="f4">21K7L9XW24MQ1R</span></code>
+          </div>
+          <div class="layer l2">
+            <span class="tag">Rozpoznanie</span>
+            <p class="profile"><b>gs1-datamatrix</b> <span>kod GS1 z opakowania</span></p>
+          </div>
+          <div class="layer l3">
+            <span class="tag">Podział</span>
+            <ul class="chips">
+              <li class="f1"><i>produkt</i>05909991055172</li>
+              <li class="f2"><i>termin</i>2027-10-31</li>
+              <li class="f3"><i>partia</i>A23G05</li>
+              <li class="f4"><i>seryjny</i>K7L9XW24MQ1R</li>
+            </ul>
+          </div>
+          <div class="layer l4">
+            <span class="tag">Wpisanie</span>
+            <p class="keys"><kbd class="v">05909991055172</kbd><kbd>TAB</kbd><kbd class="v">2027-10-31</kbd><kbd>TAB</kbd><kbd class="v">A23G05</kbd><kbd>TAB</kbd><kbd class="v">K7L9XW24MQ1R</kbd><kbd>ENTER</kbd></p>
+          </div>
+        </figure>
+      </div>
+      <ol class="stages">
+        <li class="stage" data-stage>
+          <p class="step">1 · Odczyt</p>
+          <h3>Podsuń etykietę</h3>
+          <p>Bez naciskania spustu. Kody kreskowe, QR i DataMatrix, a ten sam kod nie wpisze się dwa razy.</p>
+        </li>
+        <li class="stage" data-stage>
+          <p class="step">2 · Rozpoznanie</p>
+          <h3>Wie, jaki to kod</h3>
+          <p>Profile odróżniają kod GS1 z opakowania od identyfikatora pracownika i od Twoich własnych etykiet.</p>
+        </li>
+        <li class="stage" data-stage>
+          <p class="step">3 · Podział</p>
+          <h3>Pola, a nie ciąg znaków</h3>
+          <p>Kod produktu, termin ważności, partia i numer seryjny. Dzień 00 staje się ostatnim dniem miesiąca.</p>
+        </li>
+        <li class="stage" data-stage>
+          <p class="step">4 · Wpisanie</p>
+          <h3>W odpowiednie pola</h3>
+          <p>TAB między nimi, ENTER na końcu, w tempie, które nadąży za wolnym programem.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="gdzie" data-part>
+  <div class="wrap">
+    <h2>Gdzie pomaga</h2>
+    <p class="intro">Wszędzie tam, gdzie etykieta ma to, o co pyta formularz.</p>
+    <ul class="cases">
+      <li class="case">
+        <svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><path class="s" d="M18 30 60 12l42 18v32L60 78 18 62z"/><path class="s" d="M18 30l42 18 42-18M60 48v30"/><rect class="a" x="70" y="46" width="22" height="14" rx="2" transform="rotate(-22 81 53)"/></svg>
+        <h3>Przyjęcie towaru</h3>
+        <p>Dostawa pozycja po pozycji w programie handlowo-magazynowym, który sam nie czyta GS1. Partia i termin trafiają tam, gdzie trzeba.</p>
+      </li>
+      <li class="case">
+        <svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><rect class="s" x="26" y="18" width="68" height="48" rx="4"/><path class="s" d="M26 30h68"/><rect class="a" x="34" y="38" width="16" height="16" rx="1.5"/><path class="s" d="M58 40h26M58 47h20M58 54h24"/></svg>
+        <h3>Opakowania leków i szczepionek</h3>
+        <p>Ich kod 2D ma już produkt, termin, partię i numer seryjny. Rozszerzenie przeglądarki wpisuje je w formularz na stronie po nazwach pól.</p>
+      </li>
+      <li class="case">
+        <svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><rect class="s" x="32" y="12" width="56" height="60" rx="6"/><circle class="s" cx="60" cy="32" r="8"/><path class="s" d="M46 52h28M50 60h20"/><rect class="a" x="52" y="6" width="16" height="8" rx="2"/></svg>
+        <h3>Twoje własne kody</h3>
+        <p>Identyfikatory, etykiety wewnętrzne, wszystko, co dzieli separator albo pozycja znaków: imię, nazwisko, numer, dział.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="part ways" id="drogi" data-part>
+  <div class="wrap">
+    <h2>Cztery drogi do formularza</h2>
+    <p class="intro">Od najprostszej. Pierwsza działa bez instalowania czegokolwiek.</p>
+    <ol class="ladder">
+      <li>
+        <span class="letter">A</span>
+        <h3>TAB od pola do pola</h3>
+        <p>Każdy program, w którym pola idą w stałej kolejności. Całą pracę robi czytnik.</p>
+        <span class="where">W czytniku</span>
+      </li>
+      <li>
+        <span class="letter">B</span>
+        <h3>Twoja własna strona</h3>
+        <p>Strona, którą budujesz, rozkłada kod kilkoma linijkami skryptu.</p>
+        <span class="where">Na Twojej stronie</span>
+      </li>
+      <li>
+        <span class="letter">C</span>
+        <h3>Każda strona, po nazwach</h3>
+        <p>Pola-pułapki i inna kolejność nie przeszkadzają. Nowego formularza uczy się w trzech krokach.</p>
+        <span class="where">Rozszerzenie Chrome i Edge</span>
+      </li>
+      <li>
+        <span class="letter">D</span>
+        <h3>Programy Windows</h3>
+        <p>Wypełnia kontrolki programu po nazwach, po jednym wypełnieniu zrobionym ręcznie.</p>
+        <span class="where">Agent Windows</span>
+      </li>
+    </ol>
+    <p class="more">Rozszerzenie i agent to osobne programy, w drodze do Chrome Web Store i Microsoft Store. Zanim tam trafią, <a href="mailto:kontakt@programistticsolutions.com">napisz po nie</a>.</p>
+  </div>
+</section>
+
+<section class="part compare" id="porownanie" data-part>
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Pułapki zostają puste</h2>
+        <p class="intro">Jeden identyfikator zeskanowany do formularza na stronie, w którym pola idą w innej kolejności, a części skan nie może dotknąć. Przeciągnij, żeby porównać.</p>
+        <ul class="ticks">
+          <li>Pola znalezione po nazwie, nie po pozycji</li>
+          <li>Listy wybrane, a nie tylko wpisane</li>
+          <li>Daty w formacie, którego oczekuje pole: 31.10.2027 albo 2027-10-31</li>
+        </ul>
+      </div>
+      <figure class="slider" data-slider style="--at: 50%">
+        <img class="after" src="../../mysttic-barcode-scanner/img/shots/form-after.webp" width="1180" height="820" alt="Formularz po skanie: dział, numer pracownika, imię i nazwisko wypełnione, pola-pułapki puste" loading="lazy" decoding="async">
+        <img class="before" src="../../mysttic-barcode-scanner/img/shots/form-before.webp" width="1180" height="820" alt="Ten sam formularz przed skanem, wszystkie pola puste" loading="lazy" decoding="async">
+        <span class="handle" aria-hidden="true"></span>
+        <span class="side b" aria-hidden="true">Przed</span>
+        <span class="side a" aria-hidden="true">Po</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Przed skanem i po nim" hidden>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="part setup" id="ustawienia" data-part>
+  <div class="wrap">
+    <div class="split rev">
+      <figure class="window">
+        <div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><b>MYSTTIC (E:) / configurator.html</b></div>
+        <div class="crop"><img src="../../mysttic-barcode-scanner/img/shots/preview-s.webp" width="960" height="600" alt="Zakładka Podgląd w konfiguratorze: kody, pola, na które się dzielą, i klawisze, które wpisze czytnik" loading="lazy" decoding="async"></div>
+      </figure>
+      <div>
+        <h2>Ustawiasz go z samego czytnika</h2>
+        <p class="intro">Po podłączeniu pojawia się mały dysk. Jest na nim konfigurator, strona otwierana w Chrome albo Edge.</p>
+        <ul class="tabs">
+          <li><b>Profile</b> jakie kody rozpoznawać i jak je dzielić</li>
+          <li><b>Podgląd</b> co powstanie z kodu, zanim cokolwiek zapiszesz</li>
+          <li><b>Test</b> skanujesz i widzisz klawisze, które wychodzą</li>
+          <li><b>Test stanowiska</b> sprawdzenie całego czytnika, na końcu PASS albo FAIL</li>
+          <li><b>Aktualizacja</b> mówi, kiedy jest nowy firmware</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="ekrany" data-part>
+  <div class="wrap">
+    <h2>Jak to wygląda</h2>
+    <p class="intro">Cztery drogi w 77 sekund, potem ekrany po kolei.</p>
+    <figure class="film">
+      <video id="demo" muted loop playsinline controls preload="metadata" width="1600" height="900"
+        poster="../../mysttic-barcode-scanner/img/demo-poster.jpg" aria-describedby="demo-caption">
+        <source src="../../mysttic-barcode-scanner/img/mysttic-barcode-scanner-demo.mp4" type="video/mp4">
+      </video>
+      <figcaption id="demo-caption">Skany są symulowane, każdy wpisuje dokładnie to, co wpisałby czytnik. Film ma cichą muzykę i piknięcie czytnika; dźwięk włączysz w kontrolkach.</figcaption>
+    </figure>
+    <ul class="gallery" data-gallery>
+      <li><a href="../../mysttic-barcode-scanner/img/shots/profiles.webp"><img src="../../mysttic-barcode-scanner/img/shots/profiles-s.webp" width="960" height="600" alt="Zakładka Profile w konfiguratorze z listą profili i jednym otwartym do edycji" loading="lazy" decoding="async"><span>Profile w konfiguratorze</span></a></li>
+      <li><a href="../../mysttic-barcode-scanner/img/shots/preview.webp"><img src="../../mysttic-barcode-scanner/img/shots/preview-s.webp" width="960" height="600" alt="Zakładka Podgląd: kody, ich pola i wpisywane klawisze" loading="lazy" decoding="async"><span>Podgląd przed zapisem</span></a></li>
+      <li><a href="../../mysttic-barcode-scanner/img/shots/test.webp"><img src="../../mysttic-barcode-scanner/img/shots/test-s.webp" width="960" height="600" alt="Zakładka Test pokazująca skan w chwili, gdy przychodzi" loading="lazy" decoding="async"><span>Skan testowy</span></a></li>
+      <li><a href="../../mysttic-barcode-scanner/img/shots/update.webp"><img src="../../mysttic-barcode-scanner/img/shots/update-s.webp" width="960" height="600" alt="Zakładka Aktualizacja z najnowszym firmware i przyciskiem Sprawdź teraz" loading="lazy" decoding="async"><span>Aktualizacje firmware</span></a></li>
+      <li><a href="../../mysttic-barcode-scanner/img/shots/pack-after.webp"><img src="../../mysttic-barcode-scanner/img/shots/pack-after-s.webp" width="960" height="600" alt="Formularz zamówienia leku wypełniony z kodu DataMatrix opakowania: numer seryjny, termin ważności, kod produktu i partia, pola-pułapki puste" loading="lazy" decoding="async"><span>Opakowanie leku do zamówienia</span></a></li>
+      <li><a href="../../mysttic-barcode-scanner/img/shots/date-format.webp"><img src="../../mysttic-barcode-scanner/img/shots/date-format-s.webp" width="960" height="600" alt="Rozszerzenie pyta, jak zapisać termin ważności: 31.10.2027, 2027-10-31 albo w innym formacie" loading="lazy" decoding="async"><span>Data tak, jak chce jej pole</span></a></li>
+      <li><a href="../../mysttic-barcode-scanner/img/shots/learn-fields.webp"><img src="../../mysttic-barcode-scanner/img/shots/learn-fields-s.webp" width="960" height="600" alt="Nauka formularza w rozszerzeniu: wskazanie pola dla jednej wartości" loading="lazy" decoding="async"><span>Uczenie rozszerzenia formularza</span></a></li>
+      <li><a href="../../mysttic-barcode-scanner/img/shots/agent-recording.webp"><img src="../../mysttic-barcode-scanner/img/shots/agent-recording-s.webp" width="960" height="600" alt="Agent Windows nagrywa jedno wypełnienie zrobione ręcznie" loading="lazy" decoding="async"><span>Agent uczy się programu</span></a></li>
+      <li><a href="../../mysttic-barcode-scanner/img/shots/agent-profiles.webp"><img src="../../mysttic-barcode-scanner/img/shots/agent-profiles-s.webp" width="960" height="600" alt="Lista programów, których nauczył się agent Windows" loading="lazy" decoding="async"><span>Programy, które zna agent</span></a></li>
+    </ul>
+    <p class="more">Ekrany konfiguratora, rozszerzenia i agenta są po angielsku; każdy z tych programów ma też wersję polską.</p>
+  </div>
+</section>
+
+<section class="try" id="sprobuj" data-part>
+  <div class="wrap">
+    <div class="try-in">
+      <div>
+        <h2>Zobacz to ze swoim programem</h2>
+        <p>Wyślij zdjęcie etykiety, którą przyjmujesz, i zrzut formularza, do którego trafia. Dostaniesz odpowiedź, jak wypadnie skan i która z czterech dróg pasuje.</p>
+      </div>
+      <a class="button light" href="mailto:kontakt@programistticsolutions.com?subject=mysttic-barcode-scanner">kontakt@programistticsolutions.com</a>
+    </div>
+  </div>
+</section>
+
+<section class="part build" id="zbuduj" data-part>
+  <div class="wrap">
+    <h2>Zbuduj go sam</h2>
+    <p class="intro">Czytnik to otwarty projekt, a nie produkt w pudełku. Dwie płytki, kabel i firmware z tej strony.</p>
+    <div class="parts">
+      <figure class="photo">
+        <img src="../../mysttic-barcode-scanner/img/device.webp" width="1600" height="675" alt="Złożony czytnik: płytka RP2040 z modułem czytnika 1D/2D na wierzchu" loading="lazy" decoding="async">
+      </figure>
+      <ul class="items">
+        <li>
+          <h3>Płytka z RP2040</h3>
+          <p>Wzorcowa to Waveshare RP2040-Plus. Ten sam firmware działa na każdej płytce RP2040 z natywnym USB.</p>
+        </li>
+        <li>
+          <h3>Moduł czytnika 1D/2D</h3>
+          <p>Budowany pod Waveshare 14810. GM65 i GM805 przyjmują te same ustawienia. To on decyduje, jakie kody przeczytasz.</p>
+        </li>
+        <li>
+          <h3>Kabel USB do danych</h3>
+          <p>Kabel tylko do ładowania to najczęstszy powód, dla którego nic się nie dzieje.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="downloads" id="pobierz">
+      <p class="release">Najnowsze wydanie <b id="release-version">sprawdzam…</b><span id="release-date"></span></p>
+      <div class="tiles">
+        <article class="tile">
+          <h3>Pakiet</h3>
+          <p>Firmware, konfigurator, test stanowiska i instrukcje. Za pierwszym razem bierz ten.</p>
+          <a class="button" id="download-package" href="#" aria-disabled="true">Pobierz pakiet</a>
+          <span class="size" id="size-package"></span>
+        </article>
+        <article class="tile">
+          <h3>Sam firmware</h3>
+          <p>Plik <code>.uf2</code> dla złożonego już czytnika. Przytrzymaj BOOT, podłącz, upuść plik na dysk.</p>
+          <a class="button" id="download-firmware" href="#" aria-disabled="true">Pobierz firmware</a>
+          <span class="size" id="size-firmware"></span>
+        </article>
+        <article class="tile">
+          <h3>Aplikacja demo</h3>
+          <p>Przenośny program dla Windows z formularzami do skanowania. Opcjonalny.</p>
+          <a class="button" id="download-demo" href="#" aria-disabled="true">Pobierz demo</a>
+          <span class="size" id="size-demo"></span>
+        </article>
+      </div>
+      <p class="more">Bez płytek powyżej firmware nie ma na czym działać. Podłączenie, wgranie i pierwszy skan opisuje instrukcja „getting started” w pakiecie, po angielsku.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="pytania" data-part>
+  <div class="wrap">
+    <h2>Pytania</h2>
+    <div class="faq">
+      <details>
+        <summary>Czy muszę coś instalować?</summary>
+        <p>Nie. Komputer widzi klawiaturę, na Windows, macOS, Linuksie i wszystkim innym, co ją przyjmuje. Rozszerzenia albo agenta potrzebują tylko drogi C i D.</p>
+      </details>
+      <details>
+        <summary>Czy zadziała z moim programem?</summary>
+        <p>Jeśli formularz da się wypełnić z klawiatury, przechodząc między polami TAB-em, zadziała droga A. Do formularzy na stronach w innej kolejności jest rozszerzenie, do programów Windows agent. Wyślij zrzut ekranu, a dostaniesz konkretną odpowiedź.</p>
+      </details>
+      <details>
+        <summary>Jakie kody rozkłada?</summary>
+        <p>Kody GS1 z kodem produktu, terminem ważności, partią i numerem seryjnym (AI 01, 17, 10 i 21), jak na opakowaniach leków i szczepionek, oraz każdy kod dzielony separatorem, wzorcem albo pozycją znaków. Inne pola GS1, na przykład numer SSCC z etykiety palety, na razie wpisuje tak, jak je odczytał.</p>
+      </details>
+      <details>
+        <summary>Czy mogę kupić gotowy?</summary>
+        <p>Nie jako produkt. To otwarty projekt, który składa się z dwóch płytek. Napisz, jeśli chcesz pomocy w ustawieniu go pod swoje stanowisko.</p>
+      </details>
+      <details>
+        <summary>Czy zadziała z czytnikiem, który już mam?</summary>
+        <p>Profile siedzą w firmware tego czytnika. Rozszerzenie i agent słuchają tylko klawiatury, więc powinny działać z każdym czytnikiem klawiaturowym, ale z innymi modelami nie były jeszcze sprawdzane.</p>
+      </details>
+      <details>
+        <summary>Ile to kosztuje?</summary>
+        <p>Firmware, konfigurator i pliki sprzętu są darmowe, na licencji Apache 2.0. Części kosztują tyle, ile weźmie za nie sklep z elektroniką.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mysttic</span>
+    <span>Firmware, konfigurator i pliki sprzętu na licencji Apache 2.0</span>
+    <a href="../../">Więcej od ProgramistticSolutions</a>
+    <span>Ta strona liczy odwiedziny bez ciasteczek.</span>
+  </div>
+</footer>
+
+<dialog class="viewer" aria-label="Ekran">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="close" type="button" aria-label="Zamknij">×</button>
+  <button class="nav prev" type="button" aria-label="Poprzedni ekran">‹</button>
+  <button class="nav next" type="button" aria-label="Następny ekran">›</button>
+</dialog>
+
+<script src="../../mysttic-barcode-scanner/page.js"></script>
+<script src="../../assets/releases.js"></script>
+<script>
+// Te same trzy wzorce co na stronie angielskiej; $ trzyma je z dala od plików
+// .sha256 obok każdego pliku.
+initDownloads({
+  tagPrefix: 'mysttic-barcode-scanner-v',
+  files: [
+    { id: 'package', match: /^mysttic-barcode-scanner-v.*\.zip$/ },
+    { id: 'firmware', match: /^mysttic-barcode-scanner-v.*\.uf2$/ },
+    { id: 'demo', match: /^demo-app-.*\.zip$/ }
+  ],
+  locale: 'pl-PL',
+  strings: {
+    notInRelease: 'Nie ma w tym wydaniu',
+    notReleased: 'jeszcze nie wydane',
+    seeGitHub: 'zobacz GitHub',
+    releasesOnGitHub: 'Wydania na GitHubie'
+  }
+});
+</script>
+<script src="../../assets/visits.js" defer></script>
+</body>
+</html>

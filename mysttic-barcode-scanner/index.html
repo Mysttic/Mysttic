@@ -3,262 +3,449 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mysttic-barcode-scanner, scans that land in the right boxes</title>
-<meta name="description" content="A programmable USB barcode scanner built on an RP2040 and a 1D/2D module. It splits a code into fields and puts each value in the box it belongs to: typed with TAB into any window, or placed by field name through a browser extension and a Windows agent. No drivers, nothing to install for the scanner itself.">
+<title>mysttic-barcode-scanner: batch and expiry date in one scan</title>
+<meta name="description" content="A USB barcode scanner that reads the code on a label, splits it into product number, expiry date, batch and serial, and types each value into its own box of your program. It works as a keyboard, with nothing to install.">
+<link rel="canonical" href="https://programistticsolutions.com/mysttic-barcode-scanner/">
+<link rel="alternate" hreflang="en" href="https://programistticsolutions.com/mysttic-barcode-scanner/">
+<link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/mysttic-barcode-scanner/">
+<link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/mysttic-barcode-scanner/">
+<script src="../assets/lang.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProgramistticSolutions">
+<meta property="og:title" content="mysttic-barcode-scanner: batch and expiry date in one scan">
+<meta property="og:description" content="The scanner splits the code on a label and types each value into its own box: product number, expiry date, batch, serial. A USB keyboard, nothing to install.">
+<meta property="og:url" content="https://programistticsolutions.com/mysttic-barcode-scanner/">
+<meta property="og:image" content="https://programistticsolutions.com/mysttic-barcode-scanner/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A label with a DataMatrix code and a form with its four values filled in">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="page.css">
 <script src="../assets/theme.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://programistticsolutions.com/mysttic-barcode-scanner/#app",
+      "name": "mysttic-barcode-scanner",
+      "url": "https://programistticsolutions.com/mysttic-barcode-scanner/",
+      "description": "Firmware and a configurator for a programmable USB barcode scanner: it splits a code into fields and types each value into its own box of a form.",
+      "image": "https://programistticsolutions.com/mysttic-barcode-scanner/img/og.jpg",
+      "screenshot": [
+        "https://programistticsolutions.com/mysttic-barcode-scanner/img/shots/pack-after.webp",
+        "https://programistticsolutions.com/mysttic-barcode-scanner/img/shots/preview.webp",
+        "https://programistticsolutions.com/mysttic-barcode-scanner/img/shots/profiles.webp"
+      ],
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any system that accepts a USB keyboard",
+      "inLanguage": ["en", "pl"],
+      "downloadUrl": "https://programistticsolutions.com/mysttic-barcode-scanner/#download",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ProgramistticSolutions",
+        "url": "https://programistticsolutions.com/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "mysttic-barcode-scanner: four ways into a form",
+      "description": "The configurator off the scanner's own disk, then a form typed with TAB, a page that spreads the code itself, the browser extension filling a form by name and the Windows agent filling an application.",
+      "thumbnailUrl": "https://programistticsolutions.com/mysttic-barcode-scanner/img/demo-poster.jpg",
+      "contentUrl": "https://programistticsolutions.com/mysttic-barcode-scanner/img/mysttic-barcode-scanner-demo.mp4",
+      "uploadDate": "2026-08-31T00:00:00+02:00",
+      "duration": "PT1M17S",
+      "inLanguage": "pl"
+    }
+  ]
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 
 <header class="top">
-  <div class="wrap">
-    <img src="img/icon.svg" alt="" loading="lazy" decoding="async">
-    <b>mysttic-barcode-scanner</b>
-    <nav>
-      <a href="#download">Download</a>
-      <a href="#features">Features</a>
-      <a href="#hardware">Hardware</a>
-      <a href="../">Other projects</a>
-      <button class="theme" type="button" data-theme-toggle hidden></button>
+  <div class="bar">
+    <a class="brand" href="#start"><img src="img/icon.svg" alt="" width="30" height="30"><span>mysttic<i>-</i>barcode<i>-</i>scanner</span></a>
+    <nav class="sets" aria-label="Page sections">
+      <a href="#how">How it works</a>
+      <a href="#where">Where it helps</a>
+      <a href="#screens">Screens</a>
+      <a href="#build">Build one</a>
+      <a href="#questions">Questions</a>
     </nav>
+    <div class="langs">
+      <a href="./" hreflang="en" lang="en" data-lang="en" aria-current="true" aria-label="English">EN</a>
+      <a href="../pl/mysttic-barcode-scanner/" hreflang="pl" lang="pl" data-lang="pl" aria-label="Polski">PL</a>
+    </div>
   </div>
 </header>
 
-<div class="hero wrap">
-  <h1>A scan that lands<br>in the right boxes</h1>
-  <p class="lead">
-    A USB barcode scanner that does not just type a number. It recognises the
-    code, splits it into fields and puts each one where it belongs.
-  </p>
-  <p class="claim">No drivers, no host software. The computer sees a keyboard.</p>
-  <img class="banner" src="img/device.jpg" alt="The assembled scanner: an RP2040 board with a 1D/2D scanner module on top">
-</div>
+<main id="main">
 
-<div class="downloads wrap" id="download">
-  <h2>Download</h2>
-  <p class="release">
-    Latest release: <span class="badge" id="release-version">checking…</span>
-    <span id="release-date"></span>
-  </p>
-
-  <div class="tiles">
-    <div class="tile">
-      <h3>The package</h3>
-      <p class="what">
-        Everything for the device at once: the firmware, the configurator, the
-        station test and the manuals. This is the one to take the first time.
-      </p>
-      <a class="button" id="download-package" href="#" aria-disabled="true">Download package</a>
-      <span class="size" id="size-package"></span>
-    </div>
-
-    <div class="tile">
-      <h3>Firmware only</h3>
-      <p class="what">
-        Just the <code>.uf2</code>, for a scanner that is already put together.
-        Hold BOOT, plug the board in, drop the file on the disk that appears.
-        The configurator's Update tab hands you this same file.
-      </p>
-      <a class="button" id="download-firmware" href="#" aria-disabled="true">Download firmware</a>
-      <span class="size" id="size-firmware"></span>
-    </div>
-
-    <div class="tile">
-      <h3>Demo application</h3>
-      <p class="what">
-        A portable Windows application for practising with the desktop agent,
-        with forms to scan into. Optional; the scanner works without it.
-      </p>
-      <a class="button" id="download-demo" href="#" aria-disabled="true">Download demo</a>
-      <span class="size" id="size-demo"></span>
-    </div>
-  </div>
-
-  <p class="note">
-    This is firmware for a device you put together yourself, not an appliance in
-    a box: without the boards under <a href="#hardware">Hardware</a> the
-    download has nothing to run on. A newer firmware is found from inside: the
-    configurator's Update tab has “Check now”, and a daily check you can turn
-    on. The firmware is one file, swapped by hand. The browser extension and the
-    desktop agent are separate programs under their own licence and are not
-    downloaded from this page. The interfaces are in English, with Polish as a
-    second language.
-  </p>
-</div>
-
-<section class="band">
+<section class="hero" id="start" data-part>
   <div class="wrap">
-    <h2 id="features">What it does</h2>
-    <p class="intro">
-      An off-the-shelf scanner types one string and stops there. This one knows
-      what it just read, and has four ways of getting it into a form.
-    </p>
-
-    <div class="features">
-      <div class="feature">
-        <h3>It is a keyboard</h3>
-        <p>
-          Plug it in and it types, on any system that accepts a USB keyboard.
-          No driver, nothing to install on the host. It reads a code held in
-          front of it and does not type the same one twice.
-        </p>
+    <div class="copy">
+      <p class="kicker">For goods receiving, stockrooms and clinics</p>
+      <h1>Batch and expiry date <em>in one scan</em></h1>
+      <p class="lead">Somebody at your desk retypes the product number, the batch and the expiry date from every label. The scanner reads the code and types each value into its own box.</p>
+      <div class="cta">
+        <a class="button" href="#try">Try it on your form</a>
+        <a class="button ghost" href="#how">How it works</a>
       </div>
-      <div class="feature">
-        <h3>A code comes apart into fields</h3>
-        <p>
-          Profiles recognise the kind of code and split it: GS1 into product
-          number, expiry date, batch and serial, others by separator or by
-          character position. The fields go out with TAB and ENTER between
-          them, as slowly as the application needs.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>Configured from the device</h3>
-        <p>
-          The scanner shows up as a small disk with the configurator on it.
-          Build the profiles, see in Preview what a code turns into, try it in
-          Test and save it to the device. Nothing is installed to do it.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>Any web page, by field name</h3>
-        <p>
-          Decoy boxes or a shuffled order defeat a run of TABs. The browser
-          extension puts each value in its field by name, and learns a new form
-          in three steps: scan, name the parts, point at the boxes.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>Any Windows application</h3>
-        <p>
-          An optional tray agent fills the controls of desktop applications by
-          name. It learns a new application from one fill you do by hand while
-          it records.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>An answer from a server</h3>
-        <p>
-          An agent macro can send the scan to your HTTP endpoint and type back
-          the answer, so one scan registers a code in one system and fills the
-          returned number into another. Nothing is sent until you set it up.
-        </p>
-      </div>
+      <ul class="facts">
+        <li>Works as a USB keyboard</li>
+        <li>Nothing to install</li>
+        <li>Any program with a form</li>
+      </ul>
     </div>
 
-    <p class="note">
-      <b>Four ways into a form</b>, from the simplest: A, the scanner types the
-      fields with TAB, into any application with a fixed order of fields; B, a
-      page whose code you own spreads them by name with a short script; C, any
-      page in Chrome or Edge, single-page apps included, through the extension;
-      D, the controls of Windows applications, kiosk mode included, through the
-      agent.
-    </p>
-  </div>
-</section>
-
-<section class="wrap">
-  <h2>How it looks</h2>
-  <p class="intro">The four ways in 77 seconds, then one form before and after a scan.</p>
-  <figure class="shot-wide demo">
-    <video id="demo" muted loop playsinline controls preload="metadata"
-      poster="img/demo-poster.jpg" aria-describedby="demo-caption">
-      <source src="img/mysttic-barcode-scanner-demo.mp4" type="video/mp4">
-    </video>
-    <figcaption id="demo-caption">
-      The configurator off the scanner's own disk, then the four ways in: A
-      types a form and a GS1 code from a pack with TAB, B is a page that spreads
-      the code itself, C is the extension filling a form by name and learning a
-      new one, D is the agent filling a Windows application and learning another
-      from one recorded fill. The scans are simulated, each typing exactly what
-      the scanner would. The captions and the interfaces in the video are in
-      Polish. It has quiet music and the scanner's beep; turn the sound on in
-      the controls to hear them.
-    </figcaption>
-  </figure>
-  <div class="shots two">
-    <figure>
-      <img src="img/form-before.png" alt="A form with empty fields and decoy boxes, and the code waiting to be scanned" loading="lazy" decoding="async">
-      <figcaption>Before the scan</figcaption>
-    </figure>
-    <figure>
-      <img src="img/form-after.png" alt="The same form with four fields filled in by the extension and the decoy boxes untouched" loading="lazy" decoding="async">
-      <figcaption>After it, decoys untouched</figcaption>
+    <figure class="scene" data-scene>
+      <div class="label" aria-hidden="true">
+        <img class="dm" src="img/datamatrix.svg" width="120" height="120" alt="">
+        <dl class="hri">
+          <div><dt>(01)</dt><dd>05909991055172</dd></div>
+          <div><dt>(17)</dt><dd>271000</dd></div>
+          <div><dt>(10)</dt><dd>A23G05</dd></div>
+          <div><dt>(21)</dt><dd>K7L9XW24MQ1R</dd></div>
+        </dl>
+        <span class="laser"></span>
+      </div>
+      <div class="form">
+        <div class="field"><span class="name">Product code</span><span class="box" data-box>05909991055172</span></div>
+        <div class="field"><span class="name">Expiry date</span><span class="box" data-box>2027-10-31</span></div>
+        <div class="field"><span class="name">Batch</span><span class="box" data-box>A23G05</span></div>
+        <div class="field"><span class="name">Serial number</span><span class="box" data-box>K7L9XW24MQ1R</span></div>
+        <p class="done" data-done><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>4 boxes filled, 0 keys pressed</p>
+      </div>
+      <figcaption class="sr">A label with a DataMatrix code. After one scan the form shows product code 05909991055172, expiry date 2027-10-31, batch A23G05 and serial number K7L9XW24MQ1R.</figcaption>
     </figure>
   </div>
-  <figure class="shot-wide">
-    <img src="img/configurator.png" alt="The configurator's Preview tab: three codes, the fields each one splits into and the keys the scanner will type" loading="lazy" decoding="async">
-    <figcaption>
-      The configurator, served by the scanner off its own disk. Preview shows
-      what a code turns into before anything is saved.
-    </figcaption>
-  </figure>
 </section>
 
-<section class="band">
+<section class="count" aria-label="One label, by hand and with a scan">
   <div class="wrap">
-    <h2 id="hardware">What you need to build one</h2>
-    <p class="intro">
-      Two boards and a cable. The scanner module is the expensive part and the
-      one that decides which symbologies you can read.
-    </p>
-    <div class="features">
-      <div class="feature">
-        <h3>An RP2040 board</h3>
-        <p>
-          Ours is a YD-RP2040, a Pico clone with USB-C. Any RP2040 board with
-          native USB runs the same firmware; one that reaches the computer
-          through a USB-serial bridge cannot present itself as a keyboard.
-        </p>
+    <ul class="tally">
+      <li><b data-count="42">42</b><span>characters to retype from one label</span></li>
+      <li><b data-count="4">4</b><span>boxes, each a chance for a typo</span></li>
+      <li class="win"><b>1</b><span>scan instead</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="part how" id="how" data-part>
+  <div class="wrap">
+    <h2>How a scan comes apart</h2>
+    <p class="intro">An ordinary scanner types one long string and stops. This one knows what it just read.</p>
+    <div class="scope" data-scope>
+      <div class="pin">
+        <figure class="flow" aria-label="The same code at each step">
+          <div class="layer l1">
+            <span class="tag">Read</span>
+            <code class="raw"><span class="f1">0105909991055172</span><span class="f2">17271000</span><span class="f3">10A23G05</span><span class="gs">GS</span><span class="f4">21K7L9XW24MQ1R</span></code>
+          </div>
+          <div class="layer l2">
+            <span class="tag">Recognise</span>
+            <p class="profile"><b>gs1-datamatrix</b> <span>a GS1 code from a pack</span></p>
+          </div>
+          <div class="layer l3">
+            <span class="tag">Split</span>
+            <ul class="chips">
+              <li class="f1"><i>product</i>05909991055172</li>
+              <li class="f2"><i>expiry</i>2027-10-31</li>
+              <li class="f3"><i>batch</i>A23G05</li>
+              <li class="f4"><i>serial</i>K7L9XW24MQ1R</li>
+            </ul>
+          </div>
+          <div class="layer l4">
+            <span class="tag">Type</span>
+            <p class="keys"><kbd class="v">05909991055172</kbd><kbd>TAB</kbd><kbd class="v">2027-10-31</kbd><kbd>TAB</kbd><kbd class="v">A23G05</kbd><kbd>TAB</kbd><kbd class="v">K7L9XW24MQ1R</kbd><kbd>ENTER</kbd></p>
+          </div>
+        </figure>
       </div>
-      <div class="feature">
-        <h3>A 1D/2D scanner module</h3>
-        <p>
-          Built against a Waveshare 14810; GM65 and GM805 behave the same way
-          and take the same configuration codes. Its JST harness meets the
-          board through four jumpers on a breadboard, UART crossing over.
-        </p>
+      <ol class="stages">
+        <li class="stage" data-stage>
+          <p class="step">1 · Read</p>
+          <h3>Hold the label under it</h3>
+          <p>No trigger to press. Barcodes, QR and DataMatrix, the same code is not typed twice.</p>
+        </li>
+        <li class="stage" data-stage>
+          <p class="step">2 · Recognise</p>
+          <h3>It knows the kind of code</h3>
+          <p>Profiles tell a pack's GS1 code from an employee badge or your own labels.</p>
+        </li>
+        <li class="stage" data-stage>
+          <p class="step">3 · Split</p>
+          <h3>Fields, not a string</h3>
+          <p>Product number, expiry date, batch and serial. A day 00 becomes the last day of the month.</p>
+        </li>
+        <li class="stage" data-stage>
+          <p class="step">4 · Type</p>
+          <h3>Into the right boxes</h3>
+          <p>TAB between them, ENTER at the end, slow enough for a slow program.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="where" data-part>
+  <div class="wrap">
+    <h2>Where it helps</h2>
+    <p class="intro">Wherever a label carries what a form asks for.</p>
+    <ul class="cases">
+      <li class="case">
+        <svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><path class="s" d="M18 30 60 12l42 18v32L60 78 18 62z"/><path class="s" d="M18 30l42 18 42-18M60 48v30"/><rect class="a" x="70" y="46" width="22" height="14" rx="2" transform="rotate(-22 81 53)"/></svg>
+        <h3>Goods receiving</h3>
+        <p>A delivery in, line by line, in a sales and stock program that does not read GS1 by itself. Batch and expiry land where they belong.</p>
+      </li>
+      <li class="case">
+        <svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><rect class="s" x="26" y="18" width="68" height="48" rx="4"/><path class="s" d="M26 30h68"/><rect class="a" x="34" y="38" width="16" height="16" rx="1.5"/><path class="s" d="M58 40h26M58 47h20M58 54h24"/></svg>
+        <h3>Medicine and vaccine packs</h3>
+        <p>Their 2D code already holds product, expiry, batch and serial. The browser extension puts them into a web form by field name.</p>
+      </li>
+      <li class="case">
+        <svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><rect class="s" x="32" y="12" width="56" height="60" rx="6"/><circle class="s" cx="60" cy="32" r="8"/><path class="s" d="M46 52h28M50 60h20"/><rect class="a" x="52" y="6" width="16" height="8" rx="2"/></svg>
+        <h3>Your own codes</h3>
+        <p>Badges, internal labels, anything split by a separator or by position: first name, last name, number, department.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="part ways" id="ways" data-part>
+  <div class="wrap">
+    <h2>Four ways into a form</h2>
+    <p class="intro">From the simplest. The first works with nothing installed.</p>
+    <ol class="ladder">
+      <li>
+        <span class="letter">A</span>
+        <h3>TAB from box to box</h3>
+        <p>Any program whose boxes come in a fixed order. All the work is in the scanner.</p>
+        <span class="where">In the scanner</span>
+      </li>
+      <li>
+        <span class="letter">B</span>
+        <h3>Your own page</h3>
+        <p>A page you build spreads the code with a few lines of script.</p>
+        <span class="where">In your page</span>
+      </li>
+      <li>
+        <span class="letter">C</span>
+        <h3>Any web page, by name</h3>
+        <p>Decoy boxes and a shuffled order do not matter. Learns a new form in three steps.</p>
+        <span class="where">Chrome or Edge extension</span>
+      </li>
+      <li>
+        <span class="letter">D</span>
+        <h3>Windows programs</h3>
+        <p>Fills the controls of a desktop program by name, after one fill you do by hand.</p>
+        <span class="where">Windows agent</span>
+      </li>
+    </ol>
+    <p class="more">The extension and the agent are separate programs on their way to the Chrome Web Store and the Microsoft Store. Until they are there, <a href="mailto:contact@programistticsolutions.com">ask for them</a>.</p>
+  </div>
+</section>
+
+<section class="part compare" id="compare" data-part>
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Decoys stay empty</h2>
+        <p class="intro">One badge scanned into a web form whose boxes come in another order, with boxes the scan must not touch. Drag across to compare.</p>
+        <ul class="ticks">
+          <li>Boxes found by name, not by position</li>
+          <li>Lists picked, not just typed into</li>
+          <li>Dates written the way the box expects them: 31.10.2027 or 2027-10-31</li>
+        </ul>
       </div>
-      <div class="feature">
-        <h3>A USB data cable</h3>
-        <p>
-          A charge-only cable is the most common reason nothing happens.
-          Nothing else is fitted; an LED and a push button are optional, for
-          status and factory reset.
-        </p>
+      <figure class="slider" data-slider style="--at: 50%">
+        <img class="after" src="img/shots/form-after.webp" width="1180" height="820" alt="The form after the scan: department, employee number, first and last name filled in, the decoy boxes empty" loading="lazy" decoding="async">
+        <img class="before" src="img/shots/form-before.webp" width="1180" height="820" alt="The same form before the scan, every box empty" loading="lazy" decoding="async">
+        <span class="handle" aria-hidden="true"></span>
+        <span class="side b" aria-hidden="true">Before</span>
+        <span class="side a" aria-hidden="true">After</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Before and after the scan" hidden>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="part setup" id="setup" data-part>
+  <div class="wrap">
+    <div class="split rev">
+      <figure class="window">
+        <div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><b>MYSTTIC (E:) / configurator.html</b></div>
+        <div class="crop"><img src="img/shots/preview-s.webp" width="960" height="600" alt="The configurator's Preview tab: codes, the fields each one splits into and the keys the scanner will type" loading="lazy" decoding="async"></div>
+      </figure>
+      <div>
+        <h2>Set up from the scanner itself</h2>
+        <p class="intro">Plug it in and a small disk appears. The configurator is on it, a page that opens in Chrome or Edge.</p>
+        <ul class="tabs">
+          <li><b>Profiles</b> which codes to recognise and how to split them</li>
+          <li><b>Preview</b> what a code turns into, before anything is saved</li>
+          <li><b>Test</b> scan and watch the keys as they go out</li>
+          <li><b>Station test</b> a check of the whole scanner, ending in PASS or FAIL</li>
+          <li><b>Update</b> tells you when a new firmware is out</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
+
+<section class="part" id="screens" data-part>
+  <div class="wrap">
+    <h2>How it looks</h2>
+    <p class="intro">The four ways in 77 seconds, then the screens one by one.</p>
+    <figure class="film">
+      <video id="demo" muted loop playsinline controls preload="metadata" width="1600" height="900"
+        poster="img/demo-poster.jpg" aria-describedby="demo-caption">
+        <source src="img/mysttic-barcode-scanner-demo.mp4" type="video/mp4">
+      </video>
+      <figcaption id="demo-caption">The scans are simulated, each typing exactly what the scanner would. Captions and interfaces in the film are in Polish.</figcaption>
+    </figure>
+    <ul class="gallery" data-gallery>
+      <li><a href="img/shots/profiles.webp"><img src="img/shots/profiles-s.webp" width="960" height="600" alt="The configurator's Profiles tab with the list of profiles and one open for editing" loading="lazy" decoding="async"><span>Profiles in the configurator</span></a></li>
+      <li><a href="img/shots/preview.webp"><img src="img/shots/preview-s.webp" width="960" height="600" alt="The configurator's Preview tab: codes, their fields and the keys typed" loading="lazy" decoding="async"><span>Preview before saving</span></a></li>
+      <li><a href="img/shots/test.webp"><img src="img/shots/test-s.webp" width="960" height="600" alt="The configurator's Test tab showing a scan as it arrives" loading="lazy" decoding="async"><span>A test scan</span></a></li>
+      <li><a href="img/shots/update.webp"><img src="img/shots/update-s.webp" width="960" height="600" alt="The configurator's Update tab with the newest firmware and Check now" loading="lazy" decoding="async"><span>Firmware updates</span></a></li>
+      <li><a href="img/shots/pack-after.webp"><img src="img/shots/pack-after-s.webp" width="960" height="600" alt="A medicine order form filled from the pack's DataMatrix: serial number, expiry date, product code and batch, the decoy boxes empty" loading="lazy" decoding="async"><span>A medicine pack into an order</span></a></li>
+      <li><a href="img/shots/date-format.webp"><img src="img/shots/date-format-s.webp" width="960" height="600" alt="The extension asking how to write the expiry date: 31.10.2027, 2027-10-31 or another format" loading="lazy" decoding="async"><span>The date the way the box wants it</span></a></li>
+      <li><a href="img/shots/learn-fields.webp"><img src="img/shots/learn-fields-s.webp" width="960" height="600" alt="The extension teaching a form: pointing at the box for one field" loading="lazy" decoding="async"><span>Teaching the extension a form</span></a></li>
+      <li><a href="img/shots/agent-recording.webp"><img src="img/shots/agent-recording-s.webp" width="960" height="600" alt="The Windows agent recording one fill done by hand" loading="lazy" decoding="async"><span>The agent learning a program</span></a></li>
+      <li><a href="img/shots/agent-profiles.webp"><img src="img/shots/agent-profiles-s.webp" width="960" height="600" alt="The Windows agent's list of learnt programs" loading="lazy" decoding="async"><span>Programs the agent knows</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="try" id="try" data-part>
+  <div class="wrap">
+    <div class="try-in">
+      <div>
+        <h2>See it with your own program</h2>
+        <p>Send a photo of a label you receive and a screenshot of the form it goes into. You will hear back how the scan would land and which of the four ways fits.</p>
+      </div>
+      <a class="button light" href="mailto:contact@programistticsolutions.com?subject=mysttic-barcode-scanner">contact@programistticsolutions.com</a>
+    </div>
+  </div>
+</section>
+
+<section class="part build" id="build" data-part>
+  <div class="wrap">
+    <h2>Build one yourself</h2>
+    <p class="intro">The scanner is an open project, not a boxed product. Two boards, a cable and the firmware from this page.</p>
+    <div class="parts">
+      <figure class="photo">
+        <img src="img/device.webp" width="1600" height="675" alt="The assembled scanner: an RP2040 board with a 1D/2D scanner module on top" loading="lazy" decoding="async">
+      </figure>
+      <ul class="items">
+        <li>
+          <h3>An RP2040 board</h3>
+          <p>The reference is a Waveshare RP2040-Plus. Any RP2040 with native USB runs the same firmware.</p>
+        </li>
+        <li>
+          <h3>A 1D/2D scanner module</h3>
+          <p>Built against a Waveshare 14810. GM65 and GM805 take the same settings. It decides which codes you can read.</p>
+        </li>
+        <li>
+          <h3>A USB data cable</h3>
+          <p>A charge-only cable is the most common reason nothing happens.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="downloads" id="download">
+      <p class="release">Latest release <b id="release-version">checking…</b><span id="release-date"></span></p>
+      <div class="tiles">
+        <article class="tile">
+          <h3>The package</h3>
+          <p>Firmware, configurator, station test and the guides. Take this one the first time.</p>
+          <a class="button" id="download-package" href="#" aria-disabled="true">Download package</a>
+          <span class="size" id="size-package"></span>
+        </article>
+        <article class="tile">
+          <h3>Firmware only</h3>
+          <p>The <code>.uf2</code> for a scanner already built. Hold BOOT, plug in, drop the file on the disk.</p>
+          <a class="button" id="download-firmware" href="#" aria-disabled="true">Download firmware</a>
+          <span class="size" id="size-firmware"></span>
+        </article>
+        <article class="tile">
+          <h3>Demo application</h3>
+          <p>A portable Windows program with forms to scan into. Optional.</p>
+          <a class="button" id="download-demo" href="#" aria-disabled="true">Download demo</a>
+          <span class="size" id="size-demo"></span>
+        </article>
+      </div>
+      <p class="more">Without the boards above, the firmware has nothing to run on. The wiring, the flashing and the first scan are in the getting started guide inside the package.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="questions" data-part>
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Do I have to install anything?</summary>
+        <p>No. The computer sees a keyboard, on Windows, macOS, Linux or anything else that accepts one. Only ways C and D need the extension or the agent.</p>
+      </details>
+      <details>
+        <summary>Will it work with my program?</summary>
+        <p>If you can fill the form from the keyboard, going from box to box with TAB, way A works. For web forms in another order there is the extension, for Windows programs the agent. Send a screenshot and you will get a straight answer.</p>
+      </details>
+      <details>
+        <summary>Which codes does it split?</summary>
+        <p>GS1 codes with product number, expiry date, batch and serial (AI 01, 17, 10 and 21), as on medicine and vaccine packs, and any code split by a separator, a pattern or a position. Other GS1 fields, such as the SSCC of a pallet label, are typed as read for now.</p>
+      </details>
+      <details>
+        <summary>Can I buy one ready to use?</summary>
+        <p>Not as a product. It is an open project you build from two boards. Write if you would like help with a setup for your desk.</p>
+      </details>
+      <details>
+        <summary>Does it work with a scanner I already have?</summary>
+        <p>The profiles live in this scanner's firmware. The extension and the agent only listen to the keyboard, so they should work with any keyboard scanner, but that has not been tested with other models yet.</p>
+      </details>
+      <details>
+        <summary>What does it cost?</summary>
+        <p>The firmware, the configurator and the hardware files are free, under the Apache 2.0 licence. The parts cost what your electronics shop asks.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
 
 <footer>
   <div class="wrap">
-    <span>mysttic-barcode-scanner: firmware, configurator and hardware files under the Apache 2.0 licence</span>
-    <span>Any USB host; the extension needs Chrome or Edge, the agent 64-bit Windows</span>
-    <a href="../">More projects by Mysttic</a>
+    <span>© 2026 Mysttic</span>
+    <span>Firmware, configurator and hardware files under Apache 2.0</span>
+    <a href="../">More from ProgramistticSolutions</a>
+    <span>This page counts visits without cookies.</span>
   </div>
 </footer>
 
-<script>
-// The demo plays by itself unless the system asks for less motion; the
-// controls are there either way.
-const demo = document.getElementById('demo');
-if (demo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  demo.autoplay = true;
-  demo.play().catch(() => {});
-}
-</script>
+<dialog class="viewer" aria-label="A screen">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="close" type="button" aria-label="Close">×</button>
+  <button class="nav prev" type="button" aria-label="Previous screen">‹</button>
+  <button class="nav next" type="button" aria-label="Next screen">›</button>
+</dialog>
+
+<script src="page.js"></script>
 <script src="../assets/releases.js"></script>
 <script>
 // Three shapes, because the three files follow no single naming scheme. The $
 // in every pattern is what keeps a match off the .sha256 riding next to each
 // file. One of these names is read by a program rather than people: the
-// configurator's update card fetches the .uf2. The browser extension and the
-// desktop agent are proprietary from the versions after 2.4.3 and are not
-// copied here, so the page has no button for them.
+// configurator's update card fetches the .uf2.
 initDownloads({
   tagPrefix: 'mysttic-barcode-scanner-v',
   files: [
@@ -268,5 +455,6 @@ initDownloads({
   ]
 });
 </script>
+<script src="../assets/visits.js" defer></script>
 </body>
 </html>
