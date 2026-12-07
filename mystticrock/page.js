@@ -134,4 +134,163 @@
       }
     }, { threshold: 0.35 }).observe(demo);
   }
+  // The heading: each line is sized to run the full width of the page.
+  const heading = document.querySelector('.hero h1');
+  const headLines = heading ? [...heading.querySelectorAll('.line')] : [];
+  function fitHeading() {
+    if (!headLines.length) return;
+    // On a phone a full-width line would be too small: the heading wraps.
+    const narrow = innerWidth < 640;
+    heading.classList.toggle('is-fit', !narrow);
+    if (narrow) { headLines.forEach((line) => { line.style.fontSize = ''; }); return; }
+    const room = heading.clientWidth;
+    for (const line of headLines) {
+      line.style.fontSize = '100px';
+      const natural = line.getBoundingClientRect().width;
+      line.style.fontSize = natural > 0 ? (Math.floor(100 * room / natural * 0.995 * 10) / 10) + 'px' : '';
+    }
+  }
+  if (headLines.length) {
+    fitHeading();
+    addEventListener('resize', fitHeading);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeading);
+  }
+
+  // How it looks: the big screen follows the strip under it, and any shot on
+  // the page opens full size in a lightbox. Without the script every shot is
+  // a plain link to its picture.
+  const pl = (root.lang || '').startsWith('pl');
+  const words = pl
+    ? { prev: 'Poprzedni zrzut', next: 'Następny zrzut', close: 'Zamknij', box: 'Zrzuty ekranu w pełnym rozmiarze' }
+    : { prev: 'Previous screenshot', next: 'Next screenshot', close: 'Close', box: 'Screenshots at full size' };
+
+  const zoomable = [...document.querySelectorAll('a[data-zoom]')];
+  const shot = (a) => ({ src: a.getAttribute('href'), alt: (a.querySelector('img') || {}).alt || '' });
+  const swipe = (el, onLeft, onRight) => {
+    let x0 = null;
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+    el.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) (dx < 0 ? onLeft : onRight)();
+    });
+    el.addEventListener('pointercancel', () => { x0 = null; });
+  };
+  const swap = (img, item) => {
+    if (img.getAttribute('src') === item.src) return;
+    const next = new Image();
+    next.src = item.src;
+    img.classList.add('is-out');
+    const show = () => {
+      img.src = item.src;
+      img.alt = item.alt;
+      requestAnimationFrame(() => img.classList.remove('is-out'));
+    };
+    const ready = next.decode ? next.decode() : Promise.resolve();
+    Promise.all([ready.catch(() => {}), new Promise((r) => setTimeout(r, still.matches ? 0 : 140))]).then(show);
+  };
+
+  let openAt = null;
+  if (zoomable.length && typeof HTMLDialogElement === 'function') {
+    const box = document.createElement('dialog');
+    box.className = 'lightbox';
+    box.setAttribute('aria-label', words.box);
+    box.innerHTML =
+      '<img alt="" draggable="false">' +
+      '<button class="close" type="button">×</button>' +
+      '<button class="nav prev" type="button"></button>' +
+      '<button class="nav next" type="button"></button>' +
+      '<span class="count" aria-live="polite"></span>';
+    document.body.append(box);
+    const big = box.querySelector('img');
+    const count = box.querySelector('.count');
+    box.querySelector('.close').setAttribute('aria-label', words.close);
+    box.querySelector('.prev').setAttribute('aria-label', words.prev);
+    box.querySelector('.next').setAttribute('aria-label', words.next);
+    let items = [];
+    let at = 0;
+
+    const show = (i, first) => {
+      at = (i + items.length) % items.length;
+      if (first) { big.src = items[at].src; big.alt = items[at].alt; } else swap(big, items[at]);
+      count.textContent = (at + 1) + ' / ' + items.length;
+      if (items.length > 1) [at + 1, at - 1].forEach((j) => { new Image().src = items[(j + items.length) % items.length].src; });
+    };
+    // A shot opens among the shots of its own group: the strip, or alone.
+    openAt = (a) => {
+      const group = zoomable.filter((z) => z.dataset.zoom === a.dataset.zoom);
+      items = group.map(shot);
+      box.classList.toggle('single', items.length < 2);
+      show(group.indexOf(a), true);
+      root.classList.add('has-lightbox');
+      box.showModal();
+    };
+    box.addEventListener('close', () => root.classList.remove('has-lightbox'));
+    box.querySelector('.close').addEventListener('click', () => box.close());
+    box.querySelector('.prev').addEventListener('click', () => show(at - 1));
+    box.querySelector('.next').addEventListener('click', () => show(at + 1));
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+    box.addEventListener('keydown', (e) => {
+      if (items.length < 2) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
+    });
+    swipe(big, () => items.length > 1 && show(at + 1), () => items.length > 1 && show(at - 1));
+
+    zoomable.forEach((a) => {
+      if (a.closest('.thumbs')) return; // the strip picks, the big screen opens
+      a.addEventListener('click', (e) => { e.preventDefault(); openAt(a); });
+    });
+  }
+
+  const gallery = document.querySelector('[data-gallery]');
+  if (gallery) {
+    const view = gallery.querySelector('.view');
+    const open = view.querySelector('.open');
+    const screen = open.querySelector('img');
+    const thumbs = [...gallery.querySelectorAll('.thumbs a')];
+    let at = 0;
+
+    const pick = (i, focus) => {
+      at = (i + thumbs.length) % thumbs.length;
+      const a = thumbs[at];
+      thumbs.forEach((t) => t.removeAttribute('aria-current'));
+      a.setAttribute('aria-current', 'true');
+      open.href = a.getAttribute('href');
+      swap(screen, shot(a));
+      const strip = a.closest('.thumbs');
+      if (strip.scrollWidth > strip.clientWidth) {
+        const li = a.parentElement;
+        strip.scrollTo({ left: li.offsetLeft - (strip.clientWidth - li.offsetWidth) / 2, behavior: still.matches ? 'auto' : 'smooth' });
+      }
+      if (focus) a.focus();
+    };
+
+    thumbs.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); pick(i); }));
+    view.querySelectorAll('.nav').forEach((b) => {
+      b.hidden = false;
+      b.addEventListener('click', () => pick(at + (b.classList.contains('prev') ? -1 : 1)));
+    });
+    gallery.querySelector('.thumbs').addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); pick(at - 1, true); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); pick(at + 1, true); }
+    });
+    if (openAt) {
+      open.addEventListener('click', (e) => {
+        e.preventDefault();
+        openAt(thumbs[at]);
+      });
+    }
+    swipe(open, () => pick(at + 1), () => pick(at - 1));
+    // A swipe on the big screen must not also open the lightbox.
+    let downX = 0;
+    open.addEventListener('pointerdown', (e) => { downX = e.clientX; });
+    open.addEventListener('click', (e) => {
+      if (Math.abs(e.clientX - downX) > 10 && e.clientX !== 0) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }, true);
+  }
 })();
