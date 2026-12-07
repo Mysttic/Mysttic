@@ -581,6 +581,7 @@ run scripts, and what they write is committed:
 | `scripts/make_og.py` | `mystticrock/img/og.jpg`, `og-pl.jpg` | after changing the headline or the screenshot (needs Pillow and Windows fonts) |
 | `scripts/make_og_tunnelbox.py` | `tunnelbox/img/og.jpg`, `og-pl.jpg` | after changing the headline or the panel screenshot (needs Pillow and Windows fonts; `--fallback` draws with Inter and DejaVu Sans Mono elsewhere) |
 | `scripts/make_mysttrainings_page.py` | `mysttrainings/img/og.jpg`, `og-pl.jpg`, `img/people/*.webp`, `img/shots/*.webp`, `fonts/sora.woff2` | after changing the headline, a screenshot or a background photo (needs Pillow with WebP, fontTools with Brotli, and the mysttrainings repository) |
+| `scripts/make_scanner_page.py` | `mysttic-barcode-scanner/img/og.jpg`, `og-pl.jpg`, `img/shots/*.webp`, `img/device.webp`, `img/datamatrix.svg` | after changing the headline or a screenshot (needs Pillow with WebP and the scanner repository; Segoe UI and Consolas on Windows, Inter and DejaVu Sans Mono elsewhere) |
 | `scripts/make_page_shots.py` | `mystticrock/img/pl/*.jpg` | when the game's look changes (needs Pillow and the game's repository) |
 | `scripts/make_tunnelbox_shots.py` | `tunnelbox/img/*.png`, `tunnelbox/img/tiles/*.webp`, and the same under `tunnelbox/img/pl/` | when the panel's screenshots change (needs Pillow with WebP and the tunnelbox repository's `docs/img/`) |
 
@@ -649,6 +650,27 @@ join the closed test on Google Play; that is the part to replace when the
 app goes to production. The demo video and its poster stay at
 `chatt/img/chatt-demo.*` and `chatt/img/demo-poster.jpg`, where the Chatt
 README links to them.
+
+The mysttic-barcode-scanner page does not use `assets/style.css` either.
+Its look is in `mysttic-barcode-scanner/page.css` and
+`mysttic-barcode-scanner/page.js`: the brand's rose on label paper by day
+and the configurator's own dark at night, following the system or the
+choice made elsewhere on the site, with no switch of its own, like
+Tunnelbox. It is meant for the people who receive goods and retype the
+product number, the batch and the expiry date from labels, not for
+developers: the headline is the effect. The hero scans a real DataMatrix,
+the medicine pack of the extension's demo form, and types its four values
+into four boxes; everything below it is still, with no scroll-driven
+section like Chatt's, and the screenshots alternate sides down the page.
+The page offers no downloads, names no licence, price or store, and links
+nowhere into the scanner's repository, which is private; what it says the
+scanner does is only what the firmware does today (GS1 fields 01, 17, 10
+and 21). The Polish version lives under `pl/mysttic-barcode-scanner/` and
+loads everything from `mysttic-barcode-scanner/`.
+`scripts/make_scanner_page.py` writes the screenshots, the DataMatrix and
+the link previews from the scanner repository's `docs/img/`. The demo video
+and its poster stay at `mysttic-barcode-scanner/img/mysttic-barcode-scanner-demo.mp4`
+and `img/demo-poster.jpg`, and `img/device.jpg` stays for the readme's belt.
 
 ## Updating from inside the app
 
