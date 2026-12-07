@@ -572,7 +572,7 @@ run scripts, and what they write is committed:
 |---|---|---|
 | `scripts/make_sitemap.py` | `sitemap.xml` | after adding a page or changing one |
 | `scripts/make_og.py` | `mystticrock/img/og.jpg`, `og-pl.jpg` | after changing the headline or the screenshot (needs Pillow and Windows fonts) |
-| `scripts/make_og_tunnelbox.py` | `tunnelbox/img/og.jpg`, `og-pl.jpg` | after changing the headline or the panel screenshot (needs Pillow and Windows fonts; `--fallback` draws with Inter elsewhere) |
+| `scripts/make_og_tunnelbox.py` | `tunnelbox/img/og.jpg`, `og-pl.jpg` | after changing the headline or the panel screenshot (needs Pillow and Windows fonts; `--fallback` draws with Inter and DejaVu Sans Mono elsewhere) |
 | `scripts/make_page_shots.py` | `mystticrock/img/pl/*.jpg` | when the game's look changes (needs Pillow and the game's repository) |
 
 The sitemap leaves out a page that carries `noindex` and a page whose
@@ -589,11 +589,15 @@ The MystticRock page does not use `assets/style.css` and `assets/theme.js`.
 It has its own look in `mystticrock/page.css` and `mystticrock/page.js`, built
 on the game's string lanes, and it is dark only, like the game.
 
-The Tunnelbox page does not use them either. Its look is in
-`tunnelbox/page.css` and `tunnelbox/page.js`, built on the panel: its navy and
-blue, the features as six connections that come up one after another, each
-with its own local address. It is dark only, like the panel. The download
-tiles still come from `assets/releases.js`, as on every other page.
+The Tunnelbox page does not use `assets/style.css` either. Its look is in
+`tunnelbox/page.css` and `tunnelbox/page.js`, and it is meant for the people
+who look after other companies' networks, so it reads like a tool's
+documentation rather than a game's poster: Segoe UI in sentence case, white
+or near black with one blue, a diagram of how a connection runs from this
+computer through the container to the client's network, and the panel's
+screens under tabs. It does load `assets/theme.js` and follows the site's
+light or dark choice, with its own switch in the header. The download tiles
+still come from `assets/releases.js`, as on every other page.
 
 ## Updating from inside the app
 

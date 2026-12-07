@@ -2,44 +2,50 @@
 """Draw the link preview pictures of the Tunnelbox page.
 
 A link to the page pasted into a chat or a post shows the picture named in the
-page's og:image. This draws one per language, 1200x630: the page's headline in
-its own type on the panel's navy, with the first connection card cut from that
-language's screenshot of the panel, so the preview already looks like the page
-it leads to.
+page's og:image. This draws one per language, 1200x630, laid out like the top
+of the page: the name, the headline in sentence case on white over the faint
+grid, and below it the panel in its browser window, cut from that language's
+screenshot, so the preview already looks like the page it leads to.
 
     python scripts/make_og_tunnelbox.py
 
 Writes tunnelbox/img/og.jpg and og-pl.jpg. Run by hand after changing the
 headline or the screenshot, and commit what it writes. Needs Pillow and the
-Windows fonts Bahnschrift and Segoe UI, the same ones the page asks for first.
-Away from Windows, --fallback draws with Inter instead, narrowed to stand in
-for Bahnschrift's condensed width.
+Windows fonts Segoe UI and Consolas. Away from Windows, --fallback draws with
+Inter and DejaVu Sans Mono instead.
 """
 import os
 import sys
 
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = os.path.join(ROOT, "tunnelbox", "img")
 FONTS = os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts")
 INTER = "/usr/share/fonts/opentype/inter"
+DEJAVU = "/usr/share/fonts/truetype/dejavu"
 
 W, H = 1200, 630
-EDGE = 64                      # left and right margin
-CARD = (189, 279, 1812, 714)   # the first connection card in the 2000x1568 panel shot
-CARD_W = W - 2 * EDGE
-TITLE_MAX = 92
-TITLE_LEADING = 0.92
-NARROW = 0.8                   # how much --fallback squeezes Inter
+EDGE = 72                      # left and right margin
+TITLE_MAX = 62
+TITLE_LEADING = 1.08
+WINDOW_TOP = 273
+CHROME = 40
+SHOT_ROWS = 600                # rows of the 2000px wide panel shot in view: down to the second machine
+GRID = 44                      # the hero's grid, in px
 
-STAGE = (7, 10, 18)
+WHITE = (255, 255, 255)
+INK = (11, 18, 32)
+MUTED = (99, 112, 131)
+LINE = (15, 23, 42)
 BLUE = (59, 130, 246)
 DEEP = (29, 78, 216)
-TEAL = (14, 116, 144)
-TEXT = (232, 237, 247)
-ACCENT = (96, 165, 250)
-QUIET = (139, 151, 173)
+PANEL = (15, 20, 32)
+PANEL_BAR = (21, 28, 43)
+PANEL_EDGE = (35, 46, 69)
+DOT = (43, 54, 80)
+ADDRESS = (154, 166, 187)
+ADDRESS_DIM = (95, 108, 132)
 
 PAGES = {
     "og.jpg": {
@@ -57,38 +63,16 @@ PAGES = {
 FALLBACK = "--fallback" in sys.argv
 
 
-def display(size):
-    """Bahnschrift at its narrowest, as the page's headings use it."""
+def font(kind, size):
+    """The page's own type: Segoe UI and a monospace, or their stand-ins."""
     if FALLBACK:
-        return ImageFont.truetype(os.path.join(INTER, "InterDisplay-Bold.otf"), size)
-    font = ImageFont.truetype(os.path.join(FONTS, "bahnschrift.ttf"), size)
-    font.set_variation_by_axes([700, 75])
-    return font
-
-
-def body(size):
-    if FALLBACK:
-        return ImageFont.truetype(os.path.join(INTER, "Inter-Regular.otf"), size)
-    return ImageFont.truetype(os.path.join(FONTS, "segoeui.ttf"), size)
-
-
-def text_width(text, font):
-    width = ImageDraw.Draw(Image.new("L", (1, 1))).textlength(text, font=font)
-    return width * NARROW if FALLBACK else width
-
-
-def put_text(canvas, xy, text, font, fill, anchor="ls"):
-    """Draw text; with --fallback, draw it wide and squeeze it to look condensed."""
-    if not FALLBACK:
-        ImageDraw.Draw(canvas).text(xy, text, font=font, fill=fill, anchor=anchor)
-        return
-    left, top, right, bottom = font.getbbox(text, anchor="ls")
-    pad = 4
-    layer = Image.new("L", (right - left + 2 * pad, bottom - top + 2 * pad), 0)
-    ImageDraw.Draw(layer).text((pad - left, pad - top), text, font=font, fill=255, anchor="ls")
-    layer = layer.resize((round(layer.width * NARROW), layer.height), Image.LANCZOS)
-    x, y = xy
-    canvas.paste(Image.new("RGB", layer.size, fill), (round(x - pad * NARROW), y + top - pad), layer)
+        name = {"bold": "InterDisplay-Bold.otf", "semibold": "Inter-SemiBold.otf",
+                "regular": "Inter-Regular.otf"}.get(kind)
+        path = os.path.join(INTER, name) if name else os.path.join(DEJAVU, "DejaVuSansMono.ttf")
+        return ImageFont.truetype(path, size)
+    name = {"bold": "segoeuib.ttf", "semibold": "seguisb.ttf", "regular": "segoeui.ttf",
+            "mono": "consola.ttf"}[kind]
+    return ImageFont.truetype(os.path.join(FONTS, name), size)
 
 
 def icon(size):
@@ -111,51 +95,90 @@ def icon(size):
     return big.resize((size, size), Image.LANCZOS)
 
 
-def glow(canvas, centre, size, colour, strength):
-    """One of the stage's lights."""
-    light = ImageChops.invert(Image.radial_gradient("L"))
-    # Pillow's gradient ends in the corners, so the middle of each edge is
-    # still lit; take that level off, or the light shows as a rectangle.
-    floor = light.getpixel((0, light.height // 2))
-    light = light.point(lambda value: round(max(0, value - floor) * 255 / (255 - floor) * strength))
-    light = light.resize(size, Image.BICUBIC)
-    canvas.paste(Image.new("RGB", size, colour), (centre[0] - size[0] // 2, centre[1] - size[1] // 2), light)
+def grid(canvas):
+    """The hero's grid: full strength near the top middle, gone by the edges."""
+    lines = Image.new("L", (W, H), 0)
+    draw = ImageDraw.Draw(lines)
+    for x in range(W // 2 % GRID, W, GRID):
+        draw.line((x, 0, x, H), fill=255)
+    for y in range(0, H, GRID):
+        draw.line((0, y, W, y), fill=255)
+    # radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 80%),
+    # worked out small and scaled up, as it only changes slowly.
+    small = Image.new("L", (W // 10, H // 10), 0)
+    for y in range(small.height):
+        for x in range(small.width):
+            dx = (x * 10 + 5 - W / 2) / (0.8 * W)
+            dy = (y * 10 + 5) / (0.7 * H)
+            reach = (dx * dx + dy * dy) ** 0.5
+            small.putpixel((x, y), round(255 * min(1, max(0, (0.8 - reach) / 0.45))))
+    fade = small.resize((W, H), Image.BICUBIC)
+    alpha = Image.composite(lines, Image.new("L", (W, H), 0), fade).point(lambda v: round(v * 0.075))
+    canvas.paste(Image.new("RGB", (W, H), LINE), (0, 0), alpha)
+
+
+def window(canvas, shot_path):
+    """The panel in a browser window that runs on past the bottom edge."""
+    left, right = EDGE, W - EDGE
+    inner = right - left - 2
+    with Image.open(os.path.join(IMG, shot_path)) as shot:
+        view = shot.convert("RGB").crop((0, 0, shot.width, SHOT_ROWS))
+    view = view.resize((inner, round(SHOT_ROWS * inner / view.width)), Image.LANCZOS)
+
+    shade = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shade).rounded_rectangle((left + 10, WINDOW_TOP + 18, right - 10, H + 60), radius=16, fill=255)
+    shade = shade.filter(ImageFilter.GaussianBlur(26)).point(lambda v: round(v * 0.34))
+    canvas.paste(Image.new("RGB", (W, H), LINE), (0, 0), shade)
+
+    frame = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(frame).rounded_rectangle((left, WINDOW_TOP, right, H + 20), radius=12, fill=255)
+    canvas.paste(Image.new("RGB", (W, H), PANEL_EDGE), (0, 0), frame)
+    body = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(body).rounded_rectangle((left + 1, WINDOW_TOP + 1, right - 1, H + 20), radius=11, fill=255)
+    canvas.paste(Image.new("RGB", (W, H), PANEL_BAR), (0, 0), body)
+
+    draw = ImageDraw.Draw(canvas)
+    draw.line((left + 1, WINDOW_TOP + CHROME, right - 1, WINDOW_TOP + CHROME), fill=PANEL_EDGE)
+    middle = WINDOW_TOP + CHROME // 2
+    for n in range(3):
+        x = left + 22 + n * 17
+        draw.ellipse((x - 5, middle - 5, x + 5, middle + 5), fill=DOT)
+
+    mono = font("mono", 15)
+    scheme, host = "http://", "tunnelbox.localhost:25263"
+    width = draw.textlength(scheme + host, font=mono)
+    x = (left + right) / 2 - width / 2
+    draw.rounded_rectangle((x - 14, middle - 12, x + width + 14, middle + 12), radius=6, fill=PANEL)
+    draw.text((x, middle), scheme, font=mono, fill=ADDRESS_DIM, anchor="lm")
+    draw.text((x + draw.textlength(scheme, font=mono), middle), host, font=mono, fill=ADDRESS, anchor="lm")
+
+    canvas.paste(view, (left + 1, WINDOW_TOP + CHROME + 1))
 
 
 def draw_page(name, page):
-    canvas = Image.new("RGB", (W, H), STAGE)
-    glow(canvas, (150, 30), (1500, 1000), DEEP, 0.7)
-    glow(canvas, (1180, 640), (1000, 700), TEAL, 0.45)
+    canvas = Image.new("RGB", (W, H), WHITE)
+    grid(canvas)
+    draw = ImageDraw.Draw(canvas)
 
-    with Image.open(os.path.join(IMG, page["shot"])) as shot:
-        card = shot.convert("RGB").crop(CARD)
-    card = card.resize((CARD_W, round(card.height * CARD_W / card.width)), Image.LANCZOS)
-    top = H - card.height - 28
-    shadow = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(shadow).rounded_rectangle((EDGE - 6, top - 6, EDGE + CARD_W + 6, top + card.height + 6), radius=22, fill=255)
-    canvas.paste(Image.new("RGB", (W, H), BLUE), (0, 0), shadow.point(lambda v: v * 0.25))
-    corners = Image.new("L", card.size, 0)
-    ImageDraw.Draw(corners).rounded_rectangle((0, 0, card.width - 1, card.height - 1), radius=16, fill=255)
-    canvas.paste(card, (EDGE, top), corners)
-
-    mark = icon(48)
+    mark = icon(40)
     canvas.paste(mark, (EDGE, 44), mark)
-    put_text(canvas, (EDGE + 62, 82), "Tunnelbox", display(40), TEXT)
-    ImageDraw.Draw(canvas).text((W - EDGE, 68), page["claim"], font=body(25), fill=QUIET, anchor="rm")
+    draw.text((EDGE + 54, 64), "Tunnelbox", font=font("semibold", 27), fill=INK, anchor="lm")
+    draw.text((W - EDGE, 64), page["claim"], font=font("regular", 21), fill=MUTED, anchor="rm")
 
-    lines = [line.upper() for line in page["title"]]
     size = TITLE_MAX
-    while max(text_width(line, display(size)) for line in lines) > W - 2 * EDGE:
+    while max(draw.textlength(line, font=font("bold", size)) for line in page["title"]) > W - 2 * EDGE:
         size -= 1
-    font = display(size)
+    title = font("bold", size)
     step = round(size * TITLE_LEADING)
-    baseline = top - 34 - step * (len(lines) - 1)
-    for line, colour in zip(lines, (TEXT, ACCENT)):
-        put_text(canvas, (EDGE, baseline), line, font, colour)
+    baseline = 160
+    for line in page["title"]:
+        draw.text((EDGE - 2, baseline), line, font=title, fill=INK, anchor="ls")
         baseline += step
 
+    window(canvas, page["shot"])
+
     path = os.path.join(IMG, name)
-    canvas.save(path, "JPEG", quality=88, optimize=True, progressive=True)
+    canvas.save(path, "JPEG", quality=90, optimize=True, progressive=True)
     print("%-28s %dx%d title %dpx %5.1f KB" % (os.path.relpath(path, ROOT), W, H, size,
                                               os.path.getsize(path) / 1024))
 
