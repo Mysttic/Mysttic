@@ -1,11 +1,9 @@
 // mysttic-barcode-scanner page. The hero scans its label and types the four
-// values into the form, over and over while it is in view. In "How a scan
-// comes apart" the code stays in view while the four steps scroll past, and
-// each step lights its own layer. The top bar marks the part being read, the
+// values into the form, over and over while it is in view. The top bar marks the part being read, the
 // film plays muted while it is in view, the before and after picture follows
 // a drag, and the screens open in a viewer. Without this script, or when the
 // system asks for less motion, the page is complete and still: the form shows
-// filled and every layer is lit.
+// filled.
 (() => {
   const root = document.documentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -75,53 +73,6 @@
     numbers.forEach((el) => watch.observe(el));
   }
 
-  // The steps: how far each has scrolled in decides which layers are lit.
-  // Beside the code (wide windows) a step counts as it rises to the level of
-  // the code's centre; under it (phones) as it rises to just below it.
-  const scope = document.querySelector('[data-scope]');
-  const bar = document.querySelector('.top');
-  let steps = () => {};
-  if (scope && !still) {
-    const pin = scope.querySelector('.pin');
-    const stages = [...scope.querySelectorAll('[data-stage]')];
-    const layers = [...scope.querySelectorAll('.layer')];
-    let sized = [0, 0];
-    let shown = -2;
-    scope.classList.add('is-live');
-    steps = () => {
-      const height = innerHeight;
-      const header = bar ? bar.offsetHeight : 0;
-      const tall = pin.offsetHeight;
-      const size = stages[0].offsetHeight;
-      const last = stages[stages.length - 1].offsetHeight;
-      if (tall !== sized[0] || last !== sized[1]) {
-        sized = [tall, last];
-        scope.style.setProperty('--pin', tall + 'px');
-        scope.style.setProperty('--last', last + 'px');
-      }
-      const beside = pin.getBoundingClientRect().right <= stages[0].getBoundingClientRect().left + 1;
-      const centre = Math.max(header + 16, (height + header - tall) / 2) + tall / 2;
-      const under = header + tall;
-      const to = beside ? centre - size * 0.1 : under + Math.min((height - under) * 0.1, 40);
-      const from = to + size * (beside ? 0.45 : 0.6);
-      let now = -1;
-      stages.forEach((stage, i) => {
-        const box = stage.getBoundingClientRect();
-        const at = beside ? box.top + box.height / 2 : box.top;
-        const p = clamp((from - at) / (from - to));
-        stage.style.setProperty('--p', p.toFixed(3));
-        if (p > 0.5) now = i;
-      });
-      if (now === shown) return;
-      shown = now;
-      layers.forEach((layer, i) => {
-        layer.classList.toggle('on', i <= Math.max(now, 0));
-        layer.classList.toggle('now', i === now);
-      });
-      scope.classList.toggle('split-on', now >= 2);
-    };
-  }
-
   // The top bar: which part is being read.
   const parts = [...document.querySelectorAll('main [data-part]')];
   const links = [...document.querySelectorAll('.sets a')];
@@ -130,7 +81,6 @@
   function draw() {
     queued = false;
     document.body.classList.toggle('scrolled', scrollY > 20);
-    steps();
     const line = scrollY + innerHeight * 0.35;
     let at = parts[0];
     parts.forEach((part) => { if (part.offsetTop <= line) at = part; });
@@ -161,7 +111,7 @@
 
   // Cards rise into place the first time they are seen.
   if (!still && 'IntersectionObserver' in window) {
-    const cards = [...document.querySelectorAll('.case, .ladder li, .gallery li, .tile, .faq details, .items li')];
+    const cards = [...document.querySelectorAll('.case, .ladder li, .zig li, .faq details, .items li')];
     cards.forEach((card) => card.classList.add('rise'));
     const watch = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (!entry.isIntersecting) return;

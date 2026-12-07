@@ -657,24 +657,20 @@ Its look is in `mysttic-barcode-scanner/page.css` and
 and the configurator's own dark at night, following the system or the
 choice made elsewhere on the site, with no switch of its own, like
 Tunnelbox. It is meant for the people who receive goods and retype the
-product number, the batch and the expiry date from labels (the segments in
-`docs/business/market-research.md` of the scanner's repository), not for
-developers: the headline is the effect, the hardware and the downloads come
-last, under Build one yourself. The page's own picture is a label that comes
-apart: the hero scans a real DataMatrix, the medicine pack of the extension's
-demo form, and types its four values into four boxes, and How a scan comes
-apart keeps the same code in view while its four steps scroll past. Without
-the script, or when the system asks for less motion, the form shows filled
-and every step is lit. The page says only what the firmware does today: GS1
-fields 01, 17, 10 and 21, the extension and the agent as separate programs
-on their way to the stores, and no hardware for sale. It names no link into
-the scanner's repository, which is private. The Polish version lives under
-`pl/mysttic-barcode-scanner/` and loads everything from
-`mysttic-barcode-scanner/`. `scripts/make_scanner_page.py` writes the
-screenshots, the DataMatrix and the link previews from the scanner
-repository's `docs/img/`. The demo video and its poster stay at
-`mysttic-barcode-scanner/img/mysttic-barcode-scanner-demo.mp4` and
-`img/demo-poster.jpg`, and `img/device.jpg` stays for the readme's belt.
+product number, the batch and the expiry date from labels, not for
+developers: the headline is the effect. The hero scans a real DataMatrix,
+the medicine pack of the extension's demo form, and types its four values
+into four boxes; everything below it is still, with no scroll-driven
+section like Chatt's, and the screenshots alternate sides down the page.
+The page offers no downloads, names no licence, price or store, and links
+nowhere into the scanner's repository, which is private; what it says the
+scanner does is only what the firmware does today (GS1 fields 01, 17, 10
+and 21). The Polish version lives under `pl/mysttic-barcode-scanner/` and
+loads everything from `mysttic-barcode-scanner/`.
+`scripts/make_scanner_page.py` writes the screenshots, the DataMatrix and
+the link previews from the scanner repository's `docs/img/`. The demo video
+and its poster stay at `mysttic-barcode-scanner/img/mysttic-barcode-scanner-demo.mp4`
+and `img/demo-poster.jpg`, and `img/device.jpg` stays for the readme's belt.
 
 ## Updating from inside the app
 
