@@ -628,6 +628,28 @@ version. Its Download section says how to get the app while it is in the
 closed test on Google Play; that section is the one to replace when the app
 goes to production. It is dark only, like the app's default theme.
 
+The Chatt page does not use `assets/style.css` either. Its look is in
+`chatt/page.css` and `chatt/page.js`, in the colours of the app's default
+style, Calm, at night: a deep teal-black, one teal glow, and Figtree, the
+style's typeface, served from `chatt/fonts/figtree.woff2` (SIL OFL 1.1).
+Like MystticRock it is dark only, and the two lines of its headline are
+sized by `page.js` to run the full width of the page. The demo film plays
+under the headline. The page's own picture is the Range section: a radar
+with the reader in the middle stays in view while the three roads scroll
+past it, and the lit range grows with the scroll, from Bluetooth through
+Wi-Fi to the internet. Without the script, or when the system asks for less
+motion, the radar shows every road at once. It shows only the three roads
+that work today; a new road gets a ring when it ships. The page is meant for
+people with a Windows PC and an Android phone, not for developers: few
+words, one heading and one short sentence per thing, the protocol left to
+the Chatt README. The Polish version lives under `pl/chatt/`.
+`scripts/make_chatt_page.py` cuts the screenshots, the font and the link
+previews from the Chatt repository. The Android part of Download says how to
+join the closed test on Google Play; that is the part to replace when the
+app goes to production. The demo video and its poster stay at
+`chatt/img/chatt-demo.*` and `chatt/img/demo-poster.jpg`, where the Chatt
+README links to them.
+
 ## Updating from inside the app
 
 If the app checks for new releases itself, it reads the same list its page

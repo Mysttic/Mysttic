@@ -3,227 +3,337 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chatt, peer-to-peer messaging on your local network</title>
-<meta name="description" content="Your computer and your phone in one conversation. Messages and files travel straight from device to device over your own Wi-Fi. No server, no account, always encrypted.">
+<meta name="theme-color" content="#0b1617">
+<title>Chatt: your PC and your phone in one conversation</title>
+<meta name="description" content="Chatt sends messages and files straight between your Windows PC and your Android phone: over Wi-Fi at home, over Bluetooth with no network, over the internet from anywhere. No server, no account, encrypted end to end. Free.">
+<link rel="canonical" href="https://programistticsolutions.com/chatt/">
+<link rel="alternate" hreflang="en" href="https://programistticsolutions.com/chatt/">
+<link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/chatt/">
+<link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/chatt/">
+<script src="../assets/lang.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProgramistticSolutions">
+<meta property="og:title" content="Chatt: your PC and your phone in one conversation">
+<meta property="og:description" content="Messages and files straight between your PC and your phone, from the next chair to the other side of the world. No server, no account, encrypted. For Windows and Android, free.">
+<meta property="og:url" content="https://programistticsolutions.com/chatt/">
+<meta property="og:image" content="https://programistticsolutions.com/chatt/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chatt on a phone: a conversation with a photo and a file from a laptop">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css">
-<script src="../assets/theme.js"></script>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://programistticsolutions.com/chatt/#app",
+      "name": "Chatt",
+      "url": "https://programistticsolutions.com/chatt/",
+      "description": "Messages and files straight between your Windows PC and your Android phone, over Wi-Fi, Bluetooth or the internet. No server, no account, encrypted end to end.",
+      "image": "https://programistticsolutions.com/chatt/img/og.jpg",
+      "screenshot": [
+        "https://programistticsolutions.com/chatt/img/shots/en-pc-conversation.webp",
+        "https://programistticsolutions.com/chatt/img/shots/en-conversation.webp",
+        "https://programistticsolutions.com/chatt/img/shots/en-file-request.webp",
+        "https://programistticsolutions.com/chatt/img/shots/en-pc-group.webp"
+      ],
+      "applicationCategory": "CommunicationApplication",
+      "operatingSystem": "Windows 10, Windows 11, Android 7.0+",
+      "inLanguage": ["en", "pl"],
+      "installUrl": "https://apps.microsoft.com/detail/9P2TCX8ZS1PV",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ProgramistticSolutions",
+        "url": "https://programistticsolutions.com/"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Chatt in about a minute",
+      "description": "A laptop and a phone find each other, confirm the same code, and swap messages, a photo and a file.",
+      "thumbnailUrl": "https://programistticsolutions.com/chatt/img/demo-poster.jpg",
+      "contentUrl": "https://programistticsolutions.com/chatt/img/chatt-demo.mp4",
+      "uploadDate": "2026-11-25T00:00:00+01:00",
+      "duration": "PT1M8S",
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 
 <header class="top">
-  <div class="wrap">
-    <img src="img/icon.svg" alt="" loading="lazy" decoding="async">
-    <b>Chatt</b>
-    <nav>
-      <a href="#download">Download</a>
+  <div class="bar">
+    <a class="brand" href="#start"><img src="img/icon.svg" alt="" width="32" height="32">Chatt</a>
+    <nav class="sets" aria-label="Page sections">
+      <a href="#range">Range</a>
       <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
       <a href="#privacy">Privacy</a>
-      <a href="../">Other projects</a>
-      <button class="theme" type="button" data-theme-toggle hidden></button>
+      <a href="#download">Download</a>
+      <a href="#questions">Questions</a>
     </nav>
+    <div class="langs">
+      <a href="./" hreflang="en" lang="en" data-lang="en" aria-current="true" aria-label="English">EN</a>
+      <a href="../pl/chatt/" hreflang="pl" lang="pl" data-lang="pl" aria-label="Polski">PL</a>
+    </div>
   </div>
 </header>
 
-<div class="hero wrap">
-  <h1>Your computer and your phone<br>in one conversation</h1>
-  <p class="lead">
-    Messages and files travel straight from one device to the other, over your
-    own Wi-Fi.
-  </p>
-  <p class="claim">No server, no account, no cloud. Always encrypted.</p>
-  <img class="banner" src="img/promo.png" alt="Chatt on a computer and on a phone">
-</div>
+<main id="main">
 
-<div class="downloads wrap" id="download">
-  <h2>Download</h2>
-
-  <div class="tiles">
-    <div class="tile">
-      <h3>Windows</h3>
-      <p class="what">
-        Install it from the Microsoft Store, on Windows 10 or 11.
-      </p>
-      <a class="button" href="https://apps.microsoft.com/detail/9P2TCX8ZS1PV">Open in Microsoft Store</a>
-      <span class="size">Free</span>
+<section class="hero" id="start" data-part>
+  <div class="wrap">
+    <h1><span class="line">Your PC and phone</span> <span class="line">in one conversation</span></h1>
+    <p class="lead"><span>Messages and files go straight from one device to the other.</span> <span>No server, no account, always encrypted.</span></p>
+    <div class="cta">
+      <a class="button" href="#download">Get Chatt</a>
+      <p class="facts">Windows 10 and 11 · Android 7 or newer · free</p>
     </div>
+    <figure class="film">
+      <video id="demo" muted loop playsinline controls preload="metadata" width="1600" height="800"
+        poster="img/demo-poster.jpg" aria-label="Film, a little over a minute: a laptop and a phone find each other, confirm the same code, and swap messages, a photo and a file.">
+        <source src="img/chatt-demo.webm" type="video/webm">
+        <source src="img/chatt-demo.mp4" type="video/mp4">
+      </video>
+    </figure>
+  </div>
+</section>
 
-    <div class="tile">
-      <h3>Android</h3>
-      <p class="what">
-        Install it from Google Play, on Android 7 or newer. For now Chatt is in
-        a closed test there: ask to join the
-        <a href="https://groups.google.com/g/chatt-testerzy">testers' group</a>,
-        and once you are accepted,
-        <a href="https://play.google.com/apps/testing/com.mysttic.chatt">sign up for the test</a>.
-        The store page then opens for you.
-      </p>
-      <a class="button" href="https://play.google.com/store/apps/details?id=com.mysttic.chatt">Open in Google Play</a>
-      <span class="size">Free</span>
+<section class="part range" id="range" data-part>
+  <div class="wrap">
+    <h2>How far it reaches</h2>
+    <p class="intro">Every distance has its own road.</p>
+    <div class="scope" data-scope>
+      <div class="pin">
+        <div class="radar">
+          <svg viewBox="0 0 600 600" role="img" aria-labelledby="radar-title">
+            <title id="radar-title">A radar with you in the middle. Bluetooth reaches about 10 metres, Wi-Fi as far as your network, the internet anywhere.</title>
+            <defs>
+              <radialGradient id="reach-fill" gradientUnits="userSpaceOnUse" cx="300" cy="300" r="270">
+                <stop offset="0" stop-color="#7ccdd5" stop-opacity=".3"/>
+                <stop offset="1" stop-color="#7ccdd5" stop-opacity=".07"/>
+              </radialGradient>
+              <linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="300" y1="30" x2="491" y2="109">
+                <stop offset="0" stop-color="#7ccdd5" stop-opacity="0"/>
+                <stop offset="1" stop-color="#7ccdd5" stop-opacity=".35"/>
+              </linearGradient>
+              <clipPath id="reach-clip"><circle data-reach cx="300" cy="300" r="270"/></clipPath>
+            </defs>
+            <g class="grid">
+              <line x1="300" y1="300" x2="300" y2="580"/><line x1="20" y1="300" x2="580" y2="300"/>
+              <line x1="102" y1="102" x2="498" y2="498"/><line x1="498" y1="102" x2="102" y2="498"/>
+            </g>
+            <circle class="reach-zone" data-reach cx="300" cy="300" r="270"/>
+            <g clip-path="url(#reach-clip)" aria-hidden="true">
+              <g class="sweep">
+                <path d="M300 300L300 30A270 270 0 0 1 490.9 109.1Z" fill="url(#sweep)"/>
+                <path class="edge" d="M300 300L490.9 109.1"/>
+              </g>
+            </g>
+            <circle class="ring" data-r="270" cx="300" cy="300" r="270"/>
+            <circle class="ring" data-r="180" cx="300" cy="300" r="180"/>
+            <circle class="ring" data-r="90" cx="300" cy="300" r="90"/>
+            <circle class="front" data-reach cx="300" cy="300" r="270"/>
+            <g aria-hidden="true">
+              <circle class="halo" data-r="64" cx="346" cy="338.6" r="7"/><circle class="blip" data-r="64" cx="346" cy="338.6" r="7"/>
+              <circle class="halo h2" data-r="156" cx="177.1" cy="386" r="7"/><circle class="blip" data-r="156" cx="177.1" cy="386" r="7"/>
+              <circle class="halo h3" data-r="146" cx="426.9" cy="240.8" r="7"/><circle class="blip" data-r="146" cx="426.9" cy="240.8" r="7"/>
+              <circle class="halo h4" data-r="238" cx="518" cy="379.3" r="7"/><circle class="blip" data-r="238" cx="518" cy="379.3" r="7"/>
+              <circle class="halo h2" data-r="242" cx="78.2" cy="219.3" r="7"/><circle class="blip" data-r="242" cx="78.2" cy="219.3" r="7"/>
+              <circle class="halo h3" data-r="234" cx="260.4" cy="524.5" r="7"/><circle class="blip" data-r="234" cx="260.4" cy="524.5" r="7"/>
+            </g>
+            <g class="me">
+              <circle cx="300" cy="300" r="30"/>
+              <text x="300" y="306">You</text>
+            </g>
+            <text class="name" data-r="90" x="300" y="198">Bluetooth</text>
+            <text class="name" data-r="180" x="300" y="108">Wi-Fi</text>
+            <text class="name" data-r="270" x="300" y="18">Internet</text>
+          </svg>
+        </div>
+        <p class="e2e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9.5H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5"/></svg>Every road is encrypted end to end</p>
+      </div>
+      <ol class="stages">
+        <li class="stage" data-stage>
+          <p class="road">Bluetooth</p>
+          <h3 class="reach">About 10 metres</h3>
+          <p>When there is no shared network: guest Wi-Fi, or a room with no router.</p>
+        </li>
+        <li class="stage" data-stage>
+          <p class="road">Wi-Fi</p>
+          <h3 class="reach">Your whole network</h3>
+          <p>A home or an office on one router. Full speed, no internet needed.</p>
+        </li>
+        <li class="stage" data-stage>
+          <p class="road">Internet</p>
+          <h3 class="reach">The whole world</h3>
+          <p>The PC at home, the phone on mobile data. Still straight from one device to the other.</p>
+        </li>
+      </ol>
     </div>
   </div>
+</section>
 
-  <p class="note">
-    Updates come from the store, like any other app's. On Android, use the
-    same Google account for the group, the test and Google Play.
-  </p>
-</div>
-
-<section class="band">
+<section class="part" id="features" data-part>
   <div class="wrap">
-    <h2 id="features">What it does</h2>
-    <p class="intro">
-      Conversations with history, file transfers the receiver agrees to, and
-      encryption from the first message on.
-    </p>
-
-    <div class="features">
-      <div class="feature">
-        <h3>Finds devices by itself</h3>
-        <p>
-          One broadcast and the devices see each other. When a router isolates
-          its clients, you add the other device by IP address.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>Group conversations</h3>
-        <p>
-          One conversation between several devices, up to 32, and still no
-          server. Each message goes from its author straight to every member.
-        </p>
-      </div>
-      <div class="feature">
+    <h2>What it does</h2>
+    <ul class="items">
+      <li>
+        <h3>A conversation that stays</h3>
+        <p>Messages stay on both devices, and you can search them.</p>
+      </li>
+      <li>
         <h3>Files with consent</h3>
-        <p>
-          The receiver sees the name, the size and the checksum first, and the
-          bytes flow only after accepting. Interrupted transfers resume.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>History comes back</h3>
-        <p>
-          After a reinstall or on a new phone, the other device hands its copy
-          of the conversation back, with the files or without.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>Works in the background</h3>
-        <p>
-          The phone receives with the window closed and the screen off. On
-          Windows the app sits in the tray and can start with the system.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>Three styles, two languages</h3>
-        <p>
-          Calm, Precise and Warm, each in a light and a dark theme. English and
-          Polish.
-        </p>
-      </div>
-    </div>
-
-    <p class="note">
-      <b>Add-ons</b> for what most people never need, each behind its own
-      switch in Settings and off from the start: Bluetooth, Internet
-      (experimental) and Keyboard from a PC.
-    </p>
+        <p>No size limit, no photo compression. A broken transfer picks up where it stopped.</p>
+      </li>
+      <li>
+        <h3>Groups</h3>
+        <p>Up to 32 devices in one conversation, still with no server.</p>
+      </li>
+      <li>
+        <h3>Sharing</h3>
+        <p>On Android, Chatt is in the system Share sheet.</p>
+      </li>
+      <li>
+        <h3>In the background</h3>
+        <p>The phone receives with the screen off; on Windows, Chatt waits in the tray.</p>
+      </li>
+      <li>
+        <h3>Keyboard from a PC <span class="tag">Premium</span></h3>
+        <p>Type on your phone with your PC’s keyboard.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section class="wrap">
-  <h2>How it looks</h2>
-  <p class="intro">The same set of screens on a phone and on a monitor.</p>
-  <figure class="shot-wide demo">
-    <video id="demo" muted loop playsinline controls preload="metadata"
-      poster="img/demo-poster.jpg" aria-describedby="demo-caption">
-      <source src="img/chatt-demo.webm" type="video/webm">
-      <source src="img/chatt-demo.mp4" type="video/mp4">
-    </video>
-    <figcaption id="demo-caption">
-      A laptop and a phone find each other on the network, confirm the same
-      code, exchange messages, then a photo goes from the phone to the laptop
-      and a file the other way. At the end the laptop tries the three styles.
-      The video has quiet music; turn the sound on in the controls to hear it.
-    </figcaption>
-  </figure>
-  <div class="shots">
-    <figure>
-      <img src="img/conversation.png" alt="A conversation with a transferred file" loading="lazy" decoding="async">
-      <figcaption>A conversation with a file</figcaption>
-    </figure>
-    <figure>
-      <img src="img/file-transfer.png" alt="A prompt asking to accept an incoming file" loading="lazy" decoding="async">
-      <figcaption>Asked before receiving</figcaption>
-    </figure>
-    <figure>
-      <img src="img/search.png" alt="Search inside a conversation, with the matches highlighted" loading="lazy" decoding="async">
-      <figcaption>Search in a conversation</figcaption>
-    </figure>
-  </div>
-  <figure class="shot-wide">
-    <img src="img/windows.png" alt="Chatt on Windows: a group conversation in two panes" loading="lazy" decoding="async">
-    <figcaption>
-      A group on a PC: each message names its author, and yours counts its
-      deliveries.
-    </figcaption>
-  </figure>
-</section>
-
-<section class="band">
+<section class="part" id="screens" data-part>
   <div class="wrap">
-    <h2 id="privacy">Privacy</h2>
-    <p class="intro">
-      Messages and files go straight from one device to the other. Chatt has
-      no server, so nothing is kept anywhere along the way. The rest is in the
-      <a href="privacy.html">privacy policy</a>.
-    </p>
-    <div class="features">
-      <div class="feature">
-        <h3>Encrypted from the first message</h3>
-        <p>
-          Every connection agrees on its own key. Recorded traffic stays
-          unreadable even after a device is stolen, and the history on disk is
-          encrypted too.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>Identity you can check</h3>
-        <p>
-          A QR code or a six-digit code to compare on both screens. Once
-          confirmed, you know whose key is on the other side.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>Nothing leaves on its own</h3>
-        <p>
-          No telemetry, no ads, nothing collected. Two things can reach
-          outside your network, and both stay off until you turn them on:
-          previews for links and the Internet add-on.
-        </p>
-      </div>
+    <h2>How it looks</h2>
+    <div class="strip">
+      <button class="arrow prev" type="button" hidden aria-label="Previous screens">‹</button>
+      <button class="arrow next" type="button" hidden aria-label="Next screens">›</button>
     </div>
+    <ul class="gallery" data-gallery aria-label="Screens of the app" tabindex="0">
+      <li><a href="img/shots/en-conversation.webp"><img src="img/shots/en-conversation-s.webp" width="360" height="803" alt="A conversation on a phone with a zip file and a photo from Anna's laptop" loading="lazy" decoding="async"><span>A conversation</span></a></li>
+      <li class="wide"><a href="img/shots/en-pc-group.webp"><img src="img/shots/en-pc-group-s.webp" width="800" height="450" alt="A group conversation on a PC, each message with its author and yours with 2/3 delivered" loading="lazy" decoding="async"><span>A group on a PC</span></a></li>
+      <li><a href="img/shots/en-file-request.webp"><img src="img/shots/en-file-request-s.webp" width="360" height="803" alt="A card asking to accept trip-photos.zip from Anna's laptop, with Reject and Accept" loading="lazy" decoding="async"><span>Asked before a file comes</span></a></li>
+      <li><a href="img/shots/en-invite.webp"><img src="img/shots/en-invite-s.webp" width="360" height="803" alt="An invitation to the group Mountain trip, with Reject and Join" loading="lazy" decoding="async"><span>An invitation to a group</span></a></li>
+      <li class="wide"><a href="img/shots/en-pc-file-request.webp"><img src="img/shots/en-pc-file-request-s.webp" width="800" height="450" alt="Chatt on a PC with a card asking to accept sunset.png" loading="lazy" decoding="async"><span>A file waiting on a PC</span></a></li>
+      <li><a href="img/shots/en-search.webp"><img src="img/shots/en-search-s.webp" width="360" height="803" alt="Search for photos inside a conversation, with the matches highlighted" loading="lazy" decoding="async"><span>Search in a conversation</span></a></li>
+      <li><a href="img/shots/en-group.webp"><img src="img/shots/en-group-s.webp" width="360" height="803" alt="The group Mountain trip on a phone, three devices with two online" loading="lazy" decoding="async"><span>A group on a phone</span></a></li>
+      <li class="wide"><a href="img/shots/en-pc-keyboard.webp"><img src="img/shots/en-pc-keyboard-s.webp" width="800" height="450" alt="Keyboard from a PC: the PC typing into Notes on Anna's phone, with Stop" loading="lazy" decoding="async"><span>Typing on a phone from a PC</span></a></li>
+      <li><a href="img/shots/en-list-dark.webp"><img src="img/shots/en-list-dark-s.webp" width="360" height="803" alt="The list of conversations in the dark theme" loading="lazy" decoding="async"><span>The dark theme</span></a></li>
+      <li class="wide"><a href="img/shots/en-pc-appearance.webp"><img src="img/shots/en-pc-appearance-s.webp" width="800" height="450" alt="Settings on a PC: style, theme, background and language" loading="lazy" decoding="async"><span>Styles and backgrounds</span></a></li>
+      <li><a href="img/shots/en-settings.webp"><img src="img/shots/en-settings-s.webp" width="360" height="803" alt="Settings on a phone in categories" loading="lazy" decoding="async"><span>Settings</span></a></li>
+    </ul>
   </div>
 </section>
+
+<section class="part" id="privacy" data-part>
+  <div class="wrap">
+    <h2>Nobody in the middle</h2>
+    <ul class="items">
+      <li>
+        <h3>No server, no account</h3>
+        <p>No phone number, no telemetry, no ads.</p>
+      </li>
+      <li>
+        <h3>Always encrypted</h3>
+        <p>On the way and on the device, from the first message.</p>
+      </li>
+      <li>
+        <h3>Six digits</h3>
+        <p>Compare them on both screens, or scan a QR code, and you know who is on the other side.</p>
+      </li>
+    </ul>
+    <p class="more">The details are in the <a href="privacy.html">privacy policy</a>.</p>
+  </div>
+</section>
+
+<section class="part" id="download" data-part>
+  <div class="wrap">
+    <h2>Get it on both devices</h2>
+    <div class="stores">
+      <article class="store">
+        <h3>Windows<small>Windows 10 or 11 · Microsoft Store</small></h3>
+        <a class="button" href="https://apps.microsoft.com/detail/9P2TCX8ZS1PV">Open in Microsoft Store</a>
+      </article>
+      <article class="store">
+        <h3>Android<small>Android 7 or newer · closed test on Google Play</small></h3>
+        <ol class="join">
+          <li><span>Ask to join the <a href="https://groups.google.com/g/chatt-testerzy">testers group</a>.</span></li>
+          <li><span><a href="https://play.google.com/apps/testing/com.mysttic.chatt">Join the test</a> with the same Google account.</span></li>
+          <li><span>Install from Google Play.</span></li>
+        </ol>
+        <a class="button" href="https://play.google.com/store/apps/details?id=com.mysttic.chatt">Open in Google Play</a>
+      </article>
+    </div>
+    <p class="then">Then open <b>Nearby</b> on both devices and compare six digits. That is all.</p>
+  </div>
+</section>
+
+<section class="part" id="questions" data-part>
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What does it cost?</summary>
+        <p>Nothing. Only one add-on, Keyboard from a PC, is a premium feature.</p>
+      </details>
+      <details>
+        <summary>Do I need the internet?</summary>
+        <p>No. Two devices on the same network are enough. Only the Internet add-on goes online: the public servers that help two devices find each other then see their IP addresses, never the content.</p>
+      </details>
+      <details>
+        <summary>My devices do not see each other. What now?</summary>
+        <p>Some routers keep devices apart. Add the other one by its IP address in Nearby, or turn on the Bluetooth add-on.</p>
+      </details>
+      <details>
+        <summary>Does it work on an iPhone or a Mac?</summary>
+        <p>No. Chatt is for Windows 10 and 11 and for Android 7 or newer.</p>
+      </details>
+      <details>
+        <summary>I have an older copy from this page. What now?</summary>
+        <p>New versions go only to the stores. On Windows, the Store version opens the same history. On Android, uninstall the old copy first, then ask your PC for the history back.</p>
+      </details>
+    </div>
+    <p class="more">Something not working, or something missing? Write to <a href="mailto:contact@programistticsolutions.com">contact@programistticsolutions.com</a>. You can support the work on Chatt on <a href="https://www.buymeacoffee.com/mysttic">Buy Me a Coffee</a>.</p>
+  </div>
+</section>
+
+</main>
 
 <footer>
   <div class="wrap">
-    <span>Chatt, Apache 2.0 licence</span>
-    <span>Needs Windows 10 or 11 and Android 7 or newer</span>
+    <span>© 2026 Mysttic</span>
     <a href="privacy.html">Privacy policy</a>
-    <a href="../">More projects by Mysttic</a>
+    <span>Apache 2.0 licence</span>
+    <a href="../">More from ProgramistticSolutions</a>
+    <span>This page counts visits without cookies.</span>
   </div>
 </footer>
 
-<script>
-// The demo plays by itself unless the system asks for less motion; the
-// controls are there either way.
-const demo = document.getElementById('demo');
-if (demo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  demo.autoplay = true;
-  demo.play().catch(() => {});
-}
-</script>
+<dialog class="viewer" aria-label="A screen of the app">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="close" type="button" aria-label="Close">×</button>
+  <button class="nav prev" type="button" aria-label="Previous screen">‹</button>
+  <button class="nav next" type="button" aria-label="Next screen">›</button>
+</dialog>
+
+<script src="page.js"></script>
+<script src="../assets/visits.js" defer></script>
 </body>
 </html>
