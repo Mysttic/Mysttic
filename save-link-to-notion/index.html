@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Save Link to Notion: keep what you read, in your Notion</title>
+<title>Save Link to Notion: save the web into your Notion</title>
 <meta name="description" content="A Chrome and Brave extension that saves the page you are reading to your own Notion database in one click: the title, the link, your note, tags and the text you selected. Your keys stay in your browser.">
 <link rel="canonical" href="https://programistticsolutions.com/save-link-to-notion/">
 <link rel="alternate" hreflang="en" href="https://programistticsolutions.com/save-link-to-notion/">
@@ -12,20 +12,19 @@
 <script src="../assets/lang.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ProgramistticSolutions">
-<meta property="og:title" content="Save Link to Notion: keep what you read, in your Notion">
+<meta property="og:title" content="Save Link to Notion: save the web into your Notion">
 <meta property="og:description" content="The title, the link, your note, tags and the sentence you marked go to your own Notion database in one click. Saving the same page again updates its row.">
 <meta property="og:url" content="https://programistticsolutions.com/save-link-to-notion/">
 <meta property="og:image" content="https://programistticsolutions.com/save-link-to-notion/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Keep what you read: a highlighted sentence and the page saved in Notion">
+<meta property="og:image:alt" content="Save the web into your Notion: an article saved as a row of a Notion reading list">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="page.css">
 <script src="../assets/theme.js"></script>
 <script type="application/ld+json">
@@ -54,7 +53,14 @@
 
 <header class="top">
   <div class="bar">
-    <a class="brand" href="#start"><img src="img/icon.svg" alt="" width="28" height="28"><span>Save Link to Notion</span></a>
+    <a class="brand" href="#start"><img src="img/icon.svg" alt="" width="26" height="26"><span>Save Link to Notion</span></a>
+    <nav class="jump" aria-label="On this page">
+      <a href="#try">Try it</a>
+      <a href="#fits">Your database</a>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#questions">Questions</a>
+    </nav>
     <div class="right">
       <div class="langs">
         <a href="./" hreflang="en" lang="en" data-lang="en" aria-current="true" aria-label="English">EN</a>
@@ -68,236 +74,274 @@
 <main id="main">
 
 <section class="hero" id="start">
+  <div class="cover" aria-hidden="true"><i class="cv-sunset"></i><i class="cv-sea"></i><i class="cv-mint"></i><i class="cv-peach"></i><i class="cv-deep"></i><i class="cv-lilac"></i><i class="cv-sand"></i><i class="cv-sea"></i><i class="cv-sunset"></i><i class="cv-mint"></i><i class="cv-lilac"></i><i class="cv-peach"></i></div>
   <div class="wrap">
-    <p class="over">A browser extension for Chrome and Brave</p>
-    <h1>Keep <span class="hl" data-hl>what you read</span>.</h1>
-    <p class="sub">The page you are on goes to your own Notion database in one click: its title, its link, the sentence you marked, your note and tags.</p>
+    <img class="page-icon" src="img/icon.svg" alt="" width="96" height="96">
+    <h1>Save the web into your&nbsp;Notion.</h1>
+    <p class="sub">A browser extension that turns the page you are reading into a row of your own Notion database: title, link, cover, the sentence you marked, your note and tags. One click, or one shortcut.</p>
+    <dl class="props">
+      <div><dt><span class="pi" aria-hidden="true">◎</span>Works in</dt><dd><b class="t c-blue">Chrome</b><b class="t c-orange">Brave</b></dd></div>
+      <div><dt><span class="pi" aria-hidden="true">#</span>Price</dt><dd><b class="t c-green">Free</b></dd></div>
+      <div><dt><span class="pi" aria-hidden="true">≡</span>Your data</dt><dd>Goes straight to your database. No account, no server.</dd></div>
+    </dl>
     <div class="cta">
       <a class="button" href="https://chromewebstore.google.com/detail/save-link-to-notion/lbgglpfijgojehpdeilncbacpgdceekh">Add to Chrome, free</a>
-      <a class="quiet" href="#page">See what you get ↓</a>
+      <a class="quiet" href="#try">Try it right here ↓</a>
     </div>
-
-    <figure class="desk" data-desk>
-      <div class="sheet article" aria-hidden="true">
-        <p class="site"><i class="dot"></i>maria.dev</p>
-        <p class="a-title">Building a Second Brain in Notion</p>
-        <p class="a-body">Capture ideas as they come, and sort them by how soon you will need them. <mark data-mark>Your notes are only as useful as your ability to find them again.</mark> Once a week, read what you kept and throw away what no longer matters.</p>
-        <p class="a-body dim">The method fits any tool. What matters is that a thought you meet while reading lands in one place, with where it came from.</p>
-      </div>
-      <p class="keys" aria-hidden="true" data-keys><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>D</kbd></p>
-      <div class="sheet saved" aria-hidden="true" data-saved>
-        <div class="cover"></div>
-        <span class="icon">✦</span>
-        <p class="s-title">Building a Second Brain in Notion</p>
-        <dl class="props">
-          <div><dt>Link</dt><dd class="link">maria.dev/blog/second-brain-in-notion</dd></div>
-          <div><dt>Tags</dt><dd><b>productivity</b><b>notion</b></dd></div>
-          <div><dt>Highlights</dt><dd class="q">Your notes are only as useful as your ability to find them again.</dd></div>
-        </dl>
-        <p class="stamp">Saved to Reading list</p>
-      </div>
-      <figcaption class="sr">An article with one sentence highlighted. After one shortcut it is a page in a Notion database, with the article's cover, its link, two tags and the highlighted sentence.</figcaption>
-    </figure>
   </div>
 </section>
 
-<section class="part page" id="page">
-  <div class="wrap">
-    <div class="head">
-      <h2>A row that looks like the page it came from</h2>
-      <p class="intro">Everything you would have copied lands in its own column. Open the row and the article can be there too.</p>
+<section class="try" id="try" aria-labelledby="try-h">
+  <div class="wide">
+    <div class="try-head">
+      <h2 id="try-h">Try it on this page</h2>
+      <p class="hint" data-hint hidden>Select a sentence in the article, click the extension's icon, or use <span class="k"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>D</kbd></span> Quick save. Then open the row.</p>
+      <p class="hint" data-hint-off>On the left an article, on the right the Notion database it was saved to.</p>
     </div>
 
-    <div class="spread">
-      <article class="npage" aria-label="A saved page in Notion">
-        <div class="n-cover"></div>
-        <div class="n-in">
-          <span class="n-icon">✦</span>
-          <h3 class="n-title">Building a Second Brain in Notion</h3>
-          <dl class="n-props">
-            <div><dt>Link</dt><dd class="link">https://maria.dev/blog/second-brain-in-notion</dd></div>
-            <div><dt>Tags</dt><dd><b>productivity</b><b>notion</b><b>article</b></dd></div>
-            <div><dt>Highlights</dt><dd>Your notes are only as useful as your ability to find them again.</dd></div>
-            <div><dt>Description</dt><dd>For the weekly review. Try the “how soon” sorting.</dd></div>
-          </dl>
-          <div class="n-body">
-            <h4>Capture first, sort later</h4>
-            <p>Capture ideas as they come, and sort them by how soon you will need them.</p>
-            <blockquote>Your notes are only as useful as your ability to find them again.</blockquote>
-            <ul><li>Keep one inbox</li><li>Review it weekly</li><li>Delete without guilt</li></ul>
+    <div class="play" data-play>
+      <div class="browser">
+        <div class="b-tabs" role="tablist" aria-label="Sample pages" data-btabs hidden>
+          <button type="button" role="tab" aria-selected="true" data-tab="0"><span class="fav f-orange" aria-hidden="true">M</span><span class="tt">Building a Second Brain in Notion</span></button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="1"><span class="fav f-blue" aria-hidden="true">N</span><span class="tt">Why Sleep Helps You Remember</span></button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="2"><span class="fav f-green" aria-hidden="true">T</span><span class="tt">Getting started with webhooks</span></button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="3"><span class="fav f-pink" aria-hidden="true">S</span><span class="tt">One-pan lemon orzo</span></button>
+        </div>
+        <div class="b-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="addr" data-addr>maria.dev/blog/second-brain-in-notion</span>
+          <button type="button" class="quick" data-quick hidden><span class="k"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>D</kbd></span> Quick save</button>
+          <button type="button" class="ext" data-ext aria-label="Save Link to Notion: open the popup" aria-expanded="false" hidden><img src="img/icon.svg" alt="" width="20" height="20"><i class="badge" data-badge aria-hidden="true">✓</i></button>
+        </div>
+
+        <div class="b-view" data-view>
+          <article class="site s-maria" data-page data-url="maria.dev/blog/second-brain-in-notion" data-fav="M:orange" data-cover="sunset" data-type="Article:yellow" data-tags="productivity:yellow notion:gray">
+            <p class="s-name"><span class="fav f-orange" aria-hidden="true">M</span>maria.dev</p>
+            <h3 class="s-title">Building a Second Brain in Notion</h3>
+            <p class="s-meta">Maria Lind · 6 min read</p>
+            <div class="s-body">
+              <p>Capture ideas as they come, and sort them by how soon you will need them. <span data-key>Your notes are only as useful as your ability to find them again.</span> Once a week, read what you kept and throw away what no longer matters.</p>
+              <h4>One inbox, not five</h4>
+              <p>The method fits any tool. What matters is that a thought you meet while reading lands in one place, together with where it came from.</p>
+              <ul><li>Keep one inbox</li><li>Review it weekly</li><li>Delete without guilt</li></ul>
+            </div>
+          </article>
+          <article class="site s-lab" data-page hidden data-url="lab.northwind.edu/sleep-and-memory" data-fav="N:blue" data-cover="sea" data-type="Paper:purple" data-tags="study:blue memory:pink">
+            <p class="s-name"><span class="fav f-blue" aria-hidden="true">N</span>Northwind Sleep Lab</p>
+            <h3 class="s-title">Why Sleep Helps You Remember</h3>
+            <p class="s-meta">Research summary · 4 min read</p>
+            <div class="s-body">
+              <p>A night of sleep after learning does more than rest the brain. <span data-key>During deep sleep the brain replays what it learned that day and moves it into long-term memory.</span> Students who slept after a lesson remembered more of it a week later than those who stayed awake.</p>
+              <h4>What it means for studying</h4>
+              <p>Spread learning over several days, and sleep between the sessions.</p>
+              <blockquote>Cramming the night before trades tomorrow's memory for tonight's hours.</blockquote>
+            </div>
+          </article>
+          <article class="site s-docs" data-page hidden data-url="docs.tinyapi.io/webhooks/start" data-fav="T:green" data-cover="mint" data-type="Docs:green" data-tags="work:brown docs:blue">
+            <p class="s-name"><span class="fav f-green" aria-hidden="true">T</span>TinyAPI Docs</p>
+            <h3 class="s-title">Getting started with webhooks</h3>
+            <p class="s-meta">Guides · Updated last week</p>
+            <div class="s-body">
+              <p>A webhook is an address in your app that we call when something happens, like a new order. <span data-key>Answer with a 200 status within 10 seconds, or we will try again later.</span></p>
+              <h4>Set it up</h4>
+              <ol><li>Add the address in Settings</li><li>Pick the events you want</li><li>Send a test event</li></ol>
+            </div>
+          </article>
+          <article class="site s-cook" data-page hidden data-url="slowkitchen.blog/one-pan-lemon-orzo" data-fav="S:pink" data-cover="peach" data-type="Recipe:orange" data-tags="cooking:green weeknight:orange">
+            <p class="s-name"><span class="fav f-pink" aria-hidden="true">S</span>Slow Kitchen</p>
+            <h3 class="s-title">One-pan lemon orzo</h3>
+            <p class="s-meta">Serves 2 · 20 minutes</p>
+            <div class="s-body">
+              <p>Dinner in twenty minutes and one pan to wash. <span data-key>Toast the orzo in butter before the stock goes in; it keeps the grains apart.</span></p>
+              <h4>You need</h4>
+              <ul><li>250 g orzo</li><li>700 ml stock</li><li>One lemon</li><li>Parmesan and a handful of spinach</li></ul>
+            </div>
+          </article>
+
+          <button type="button" class="bubble" data-bubble hidden><img src="img/icon.svg" alt="" width="16" height="16">Save selection to Notion</button>
+
+          <div class="xpop" data-pop role="dialog" aria-label="Save Link to Notion" hidden>
+            <div class="x-head"><img src="img/icon.svg" alt="" width="18" height="18"><b>Save Link</b><button type="button" class="x-close" data-pop-close aria-label="Close">×</button></div>
+            <p class="x-known" data-known hidden></p>
+            <label class="x-f"><span>Title</span><input type="text" data-f-title></label>
+            <label class="x-f"><span>Highlight</span><textarea rows="2" data-f-hl placeholder="Select text in the article to add it here"></textarea></label>
+            <label class="x-f"><span>Note</span><input type="text" data-f-note placeholder="Why you kept it"></label>
+            <div class="x-f"><span>Tags</span><div class="x-tags" data-f-tags></div></div>
+            <label class="x-chk"><input type="checkbox" data-f-clip> Clip full article</label>
+            <button type="button" class="x-save" data-f-save>Save to Notion</button>
           </div>
+        </div>
+      </div>
+
+      <div class="notion" data-notion>
+        <div class="n-head">
+          <p class="n-crumb"><span aria-hidden="true">📚</span> My notes <span aria-hidden="true">/</span> Reading list</p>
+          <h3 class="n-title"><span aria-hidden="true">📚</span> Reading list</h3>
+          <div class="n-views" role="tablist" aria-label="Database views" data-views hidden>
+            <button type="button" role="tab" aria-selected="true" data-v="table"><span aria-hidden="true">▦</span> Table</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-v="gallery"><span aria-hidden="true">▤</span> Gallery</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-v="board"><span aria-hidden="true">▥</span> Board</button>
+            <span class="n-count" data-count>2 pages</span>
+          </div>
+        </div>
+        <div class="n-body" data-db>
+          <div class="db-scroll">
+            <table class="db" data-table>
+              <thead><tr><th scope="col"><span aria-hidden="true">Aa</span> Name</th><th scope="col"><span aria-hidden="true">◉</span> Type</th><th scope="col"><span aria-hidden="true">☰</span> Tags</th><th scope="col"><span aria-hidden="true">❝</span> Highlights</th><th scope="col"><span aria-hidden="true">◷</span> Saved</th></tr></thead>
+              <tbody>
+                <tr data-row data-url="longform.press/field-guide-to-deep-work" data-fav="L:gray" data-cover="deep" data-note="For January planning."><th scope="row"><span class="fav f-gray" aria-hidden="true">L</span><span class="nm">A Field Guide to Deep Work</span></th><td><b class="t c-yellow">Article</b></td><td><b class="t c-purple">focus</b><b class="t c-gray">read-later</b></td><td class="hl">Attention is the scarce resource, not time.</td><td class="when">Dec 1</td></tr>
+                <tr data-row data-url="slowkitchen.blog/pantry-staples" data-fav="S:pink" data-cover="sand" data-note=""><th scope="row"><span class="fav f-pink" aria-hidden="true">S</span><span class="nm">Pantry staples worth buying</span></th><td><b class="t c-orange">Recipe</b></td><td><b class="t c-green">cooking</b></td><td class="hl"></td><td class="when">Nov 28</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="toast" data-toast role="status" aria-live="polite"></p>
+        <aside class="peek" data-peek hidden aria-label="Saved page"></aside>
+      </div>
+    </div>
+    <p class="try-foot">Sample pages and a sample database. Nothing here is sent anywhere.</p>
+  </div>
+  <script type="application/json" id="play-words">{
+    "saved": "Saved to Reading list",
+    "updated": "Already in Notion. The row is updated, not doubled.",
+    "justNow": "Just now",
+    "pages": { "one": "page", "other": "pages" },
+    "known": "Already in Notion, saved {date}. Saving again updates the row.",
+    "save": "Save to Notion",
+    "update": "Update the row",
+    "close": "Close",
+    "props": { "link": "Link", "type": "Type", "tags": "Tags", "hl": "Highlights", "note": "Description", "saved": "Saved" },
+    "empty": "Empty",
+    "noBody": "Clip full article was off, so only the properties were saved. Tick it and the text comes in as real headings, lists and quotes.",
+    "clipped": "Clipped from the article",
+    "laterTag": "read-later"
+  }</script>
+</section>
+
+<section class="part fits" id="fits">
+  <div class="wrap">
+    <div class="head">
+      <h2>Fits the database you already have</h2>
+      <p class="intro">No template to copy, no columns to rename. It reads your database and fills the properties it finds, by their type. A property you do not have is skipped.</p>
+    </div>
+    <div class="fits-grid">
+      <ul class="plist" aria-label="What goes into which property">
+        <li><span class="pt">Aa</span><b>Title</b><span class="pk">Name or Title</span><span class="pv">The page's title, as you edited it</span></li>
+        <li><span class="pt">🔗</span><b>Link</b><span class="pk">URL</span><span class="pv">The address. Also how it spots a page you saved before</span></li>
+        <li><span class="pt">☰</span><b>Tags</b><span class="pk">Multi-select</span><span class="pv">The tags you picked, plus the kind of page the site reports</span></li>
+        <li><span class="pt">❝</span><b>Highlights</b><span class="pk">Text</span><span class="pv">The sentence you selected, word for word</span></li>
+        <li><span class="pt">≡</span><b>Description</b><span class="pk">Text</span><span class="pv">Your note, or a summary written by AI if you ask for one</span></li>
+        <li><span class="pt">▣</span><b>Cover and icon</b><span class="pk">Page</span><span class="pv">The site's picture and icon, so a gallery looks like the web</span></li>
+        <li><span class="pt">¶</span><b>Page content</b><span class="pk">Blocks</span><span class="pv">With Clip full article: the text as headings, quotes, lists and images</span></li>
+      </ul>
+      <figure class="shot-card">
+        <a href="img/shots/options.webp" data-gallery-item data-caption="Settings: the key, the database and its columns"><img src="img/shots/options.webp" width="640" height="800" alt="The settings page with the Notion key, the database ID and the columns found by Test connection" loading="lazy" decoding="async"></a>
+        <figcaption><b>Test connection</b> shows which property gets what before you save anything. No database yet? It makes a ready one.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="part keep" id="keep">
+  <div class="wrap">
+    <div class="head">
+      <h2>One extension, every kind of list</h2>
+      <p class="intro">Point it at any database you like. Most people start with one of these.</p>
+    </div>
+    <div class="minis">
+      <article class="mini">
+        <h3><span aria-hidden="true">📚</span> Reading list</h3>
+        <p>Articles to come back to, each with the reason you kept it. Gallery view, with the covers.</p>
+        <div class="m-gallery" aria-hidden="true">
+          <div><i class="cv-sunset"></i><b>Building a Second Brain</b><span class="t c-yellow">notion</span></div>
+          <div><i class="cv-deep"></i><b>A Field Guide to Deep Work</b><span class="t c-purple">focus</span></div>
+          <div><i class="cv-lilac"></i><b>On Saying No</b><span class="t c-gray">read-later</span></div>
+          <div><i class="cv-sea"></i><b>The Slow Web</b><span class="t c-blue">essays</span></div>
         </div>
       </article>
-      <ol class="margin">
-        <li><b>Cover and icon</b> come from the site itself, so a list of rows reads like a shelf.</li>
-        <li><b>Link</b> is how it knows a page is saved already. Save again and this row is updated.</li>
-        <li><b>Tags</b> come from the ones your database has, plus any you type.</li>
-        <li><b>Highlights</b> keep the sentence you marked, word for word.</li>
-        <li><b>Your note</b> says why you kept it. Or AI writes a summary, if you ask.</li>
-        <li><b>Clip full article</b>, if you tick it, copies the text in as real headings, quotes, lists and images.</li>
-      </ol>
-    </div>
-    <p class="aside">Column names do not have to match: the extension reads your database. Or it makes a ready one for you.</p>
-  </div>
-</section>
-
-<section class="part ways" id="ways">
-  <div class="wrap">
-    <div class="head">
-      <h2>Save it the way you read</h2>
-      <p class="intro">Stop and add a note, or keep going and let it save in the background.</p>
-    </div>
-    <div class="switch" data-switch>
-      <div class="tabs" role="tablist" aria-label="Ways to save" hidden>
-        <button type="button" role="tab" id="t-popup" aria-controls="p-popup" aria-selected="true">The popup</button>
-        <button type="button" role="tab" id="t-menu" aria-controls="p-menu" aria-selected="false" tabindex="-1">Right-click</button>
-        <button type="button" role="tab" id="t-key" aria-controls="p-key" aria-selected="false" tabindex="-1">The shortcut</button>
-      </div>
-
-      <div class="panel" id="p-popup" role="tabpanel" aria-labelledby="t-popup">
-        <div class="say">
-          <h3>The popup</h3>
-          <p class="k"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>S</kbd> or the toolbar icon</p>
-          <p>Title, address and your selection are filled in. Add a note and tags, tick <b>Clip full article</b> if you want the text, and save.</p>
-        </div>
-        <div class="show popup"><img src="img/shots/save.webp" width="684" height="1440" alt="The Save Link tab with the page title and address, a highlight, an empty note, four tags and the Save to Database button" loading="lazy" decoding="async"></div>
-      </div>
-
-      <div class="panel" id="p-menu" role="tabpanel" aria-labelledby="t-menu">
-        <div class="say">
-          <h3>Right-click</h3>
-          <p class="k">on the page, a link or the text you selected</p>
-          <p>Save this page, the page a link leads to, or only the selection, without opening anything.</p>
-        </div>
-        <div class="show">
-          <div class="menu" aria-hidden="true">
-            <p class="sel">“…as useful as your ability to find them again.”</p>
-            <ul>
-              <li>Copy</li>
-              <li>Search for “Your notes are only…”</li>
-              <li class="sep"></li>
-              <li class="on"><img src="img/icon.svg" alt="" width="16" height="16">Save selection to Notion</li>
-              <li class="sep"></li>
-              <li>Inspect</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel" id="p-key" role="tabpanel" aria-labelledby="t-key">
-        <div class="say">
-          <h3>The shortcut</h3>
-          <p class="k"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>D</kbd></p>
-          <p>Saved in the background. The toolbar icon shows a tick, and you keep reading. Offline, the save waits and goes through later.</p>
-        </div>
-        <div class="show">
-          <div class="toolbar" aria-hidden="true">
-            <span class="addr">maria.dev/blog/second-brain-in-notion</span>
-            <span class="ext"><img src="img/icon.svg" alt="" width="22" height="22"><i>✓</i></span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p class="aside">On a Mac, Cmd instead of Ctrl. Both shortcuts can be changed in the browser.</p>
-  </div>
-</section>
-
-<section class="part who" id="who">
-  <div class="wrap">
-    <div class="head">
-      <h2>For whatever you keep</h2>
-      <p class="intro">If your second brain lives in Notion, this is its front door.</p>
-    </div>
-    <ul class="cards">
-      <li>
-        <p class="drawer">Reading list</p>
-        <h3>Read it later</h3>
-        <p>Articles you mean to come back to, in one list, each with the reason you saved it.</p>
-        <p class="tag">#read-later</p>
-      </li>
-      <li>
-        <p class="drawer">Sources</p>
-        <h3>Research and study</h3>
+      <article class="mini">
+        <h3><span aria-hidden="true">🎓</span> Research sources</h3>
         <p>Every source with the exact quote and its address, ready for a paper, a thesis or a talk.</p>
-        <p class="tag">#thesis</p>
-      </li>
-      <li>
-        <p class="drawer">References</p>
-        <h3>Docs and answers</h3>
-        <p>The documentation and how-tos you open every week, one search away in the toolbar.</p>
-        <p class="tag">#docs</p>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section class="part shelf" id="screens">
-  <div class="wrap">
-    <div class="head row">
-      <div>
-        <h2>The popup, tab by tab</h2>
-        <p class="intro">Shown with sample data. Tap one to see it whole.</p>
-      </div>
-      <div class="arrows" hidden><button type="button" data-prev aria-label="Previous screens">←</button><button type="button" data-next aria-label="Next screens">→</button></div>
+        <div class="m-list" aria-hidden="true">
+          <div><b>Why Sleep Helps You Remember</b><q>…moves it into long-term memory.</q><span class="t c-blue">study</span></div>
+          <div><b>Spaced repetition, explained</b><q>…just before you would forget it.</q><span class="t c-blue">study</span></div>
+          <div><b>Notes on attention</b><q>Attention is the scarce resource…</q><span class="t c-pink">thesis</span></div>
+        </div>
+      </article>
+      <article class="mini">
+        <h3><span aria-hidden="true">🧰</span> Docs and how-tos</h3>
+        <p>The pages you open every week, grouped on a board and one search away in the toolbar.</p>
+        <div class="m-board" aria-hidden="true">
+          <div><span class="t c-green">Docs</span><b>Getting started with webhooks</b><b>Keyboard shortcuts</b></div>
+          <div><span class="t c-orange">Recipe</span><b>One-pan lemon orzo</b><b>Pantry staples</b></div>
+        </div>
+      </article>
     </div>
   </div>
-  <ol class="strip" data-gallery data-strip>
-    <li>
-      <a href="img/shots/save.webp"><img src="img/shots/save.webp" width="684" height="1440" alt="The Save Link tab with the page title and address, a highlight, an empty note, four tags and the Save to Database button" loading="lazy" decoding="async"><span>Save Link: the page, ready to save</span></a>
-      <h3>Ready before you are</h3>
-      <p>Title, address and selection, filled in.</p>
-    </li>
-    <li>
-      <a class="mid" href="img/shots/known.webp"><img src="img/shots/known.webp" width="383" height="703" alt="The Save Link tab saying the page is already in Notion, saved on Aug 2, 2026 with a note" loading="lazy" decoding="async"><span>Already in Notion</span></a>
-      <h3>Already saved? It says so</h3>
-      <p>With the date and your note. Saving again updates the row.</p>
-    </li>
-    <li>
-      <a href="img/shots/saved.webp"><img src="img/shots/saved.webp" width="684" height="1440" alt="The Saved tab listing saved pages with a search box, and the Copy and Open in Notion buttons on one row" loading="lazy" decoding="async"><span>Saved: everything, searchable</span></a>
-      <h3>Everything, searchable</h3>
-      <p>The whole database, from the toolbar.</p>
-    </li>
-    <li>
-      <a class="end" href="img/shots/ai.webp"><img src="img/shots/ai.webp" width="684" height="1440" alt="The Ask AI tab with a summary and a card asking to approve a write to Notion" loading="lazy" decoding="async"><span>Ask AI: a write waiting for approval</span></a>
-      <h3>Ask about the page</h3>
-      <p>Your OpenRouter key, your model. Writes wait for Approve.</p>
-    </li>
-    <li>
-      <a href="img/shots/options.webp"><img src="img/shots/options.webp" width="640" height="800" alt="The settings page with the Notion key, the database ID and the columns found by Test connection" loading="lazy" decoding="async"><span>Settings: the key, the database and its columns</span></a>
-      <h3>Set up in a minute</h3>
-      <p>Test connection shows which column does what.</p>
-    </li>
-  </ol>
 </section>
 
-<section class="part trust" id="privacy">
+<section class="part features" id="features">
   <div class="wrap">
-    <blockquote class="pull">Your keys stay in your browser. <span>What you save goes straight to your database.</span></blockquote>
-    <ul class="vows">
-      <li><h3>No server in the middle</h3><p>No account, no tracking, nothing sent to the developer.</p></li>
-      <li><h3>A page only when you act</h3><p>It reads the tab you are on only when you save it. Nothing runs on the pages you visit.</p></li>
-      <li><h3>AI only when you ask</h3><p>Title, address, selection and your messages go to your AI provider, and only then.</p></li>
-    </ul>
-    <p class="aside"><a href="privacy.html">Read the privacy policy</a></p>
+    <div class="head">
+      <h2>Everything it does</h2>
+      <p class="intro">As a Notion table, naturally.</p>
+    </div>
+    <div class="db-scroll">
+      <table class="db big">
+        <thead><tr><th scope="col"><span aria-hidden="true">Aa</span> Feature</th><th scope="col"><span aria-hidden="true">≡</span> What happens</th><th scope="col"><span aria-hidden="true">☰</span> Where</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Save the page</th><td>Title, address and your selection are filled in. Add a note and tags, and save.</td><td><b class="t c-blue">Popup</b> <span class="k"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>S</kbd></span></td></tr>
+          <tr><th scope="row">Quick save</th><td>Saved in the background. The icon shows a tick and you keep reading.</td><td><b class="t c-purple">Shortcut</b> <span class="k"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>D</kbd></span></td></tr>
+          <tr><th scope="row">Save a selection or a link</th><td>Only the sentence you marked, or the page a link leads to, without opening it.</td><td><b class="t c-orange">Right-click</b></td></tr>
+          <tr><th scope="row">No duplicates</th><td>A page you saved before says so, with the date and your note. Saving again updates the row.</td><td><b class="t c-blue">Popup</b></td></tr>
+          <tr><th scope="row">Clip full article</th><td>The article's text lands inside the row as real headings, quotes, lists and images.</td><td><b class="t c-blue">Popup</b></td></tr>
+          <tr><th scope="row">AI summary</th><td>A short summary in the Description, written by the model you choose.</td><td><b class="t c-blue">Popup</b> <b class="t c-gray">optional</b></td></tr>
+          <tr><th scope="row">Ask AI</th><td>Ask about the page. Anything it wants to write to Notion waits for your Approve.</td><td><b class="t c-pink">Ask AI tab</b> <b class="t c-gray">optional</b></td></tr>
+          <tr><th scope="row">Saved, searchable</th><td>Your whole database in the toolbar: search, copy a link, open in Notion.</td><td><b class="t c-green">Saved tab</b></td></tr>
+          <tr><th scope="row">Works offline</th><td>No connection? The save waits and goes through by itself later.</td><td><b class="t c-gray">Everywhere</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="aside">On a Mac, Cmd instead of Ctrl. Both shortcuts can be changed in the browser. The AI features use your own OpenRouter key and stay off without one.</p>
   </div>
 </section>
 
-<section class="part start" id="install">
+<section class="part shots" id="screens">
   <div class="wrap">
-    <div class="todo-wrap">
-      <div>
-        <h2>Ready in a minute</h2>
-        <p class="intro">You need a Notion account. The extension is free and updates itself.</p>
-        <div class="cta">
-          <a class="button" href="https://chromewebstore.google.com/detail/save-link-to-notion/lbgglpfijgojehpdeilncbacpgdceekh">Add to Chrome, free</a>
-        </div>
-      </div>
+    <div class="head">
+      <h2>The real popup</h2>
+      <p class="intro">Shown with sample data. Tap one to see it whole.</p>
+    </div>
+    <ol class="shot-grid" data-gallery>
+      <li><a href="img/shots/save.webp" data-gallery-item data-caption="Save Link: the page, ready to save"><img src="img/shots/save.webp" width="684" height="1440" alt="The Save Link tab with the page title and address, a highlight, an empty note, four tags and the Save to Database button" loading="lazy" decoding="async"></a><h3>Ready before you are</h3><p>Title, address and selection, filled in.</p></li>
+      <li><a class="fit" href="img/shots/known.webp" data-gallery-item data-caption="Already in Notion"><img src="img/shots/known.webp" width="383" height="703" alt="The Save Link tab saying the page is already in Notion, saved on Aug 2, 2026 with a note" loading="lazy" decoding="async"></a><h3>Already saved? It says so</h3><p>With the date and your note.</p></li>
+      <li><a href="img/shots/saved.webp" data-gallery-item data-caption="Saved: everything, searchable"><img src="img/shots/saved.webp" width="684" height="1440" alt="The Saved tab listing saved pages with a search box, and the Copy and Open in Notion buttons on one row" loading="lazy" decoding="async"></a><h3>Everything, searchable</h3><p>The whole database, from the toolbar.</p></li>
+      <li><a href="img/shots/ai.webp" data-gallery-item data-caption="Ask AI: a write waiting for approval"><img src="img/shots/ai.webp" width="684" height="1440" alt="The Ask AI tab with a summary and a card asking to approve a write to Notion" loading="lazy" decoding="async"></a><h3>Ask about the page</h3><p>Writes wait for Approve.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="part last">
+  <div class="wrap two">
+    <div id="privacy">
+      <h2>Yours, end to end</h2>
+      <div class="callout"><span aria-hidden="true">🔑</span><p><b>Your keys stay in your browser.</b> No account, no server in the middle, nothing sent to the developer.</p></div>
+      <div class="callout"><span aria-hidden="true">👁</span><p><b>A page only when you act.</b> It reads the tab you are on only when you save it. Nothing runs on the pages you visit.</p></div>
+      <div class="callout"><span aria-hidden="true">✦</span><p><b>AI only when you ask.</b> Then title, address, selection and your messages go to your AI provider, and only then.</p></div>
+      <p class="aside"><a href="privacy.html">Read the privacy policy</a></p>
+    </div>
+    <div id="install">
+      <h2>Ready in a minute</h2>
       <ul class="todo">
         <li><label><input type="checkbox"><span><b>Add it to Chrome or Brave</b> from the Chrome Web Store.</span></label></li>
         <li><label><input type="checkbox"><span><b>Make a Notion integration</b> at <a href="https://www.notion.so/profile/integrations">notion.so/profile/integrations</a> and connect it to your database: <i>⋯</i>, <i>Connections</i>.</span></label></li>
         <li><label><input type="checkbox"><span><b>Paste its key in the settings</b> with your database's address, or let the extension make a ready database.</span></label></li>
         <li><label><input type="checkbox"><span><b>Optional:</b> an OpenRouter key for summaries and Ask AI.</span></label></li>
       </ul>
+      <div class="cta">
+        <a class="button" href="https://chromewebstore.google.com/detail/save-link-to-notion/lbgglpfijgojehpdeilncbacpgdceekh">Add to Chrome, free</a>
+        <span class="quiet">You need a Notion account. Updates come by themselves.</span>
+      </div>
     </div>
   </div>
 </section>
@@ -305,13 +349,14 @@
 <section class="part qa" id="questions">
   <div class="wrap">
     <h2>Questions</h2>
-    <dl class="faq">
-      <div><dt>Does it cost anything?</dt><dd>No. It is free in the Chrome Web Store. The AI features use your own OpenRouter key, so anything they cost is between you and OpenRouter, and you can leave them off.</dd></div>
-      <div><dt>Does my database need special columns?</dt><dd>No. It finds the title, link, text and multi-select columns by itself, and skips one you do not have. Test connection in the settings shows what it found.</dd></div>
-      <div><dt>Does it see the pages I visit?</dt><dd>No. It reads a tab only when you open the popup on it, use the right-click menu or press the shortcut. No script of the extension runs on any other page.</dd></div>
-      <div><dt>Which browsers does it work in?</dt><dd>Chrome and Brave, on Windows, macOS and Linux.</dd></div>
-      <div><dt>Is it made by Notion?</dt><dd>No. It is an independent extension that uses Notion's public API through an integration you create yourself.</dd></div>
-    </dl>
+    <div class="toggles">
+      <details><summary>Does it cost anything?</summary><p>No. It is free in the Chrome Web Store. The AI features use your own OpenRouter key, so anything they cost is between you and OpenRouter, and you can leave them off.</p></details>
+      <details><summary>Does my database need special columns?</summary><p>No. It finds the title, link, text and multi-select properties by itself, and skips one you do not have. Test connection in the settings shows what it found.</p></details>
+      <details><summary>What if I save the same page twice?</summary><p>You get one row, not two. The popup tells you the page is already in Notion and when you saved it, and saving again updates that row.</p></details>
+      <details><summary>Does it see the pages I visit?</summary><p>No. It reads a tab only when you open the popup on it, use the right-click menu or press the shortcut. No script of the extension runs on any other page.</p></details>
+      <details><summary>Which browsers does it work in?</summary><p>Chrome and Brave, on Windows, macOS and Linux.</p></details>
+      <details><summary>Is it made by Notion?</summary><p>No. It is an independent extension that uses Notion's public API through an integration you create yourself.</p></details>
+    </div>
   </div>
 </section>
 
