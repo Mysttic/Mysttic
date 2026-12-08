@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>simple-rest: klient REST w jednym pliku</title>
+<meta name="description" content="Klient REST w jednym pliku: kolekcje, środowiska, historia i podgląd odpowiedzi, bez instalatora, konta i chmury. Żądania wysyła program, więc CORS nigdy nie przeszkadza.">
+<link rel="canonical" href="https://programistticsolutions.com/pl/simple-rest/">
+<link rel="alternate" hreflang="en" href="https://programistticsolutions.com/simple-rest/">
+<link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/simple-rest/">
+<link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/simple-rest/">
+<script src="../../assets/lang.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProgramistticSolutions">
+<meta property="og:title" content="simple-rest: klient REST w jednym pliku">
+<meta property="og:description" content="Kolekcje, środowiska, historia i podgląd odpowiedzi, bez instalatora, konta i chmury. Pobierz jeden plik, uruchom go, a przeglądarka otworzy się sama.">
+<meta property="og:url" content="https://programistticsolutions.com/pl/simple-rest/">
+<meta property="og:image" content="https://programistticsolutions.com/simple-rest/img/og-pl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="simple-rest: żądanie ze zmiennymi w adresie i odpowiedź JSON pod nim">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../simple-rest/img/icon.svg">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../simple-rest/fonts/cascadia-mono-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../simple-rest/page.css">
+<script src="../../assets/theme.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://programistticsolutions.com/simple-rest/#app",
+  "name": "simple-rest",
+  "url": "https://programistticsolutions.com/pl/simple-rest/",
+  "description": "Klient REST w jednym pliku: kolekcje, środowiska, historia i podgląd odpowiedzi, bez instalatora, konta i chmury.",
+  "image": "https://programistticsolutions.com/simple-rest/img/promo.png",
+  "screenshot": [
+    "https://programistticsolutions.com/simple-rest/img/promo.png",
+    "https://programistticsolutions.com/simple-rest/img/schedules.png",
+    "https://programistticsolutions.com/simple-rest/img/tcp.png"
+  ],
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, Linux, Raspberry Pi OS (64-bit)",
+  "inLanguage": ["en", "pl"],
+  "downloadUrl": "https://github.com/Mysttic/simple-rest/releases/latest",
+  "license": "https://opensource.org/licenses/MIT",
+  "sameAs": ["https://github.com/Mysttic/simple-rest"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ProgramistticSolutions",
+    "url": "https://programistticsolutions.com/"
+  }
+}
+</script>
+<script type="application/json" id="page-text">
+{
+  "browser": "Przeglądarka",
+  "sending": "Wysyłam…",
+  "notSent": "Jeszcze nie wysłano",
+  "pressSend": "Naciśnij Send albo Ctrl+Enter.",
+  "noBody": "Brak treści",
+  "copy": "Kopiuj",
+  "copied": "Skopiowano",
+  "history": "Wysłane z tej strony",
+  "historyEmpty": "Nic jeszcze nie wysłano. Naciśnij Send.",
+  "envTitle": "Zmienne środowiska",
+  "envSet": "ustawia Odświeżanie tokenu",
+  "importNote": "Import czyta eksport simple-rest, Postman Collection v2.1 albo środowisko Postmana.",
+  "exportNote": "Eksport zapisuje kolekcje, środowiska i definicje harmonogramów do jednego pliku JSON.",
+  "tcpNote": "Konsola TCP ma własną sekcję niżej.",
+  "every": "Co 10 minut albo według expires_in, 60 s przed końcem",
+  "nextRun": "za",
+  "faster": "Czas płynie tu 30 razy szybciej.",
+  "reply": "Reply in",
+  "noReply": "No reply",
+  "chars": "znaków",
+  "devices": { "none": "Usługa echo", "lf": "Bramka czujników", "crlf": "Waga", "mllp": "Analizator laboratoryjny", "stx": "Terminal" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <img src="../../simple-rest/img/icon.svg" alt="" width="28" height="28">
+      <span>simple-rest</span>
+    </a>
+    <nav class="nav" aria-label="Sekcje strony">
+      <a href="#download">Pobierz</a>
+      <a href="#how">Bez CORS</a>
+      <a href="#schedules">Harmonogramy</a>
+      <a href="#tcp">Konsola TCP</a>
+      <a href="#features">Funkcje</a>
+      <a href="#security">Bezpieczeństwo</a>
+    </nav>
+    <div class="langs">
+      <a href="../../simple-rest/" hreflang="en" lang="en" data-lang="en" aria-label="English">EN</a>
+      <a href="./" hreflang="pl" lang="pl" data-lang="pl" aria-current="true" aria-label="Polski">PL</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Klient REST<br> w jednym pliku</h1>
+    <div class="hero-row">
+      <p class="lead">
+        Kolekcje, środowiska, historia i podgląd odpowiedzi, bez instalatora,
+        konta i chmury. Pobierz jeden plik, uruchom go, a przeglądarka otworzy
+        się sama.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          Pobierz
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/Mysttic/simple-rest">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          Kod na GitHubie
+        </a>
+      </div>
+    </div>
+    <p class="meta">
+      <span>Najnowsze wydanie <b id="release-version">sprawdzam…</b><span id="release-date"></span></span>
+      <span>Windows, Linux, Raspberry Pi</span>
+      <span>Licencja MIT</span>
+    </p>
+  </div>
+
+  <div class="stage">
+    <div class="app" id="app" aria-label="Działająca kopia okna simple-rest z przykładowymi żądaniami">
+      <div class="app-top">
+        <span class="app-brand">simple-<b>rest</b></span>
+        <span class="pill">127.0.0.1:8787</span>
+        <span class="grow"></span>
+        <select class="env" aria-label="Środowisko" data-env>
+          <option value="dev">dev</option>
+          <option value="prod">prod</option>
+        </select>
+        <button type="button" class="tb" data-panel="env">Environments</button>
+        <a class="tb" href="#schedules"><span aria-hidden="true">⟳</span> Schedules <i>1</i></a>
+        <button type="button" class="tb hide-s" data-panel="import">Import</button>
+        <button type="button" class="tb hide-s" data-panel="export">Export</button>
+      </div>
+      <div class="app-side">
+        <div class="side-tabs" role="tablist" aria-label="Panel boczny">
+          <button type="button" role="tab" aria-selected="true" data-side="col">Collections</button>
+          <button type="button" role="tab" aria-selected="false" data-side="hist">History <i data-hist-count></i></button>
+          <a href="#tcp" class="side-tcp">TCP</a>
+        </div>
+        <div class="side-list" data-side-list>
+          <div class="col-name"><span>API sklepu</span><i>6</i></div>
+          <ul class="reqs">
+            <li><button type="button" data-req="login"><span class="m m-POST">POST</span>Logowanie<span class="sch" title="Wysyłane przez harmonogram">⟳</span></button></li>
+            <li><button type="button" data-req="orders" aria-current="true"><span class="m m-GET">GET</span>Otwarte zamówienia</button></li>
+            <li><button type="button" data-req="order"><span class="m m-GET">GET</span>Zamówienie</button></li>
+            <li><button type="button" data-req="create"><span class="m m-POST">POST</span>Nowe zamówienie</button></li>
+            <li><button type="button" data-req="pay"><span class="m m-PATCH">PATCH</span>Oznacz jako opłacone</button></li>
+            <li><button type="button" data-req="cancel"><span class="m m-DELETE">DELETE</span>Anuluj zamówienie</button></li>
+          </ul>
+          <div class="col-name"><span>GitHub API</span><i>1</i></div>
+          <ul class="reqs">
+            <li><button type="button" data-req="release"><span class="m m-GET">GET</span>Najnowsze wydanie</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="app-main">
+        <div class="req-head">
+          <b data-req-name>Otwarte zamówienia</b>
+          <span class="grow"></span>
+          <span class="tb ghost hide-s">Save</span>
+          <span class="tb ghost hide-s">Save as</span>
+        </div>
+        <div class="urlbar">
+          <span class="method m m-GET" data-method>GET</span>
+          <div class="url" data-url><span class="v">{{base}}</span>/orders?status=open&amp;limit=2</div>
+          <button type="button" class="send" data-send>Send</button>
+          <button type="button" class="tb curl" data-curl>cURL</button>
+        </div>
+        <div class="req-tabs" role="tablist" aria-label="Żądanie">
+          <button type="button" role="tab" data-rt="params" aria-selected="true">Params</button>
+          <button type="button" role="tab" data-rt="headers" aria-selected="false">Headers</button>
+          <button type="button" role="tab" data-rt="body" aria-selected="false">Body</button>
+          <button type="button" role="tab" data-rt="auth" aria-selected="false">Auth</button>
+          <button type="button" role="tab" data-rt="options" aria-selected="false">Options</button>
+        </div>
+        <div class="req-pane" data-req-pane>
+          <table class="kv">
+            <tr><th>Key</th><th>Value</th></tr>
+            <tr><td>status</td><td>open</td></tr>
+            <tr><td>limit</td><td>2</td></tr>
+          </table>
+        </div>
+        <div class="route" data-route aria-hidden="true">
+          <span class="node" data-node="0">Przeglądarka</span>
+          <span class="wire"><i></i></span>
+          <span class="node prog" data-node="1">simple-rest</span>
+          <span class="wire"><i></i></span>
+          <span class="node" data-node="2" data-host>localhost:3000</span>
+        </div>
+        <div class="status" data-status>
+          <b class="ok">200 OK</b><span>38 ms</span><span>214 B</span><span>HTTP/1.1</span>
+        </div>
+        <div class="resp-tabs">
+          <div role="tablist" aria-label="Odpowiedź">
+            <button type="button" role="tab" data-pt="body" aria-selected="true">Body</button>
+            <button type="button" role="tab" data-pt="headers" aria-selected="false">Headers <i data-hcount>4</i></button>
+          </div>
+          <span class="grow"></span>
+          <span class="sub hide-s"><b>Pretty</b><span>Raw</span><span>Preview</span></span>
+        </div>
+        <pre class="out" data-out tabindex="0">{
+  <span class="k">"items"</span>: [
+    { <span class="k">"id"</span>: <span class="n">1042</span>, <span class="k">"status"</span>: <span class="s">"open"</span>, <span class="k">"total"</span>: <span class="n">129.90</span> },
+    { <span class="k">"id"</span>: <span class="n">1043</span>, <span class="k">"status"</span>: <span class="s">"open"</span>, <span class="k">"total"</span>: <span class="n">48.00</span> }
+  ],
+  <span class="k">"next"</span>: <span class="s">"/orders?status=open&amp;limit=2&amp;after=1043"</span>
+}</pre>
+      </div>
+    </div>
+    <p class="note">Przykładowe żądania i odpowiedzi. Ta strona niczego nie wysyła.</p>
+  </div>
+</section>
+
+<section class="section" id="download">
+  <div class="wrap">
+    <div class="head">
+      <h2>Pobierz</h2>
+      <p>Jeden plik na system. Włóż go do osobnego folderu: trzyma dane obok siebie i sam się w nim aktualizuje.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile">
+        <h3>Windows</h3>
+        <p>x64, Windows 10 lub 11. Kliknij dwa razy albo uruchom z konsoli.</p>
+        <code>simple-rest-*-windows-amd64.exe</code>
+        <div class="act">
+          <a class="btn btn-primary" id="download-win" href="#" aria-disabled="true">Pobierz dla Windows</a>
+          <span class="size" id="size-win"></span>
+        </div>
+      </div>
+      <div class="tile">
+        <h3>Linux</h3>
+        <p>x64, statyczny plik wykonywalny dla każdej dystrybucji.</p>
+        <code>chmod +x simple-rest-*-linux-amd64</code>
+        <div class="act">
+          <a class="btn btn-primary" id="download-linux" href="#" aria-disabled="true">Pobierz dla Linuksa</a>
+          <span class="size" id="size-linux"></span>
+        </div>
+      </div>
+      <div class="tile">
+        <h3>Raspberry Pi</h3>
+        <p>Pi 3, 4 lub 5 z systemem 64-bitowym. Interfejs otworzysz z dowolnego komputera w sieci, której ufasz.</p>
+        <code>./simple-rest-*-linux-arm64 -listen 0.0.0.0:8787</code>
+        <div class="act">
+          <a class="btn btn-primary" id="download-rpi" href="#" aria-disabled="true">Pobierz dla Raspberry Pi</a>
+          <span class="size" id="size-rpi"></span>
+        </div>
+      </div>
+      <div class="tile">
+        <h3>Sumy kontrolne</h3>
+        <p>SHA-256 każdego pliku: ta sama lista, z którą aktualizator porównuje pobrany plik.</p>
+        <code>sha256sum -c --ignore-missing simple-rest-*-checksums.txt</code>
+        <div class="act">
+          <a class="btn btn-ghost" id="download-sums" href="#" aria-disabled="true">Pobierz sumy kontrolne</a>
+          <span class="size" id="size-sums"></span>
+        </div>
+      </div>
+    </div>
+    <ul class="notes">
+      <li>Pliki nie są podpisane certyfikatem, więc Windows SmartScreen pokaże „System Windows ochronił ten komputer”. Wybierz Więcej informacji, a potem Uruchom mimo to.</li>
+      <li>Masz 1.3.0 lub starszą? Te kopie nie widzą nowszych wydań. Pobierz nowy plik raz i podmień nim stary, obok tego samego pliku danych; od 1.4.0 aplikacja znów aktualizuje się sama.</li>
+      <li>macOS, Windows na ARM i 32-bitowe Raspberry Pi zbudujesz jednym poleceniem, zobacz <a href="https://github.com/Mysttic/simple-rest/blob/master/CONTRIBUTING.md#building">Building</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section alt" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>Dlaczego CORS nigdy nie przeszkadza</h2>
+      <p>Strona w przeglądarce rozmawia tylko z programem, który ją wyświetlił. Program wysyła prawdziwe żądanie, więc API odpowiada programowi, a nie stronie internetowej.</p>
+    </div>
+    <ol class="path">
+      <li>
+        <span class="tag">Twoja przeglądarka</span>
+        <code>http://127.0.0.1:8787/</code>
+        <p>Edytor, kolekcje i podgląd odpowiedzi. Pyta program i nikogo więcej.</p>
+      </li>
+      <li class="is-prog">
+        <span class="tag">simple-rest</span>
+        <code>jeden plik, obok swoich danych</code>
+        <p>Wysyła żądanie z Twoimi nagłówkami, autoryzacją, opcjami TLS i plikami cookie, a potem oddaje całą odpowiedź.</p>
+      </li>
+      <li>
+        <span class="tag">Dowolne API</span>
+        <code>localhost, intranet, internet</code>
+        <p>Odpowiada programowi, więc nie potrzebuje nagłówków CORS, a każdy nagłówek odpowiedzi zostaje widoczny.</p>
+      </li>
+    </ol>
+    <p class="foot">Domyślnie program nasłuchuje tylko na 127.0.0.1 i odrzuca żądania, które wysyłają do niego inne strony otwarte w przeglądarce.</p>
+  </div>
+</section>
+
+<section class="section" id="schedules">
+  <div class="wrap split">
+    <div>
+      <div class="head">
+        <h2>Harmonogramy trzymają <span class="var">{{token}}</span> świeży</h2>
+        <p>Harmonogram co jakiś czas wysyła zapisane logowanie, także bez otwartej przeglądarki, i wkłada token z odpowiedzi do zmiennej. Każde wysłanie używa świeżego.</p>
+      </div>
+      <ul class="ticks">
+        <li>Od co 10 sekund do raz na dobę albo według czasu życia z odpowiedzi, np. <code>expires_in</code>, minus zapas.</li>
+        <li>Wartość pochodzi ze ścieżki JSON, nagłówka albo wyrażenia regularnego.</li>
+        <li>Odrzucone logowanie (401, 403) od razu zatrzymuje harmonogram, żeby konto się nie zablokowało. 5xx, 408 i 429 są ponawiane coraz rzadziej.</li>
+        <li>Wartości zostają w pamięci programu: nigdy w pliku danych, eksporcie ani historii. Każde uruchomienie programu wyłącza harmonogramy.</li>
+      </ul>
+    </div>
+    <figure class="sched" data-sched>
+      <div class="sched-card">
+        <div class="sched-top">
+          <b>Odświeżanie tokenu</b>
+          <span class="state"><i></i>ok <span data-sched-ago>12s</span></span>
+        </div>
+        <dl>
+          <dt>Żądanie</dt><dd><span class="m m-POST">POST</span> Logowanie, środowisko dev</dd>
+          <dt>Co ile</dt><dd data-sched-every>Co 10 minut albo według expires_in, 60 s przed końcem</dd>
+          <dt><span class="var">token</span></dt><dd><code data-sched-token>eyJhbG…Qx7c (105 znaków)</code></dd>
+          <dt>Następne</dt><dd><span data-sched-next>za 3:48</span></dd>
+        </dl>
+      </div>
+      <div class="life" aria-hidden="true">
+        <div class="life-track" data-life></div>
+        <div class="life-axis"><span>0:00</span><span>5:00</span><span>10:00</span><span>15:00</span></div>
+      </div>
+      <figcaption data-sched-cap>Każdy token żyje 5 minut; harmonogram pobiera następny minutę przed wygaśnięciem poprzedniego.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section alt" id="tcp">
+  <div class="wrap split rev">
+    <div>
+      <div class="head">
+        <h2>Konsola TCP dla urządzeń w Twojej sieci</h2>
+        <p>Do analizatora laboratoryjnego, wagi albo czegokolwiek, co mówi zwykłym TCP. Program łączy się jako klient, trzyma połączenie otwarte i sam opakowuje każdą wiadomość w ramkę.</p>
+      </div>
+      <ul class="ticks">
+        <li>Gotowe ramki None, LF, CR LF, MLLP i STX/ETX. To, co przychodzi, jest dzielone na wiadomości według ramki.</li>
+        <li>Wiadomości jako tekst z sekwencjami ucieczki albo jako hex, ze <code>{{zmiennymi}}</code> ze środowiska połączenia.</li>
+        <li>Czekanie na odpowiedź mierzy jej czas: <code>Reply in 59 ms</code> albo <code>No reply within 5 s</code>.</li>
+        <li>Log nazywa znaki sterujące albo pokazuje bajty w hex, dekodowane jako UTF-8, Windows-1250, ISO-8859-2 lub Latin-1.</li>
+      </ul>
+      <a class="sibling" href="../simple-hl7/">
+        <img src="../../simple-hl7/img/icon.svg" alt="" width="40" height="40">
+        <span><b>Testujesz całą bramkę HL7?</b> simple-hl7 także nasłuchuje, sprawdza każdy ACK i uruchamia powtarzalne scenariusze.</span>
+      </a>
+    </div>
+    <figure class="console" data-tcp>
+      <div class="frames" role="tablist" aria-label="Ramka">
+        <button type="button" role="tab" data-frame="none" aria-selected="false">None</button>
+        <button type="button" role="tab" data-frame="lf" aria-selected="false">LF</button>
+        <button type="button" role="tab" data-frame="crlf" aria-selected="false">CR LF</button>
+        <button type="button" role="tab" data-frame="mllp" aria-selected="true">MLLP</button>
+        <button type="button" role="tab" data-frame="stx" aria-selected="false">STX/ETX</button>
+      </div>
+      <div class="con-head">
+        <b data-tcp-name>Analizator laboratoryjny</b>
+        <code data-tcp-host>192.168.1.40:2575</code>
+        <span class="live"><i></i>Connected</span>
+      </div>
+      <div class="con-frame">Frame <code data-tcp-frame>0B … 1C 0D</code></div>
+      <div class="log" data-tcp-log>
+        <div class="row tx"><span class="t">09:05:28.305</span><span class="d">TX</span><span class="b">177 B</span><span class="x"><i>&lt;VT&gt;</i>MSH|^~\&amp;|SIMPLE-REST|LAB|ANALYZER|LAB|20261002093000||ORM^O01|MSG00042|P|2.5<i>&lt;CR&gt;</i>PID|1||100234||Kowalska^Anna||19850312|F<i>&lt;CR&gt;</i>ORC|NW|ORD-7781<i>&lt;CR&gt;</i>OBR|1|ORD-7781||CBC^Complete blood count<i>&lt;FS&gt;</i><i>&lt;CR&gt;</i></span></div>
+        <div class="row rx"><span class="t">09:05:28.306</span><span class="d">RX</span><span class="b">99 B</span><span class="x"><i>&lt;VT&gt;</i>MSH|^~\&amp;|ANALYZER|LAB|SIMPLE-REST|LAB|20261002070528||ACK^O01|ACKMSG00042|P|2.5<i>&lt;CR&gt;</i>MSA|AA|MSG00042<i>&lt;FS&gt;</i><i>&lt;CR&gt;</i></span></div>
+      </div>
+      <div class="con-foot"><span class="wait">✓ Wait for reply</span><b data-tcp-reply>Reply in 1 ms</b></div>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="head">
+      <h2>Wszystko inne, czego potrzeba w dniu pracy z API</h2>
+    </div>
+    <div class="feats">
+      <div class="feat">
+        <h3>Żądania</h3>
+        <p>GET, POST, PUT, PATCH, DELETE, HEAD i OPTIONS. Parametry zsynchronizowane z adresem, nagłówki, treść surowa lub formularz, autoryzacja Basic, Bearer albo klucz API, limity czasu, przekierowania, weryfikacja TLS i pliki cookie.</p>
+      </div>
+      <div class="feat">
+        <h3>Kolekcje i środowiska</h3>
+        <p>Zapisane żądania w kolekcjach, historia ostatnich 200 i <code>{{zmienne}}</code> z aktywnego środowiska w adresie, parametrach, nagłówkach, treści i autoryzacji.</p>
+      </div>
+      <div class="feat">
+        <h3>Odpowiedzi, które da się czytać</h3>
+        <p>Status, czas, rozmiar i protokół, nagłówki, kolorowany JSON, surowy tekst, podgląd HTML lub obrazu, a treść do skopiowania albo zapisania w pliku.</p>
+      </div>
+      <div class="feat">
+        <h3>Z Postmana, do curl</h3>
+        <p>Import Postman Collection v2.1 albo środowiska Postmana, z autoryzacją folderów i kolekcji. Eksport własnych jako JSON, a dowolne żądanie skopiujesz jako polecenie <code>curl</code>.</p>
+      </div>
+      <div class="feat">
+        <h3>Jeden plik danych</h3>
+        <p>Kolekcje, historia, środowiska i ustawienia są w <code>simple-rest-data.json</code> obok programu. Przenieś folder, a wszystko pójdzie razem z nim.</p>
+      </div>
+      <div class="feat">
+        <h3>Z innego urządzenia</h3>
+        <p>Uruchom go na Raspberry Pi albo serwerze z <code>-listen 0.0.0.0:8787</code> i korzystaj z interfejsu na laptopie, tablecie lub telefonie. Żądania wychodzą z maszyny, na której działa program.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="screens">
+  <div class="wrap">
+    <div class="head">
+      <h2>Ekrany</h2>
+    </div>
+    <ul class="gallery" aria-label="Ekrany simple-rest">
+      <li>
+        <a class="shot" href="../../simple-rest/img/promo.png" data-width="1600" data-height="1000">
+          <img src="../../simple-rest/img/tiles/promo.webp" width="960" height="600" alt="Żądanie do GitHuba z odpowiedzią JSON na całe okno" loading="lazy" decoding="async">
+          <strong>Odpowiedź</strong>
+          <span>Status, czas, rozmiar i kolorowany JSON.</span>
+        </a>
+      </li>
+      <li>
+        <a class="shot" href="../../simple-rest/img/request.png" data-width="1600" data-height="482">
+          <img src="../../simple-rest/img/tiles/request.webp" width="960" height="600" alt="Edytor żądania z treścią JSON i zmiennymi w adresie" loading="lazy" decoding="async">
+          <strong>Żądanie</strong>
+          <span>Kolekcje po lewej, edytowane żądanie po prawej.</span>
+        </a>
+      </li>
+      <li>
+        <a class="shot" href="../../simple-rest/img/schedules.png" data-width="908" data-height="745">
+          <img src="../../simple-rest/img/tiles/schedules.webp" width="960" height="600" alt="Okno harmonogramów z włączonym odświeżaniem tokenu, jego ostatnim uruchomieniem i ustawionymi wartościami" loading="lazy" decoding="async">
+          <strong>Harmonogramy</strong>
+          <span>Logowanie co kilka minut trzyma token świeży.</span>
+        </a>
+      </li>
+      <li>
+        <a class="shot" href="../../simple-rest/img/environments.png" data-width="808" data-height="462">
+          <img src="../../simple-rest/img/tiles/environments.webp" width="960" height="600" alt="Okno ze zmiennymi środowiska github" loading="lazy" decoding="async">
+          <strong>Środowiska</strong>
+          <span>Zmienne dla każdego środowiska.</span>
+        </a>
+      </li>
+      <li>
+        <a class="shot" href="../../simple-rest/img/tcp.png" data-width="1600" data-height="1000">
+          <img src="../../simple-rest/img/tiles/tcp.webp" width="960" height="600" alt="Konsola TCP połączona z analizatorem laboratoryjnym: zlecenie HL7 wysłane przez MLLP i ACK, który wrócił" loading="lazy" decoding="async">
+          <strong>Konsola TCP</strong>
+          <span>Zlecenie HL7 przez MLLP i ACK, który wrócił.</span>
+        </a>
+      </li>
+      <li>
+        <a class="shot" href="../../simple-rest/img/update.png" data-width="530" data-height="242">
+          <img src="../../simple-rest/img/tiles/update.webp" width="960" height="600" alt="Karta aktualizacji w ustawieniach z propozycją nowszego wydania" loading="lazy" decoding="async">
+          <strong>Aktualizacja</strong>
+          <span>Nowsze wydanie, znalezione i zainstalowane przez aplikację.</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  <dialog class="viewer" aria-label="Zrzut ekranu">
+    <div class="viewer-bar">
+      <b class="viewer-title"></b>
+      <span class="viewer-count"></span>
+      <button type="button" class="viewer-close" aria-label="Zamknij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="viewer-body"><img alt=""></div>
+    <button type="button" class="viewer-nav viewer-prev" aria-label="Poprzedni zrzut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" class="viewer-nav viewer-next" aria-label="Następny zrzut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </dialog>
+</section>
+
+<section class="section" id="security">
+  <div class="wrap">
+    <div class="head">
+      <h2>Bezpieczeństwo</h2>
+    </div>
+    <div class="secs">
+      <div class="sec">
+        <h3>Domyślnie 127.0.0.1</h3>
+        <p>Program nasłuchuje tylko na tym komputerze i odrzuca żądania z obcym nagłówkiem Host lub Origin, więc inne strony w przeglądarce nie mogą go użyć.</p>
+      </div>
+      <div class="sec warn">
+        <h3>Bez hasła</h3>
+        <p>Uruchomiony z <code>-listen 0.0.0.0:8787</code> jest otwarty dla całej sieci, razem ze zmiennymi i tokenami. Rób to tylko w sieci, której ufasz.</p>
+      </div>
+      <div class="sec">
+        <h3>Nic nie wychodzi samo</h3>
+        <p>Bez telemetrii i konta. Program sam łączy się tylko, żeby sprawdzić aktualizacje, i w harmonogramach, które włączysz; jedno i drugie startuje wyłączone.</p>
+      </div>
+      <div class="sec">
+        <h3>Aktualizacje, które można sprawdzić</h3>
+        <p>Zanim podmieni plik, aktualizator porównuje rozmiar i SHA-256 nowego wydania z opublikowaną listą.</p>
+      </div>
+    </div>
+    <p class="foot">Więcej w <a href="https://github.com/Mysttic/simple-rest/blob/master/docs/security.md">notatkach o bezpieczeństwie</a> (po angielsku).</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top"><img src="../../simple-rest/img/icon.svg" alt="" width="28" height="28"><span>simple-rest</span></a>
+        <p>Klient REST w jednym pliku, na Windows, Linuksa i Raspberry Pi.</p>
+      </div>
+      <nav aria-labelledby="foot-project">
+        <h2 id="foot-project">Projekt</h2>
+        <ul>
+          <li><a href="https://github.com/Mysttic/simple-rest">Kod źródłowy</a></li>
+          <li><a href="https://github.com/Mysttic/simple-rest/releases">Wydania</a></li>
+          <li><a href="https://github.com/Mysttic/simple-rest/blob/master/CHANGELOG.md">Lista zmian</a></li>
+          <li><a href="https://github.com/Mysttic/simple-rest/blob/master/docs/usage.md">Dokumentacja (po angielsku)</a></li>
+          <li><a href="https://github.com/Mysttic/simple-rest/issues/new">Zgłoś błąd</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-sibling">
+        <h2 id="foot-sibling">Obok</h2>
+        <ul>
+          <li><a href="../simple-hl7/">simple-hl7, tester bramek HL7 w jednym pliku</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="fine">
+      <span>© 2026 Mysttic · licencja MIT</span>
+      <a href="../../">Więcej od ProgramistticSolutions</a>
+      <span>Ta strona liczy odwiedziny bez plików cookie.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../simple-rest/page.js"></script>
+<script src="../../assets/releases.js"></script>
+<script>
+initDownloads({
+  repo: 'Mysttic/simple-rest',
+  tagPrefix: 'v',
+  files: [
+    { id: 'win', match: /-windows-amd64\.exe$/ },
+    { id: 'linux', match: /-linux-amd64$/ },
+    { id: 'rpi', match: /-linux-arm64$/ },
+    { id: 'sums', match: /-checksums\.txt$/ }
+  ],
+  locale: 'pl-PL',
+  strings: {
+    notInRelease: 'Nie ma w tym wydaniu',
+    notReleased: 'jeszcze nie wydane',
+    seeGitHub: 'zobacz GitHub',
+    releasesOnGitHub: 'Wydania na GitHubie'
+  }
+});
+</script>
+<script src="../../assets/visits.js" defer></script>
+</body>
+</html>

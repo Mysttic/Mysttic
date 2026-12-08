@@ -3,251 +3,555 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>simple-rest, a REST client in one file</title>
-<meta name="description" content="A Postman-like REST client that is one file: no installation, no account, no cloud. The UI runs in your browser, the requests are sent by the program, so CORS never gets in the way.">
+<title>simple-rest: a REST client that is one file</title>
+<meta name="description" content="A REST client that is one file: collections, environments, history and a response viewer, without an installer, an account or a cloud. Requests are sent by the program, so CORS never gets in the way.">
+<link rel="canonical" href="https://programistticsolutions.com/simple-rest/">
+<link rel="alternate" hreflang="en" href="https://programistticsolutions.com/simple-rest/">
+<link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/simple-rest/">
+<link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/simple-rest/">
+<script src="../assets/lang.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProgramistticSolutions">
+<meta property="og:title" content="simple-rest: a REST client that is one file">
+<meta property="og:description" content="Collections, environments, history and a response viewer, without an installer, an account or a cloud. Download one file, run it, the browser opens.">
+<meta property="og:url" content="https://programistticsolutions.com/simple-rest/">
+<meta property="og:image" content="https://programistticsolutions.com/simple-rest/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="simple-rest: a request with variables in its address and the JSON answer under it">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="preload" href="fonts/cascadia-mono-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css">
 <script src="../assets/theme.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://programistticsolutions.com/simple-rest/#app",
+  "name": "simple-rest",
+  "url": "https://programistticsolutions.com/simple-rest/",
+  "description": "A REST client that is one file: collections, environments, history and a response viewer, without an installer, an account or a cloud.",
+  "image": "https://programistticsolutions.com/simple-rest/img/promo.png",
+  "screenshot": [
+    "https://programistticsolutions.com/simple-rest/img/promo.png",
+    "https://programistticsolutions.com/simple-rest/img/schedules.png",
+    "https://programistticsolutions.com/simple-rest/img/tcp.png"
+  ],
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, Linux, Raspberry Pi OS (64-bit)",
+  "inLanguage": ["en", "pl"],
+  "downloadUrl": "https://github.com/Mysttic/simple-rest/releases/latest",
+  "license": "https://opensource.org/licenses/MIT",
+  "sameAs": ["https://github.com/Mysttic/simple-rest"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ProgramistticSolutions",
+    "url": "https://programistticsolutions.com/"
+  }
+}
+</script>
+<script type="application/json" id="page-text">
+{
+  "browser": "Browser",
+  "sending": "Sending…",
+  "notSent": "Not sent yet",
+  "pressSend": "Press Send, or Ctrl+Enter.",
+  "noBody": "No body",
+  "copy": "Copy",
+  "copied": "Copied",
+  "history": "Sent from this page",
+  "historyEmpty": "Nothing sent yet. Press Send.",
+  "envTitle": "Variables of",
+  "envSet": "set by Token refresh",
+  "importNote": "Import reads a simple-rest export, a Postman Collection v2.1 or a Postman environment.",
+  "exportNote": "Export writes collections, environments and schedule definitions to one JSON file.",
+  "tcpNote": "The TCP console has a section of its own below.",
+  "every": "Every 10 minutes, or from expires_in, 60 s before it",
+  "nextRun": "in",
+  "faster": "Time runs 30 times faster here.",
+  "reply": "Reply in",
+  "noReply": "No reply",
+  "chars": "chars",
+  "devices": { "none": "Echo service", "lf": "Sensor gateway", "crlf": "Scale", "mllp": "Lab analyser", "stx": "Terminal" }
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 
-<header class="top">
-  <div class="wrap">
-    <img src="img/icon.svg" alt="" loading="lazy" decoding="async">
-    <b>simple-rest</b>
-    <nav>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <img src="img/icon.svg" alt="" width="28" height="28">
+      <span>simple-rest</span>
+    </a>
+    <nav class="nav" aria-label="Page sections">
       <a href="#download">Download</a>
+      <a href="#how">No CORS</a>
+      <a href="#schedules">Schedules</a>
+      <a href="#tcp">TCP console</a>
       <a href="#features">Features</a>
-      <a href="#privacy">Privacy</a>
-      <a href="../">Other projects</a>
-      <button class="theme" type="button" data-theme-toggle hidden></button>
+      <a href="#security">Security</a>
     </nav>
+    <div class="langs">
+      <a href="./" hreflang="en" lang="en" data-lang="en" aria-current="true" aria-label="English">EN</a>
+      <a href="../pl/simple-rest/" hreflang="pl" lang="pl" data-lang="pl" aria-label="Polski">PL</a>
+    </div>
   </div>
 </header>
 
-<div class="hero wrap">
-  <h1>A REST client<br>that is one file</h1>
-  <p class="lead">
-    Collections, environments, history and a response viewer, like the big
-    tools, without the installer, the account or the cloud. Schedules keep
-    tokens fresh, and a TCP console talks to devices on your network.
-  </p>
-  <p class="claim">Download one file, run it, the browser opens. That is the whole setup.</p>
-  <img class="banner" src="img/promo.png" alt="simple-rest with a collection on the left and a JSON answer filling the window">
-</div>
+<main id="main">
 
-<div class="downloads wrap" id="download">
-  <h2>Download</h2>
-  <p class="release">
-    Latest release: <span class="badge" id="release-version">checking…</span>
-    <span id="release-date"></span>
-  </p>
-
-  <div class="tiles">
-    <div class="tile">
-      <h3>Windows</h3>
-      <p class="what">
-        One <code>.exe</code>, no installer. Put it in a folder of its own: it
-        keeps its data next to itself and updates itself in place.
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>A REST client<br> that is one file</h1>
+    <div class="hero-row">
+      <p class="lead">
+        Collections, environments, history and a response viewer, without the
+        installer, the account or the cloud. Download one file, run it, and the
+        browser opens.
       </p>
-      <a class="button" id="download-win" href="#" aria-disabled="true">Download for Windows x64</a>
-      <span class="size" id="size-win"></span>
+      <div class="cta">
+        <a class="btn btn-primary" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          Download
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/Mysttic/simple-rest">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          Source on GitHub
+        </a>
+      </div>
     </div>
-
-    <div class="tile">
-      <h3>Linux</h3>
-      <p class="what">
-        A static binary for any distribution, nothing to install.
-        <code>chmod +x</code>, run, done.
-      </p>
-      <a class="button" id="download-linux" href="#" aria-disabled="true">Download for Linux x64</a>
-      <span class="size" id="size-linux"></span>
-    </div>
-
-    <div class="tile">
-      <h3>Raspberry Pi</h3>
-      <p class="what">
-        For a Pi 3, 4 or 5 running a 64-bit system. Start it there with
-        <code>-listen 0.0.0.0:8787</code> and reach the UI from any machine on a
-        network you trust.
-      </p>
-      <a class="button" id="download-rpi" href="#" aria-disabled="true">Download for Raspberry Pi (64-bit)</a>
-      <span class="size" id="size-rpi"></span>
-    </div>
-
-    <div class="tile">
-      <h3>Checksums</h3>
-      <p class="what">
-        SHA-256 of the three files above, the same list the updater inside the
-        app verifies a download against.
-      </p>
-      <a class="button" id="download-sums" href="#" aria-disabled="true">Download checksums</a>
-      <span class="size" id="size-sums"></span>
-    </div>
+    <p class="meta">
+      <span>Latest release <b id="release-version">checking…</b><span id="release-date"></span></span>
+      <span>Windows, Linux, Raspberry Pi</span>
+      <span>MIT licence</span>
+    </p>
   </div>
 
-  <p class="note">
-    The files are not signed with a certificate, so Windows SmartScreen shows
-    “Windows protected your PC”. Choose “More info”, then “Run anyway”. Once
-    running, the app can tell you when a newer release is out and install it
-    for you; that check stays off until you turn it on in Settings.
-  </p>
-</div>
+  <div class="stage">
+    <div class="app" id="app" aria-label="A working copy of the simple-rest window with sample requests">
+      <div class="app-top">
+        <span class="app-brand">simple-<b>rest</b></span>
+        <span class="pill">127.0.0.1:8787</span>
+        <span class="grow"></span>
+        <select class="env" aria-label="Environment" data-env>
+          <option value="dev">dev</option>
+          <option value="prod">prod</option>
+        </select>
+        <button type="button" class="tb" data-panel="env">Environments</button>
+        <a class="tb" href="#schedules"><span aria-hidden="true">⟳</span> Schedules <i>1</i></a>
+        <button type="button" class="tb hide-s" data-panel="import">Import</button>
+        <button type="button" class="tb hide-s" data-panel="export">Export</button>
+      </div>
+      <div class="app-side">
+        <div class="side-tabs" role="tablist" aria-label="Sidebar">
+          <button type="button" role="tab" aria-selected="true" data-side="col">Collections</button>
+          <button type="button" role="tab" aria-selected="false" data-side="hist">History <i data-hist-count></i></button>
+          <a href="#tcp" class="side-tcp">TCP</a>
+        </div>
+        <div class="side-list" data-side-list>
+          <div class="col-name"><span>Shop API</span><i>6</i></div>
+          <ul class="reqs">
+            <li><button type="button" data-req="login"><span class="m m-POST">POST</span>Login<span class="sch" title="Sent by a schedule">⟳</span></button></li>
+            <li><button type="button" data-req="orders" aria-current="true"><span class="m m-GET">GET</span>Open orders</button></li>
+            <li><button type="button" data-req="order"><span class="m m-GET">GET</span>Order</button></li>
+            <li><button type="button" data-req="create"><span class="m m-POST">POST</span>Create order</button></li>
+            <li><button type="button" data-req="pay"><span class="m m-PATCH">PATCH</span>Mark as paid</button></li>
+            <li><button type="button" data-req="cancel"><span class="m m-DELETE">DELETE</span>Cancel order</button></li>
+          </ul>
+          <div class="col-name"><span>GitHub API</span><i>1</i></div>
+          <ul class="reqs">
+            <li><button type="button" data-req="release"><span class="m m-GET">GET</span>Latest release</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="app-main">
+        <div class="req-head">
+          <b data-req-name>Open orders</b>
+          <span class="grow"></span>
+          <span class="tb ghost hide-s">Save</span>
+          <span class="tb ghost hide-s">Save as</span>
+        </div>
+        <div class="urlbar">
+          <span class="method m m-GET" data-method>GET</span>
+          <div class="url" data-url><span class="v">{{base}}</span>/orders?status=open&amp;limit=2</div>
+          <button type="button" class="send" data-send>Send</button>
+          <button type="button" class="tb curl" data-curl>cURL</button>
+        </div>
+        <div class="req-tabs" role="tablist" aria-label="Request">
+          <button type="button" role="tab" data-rt="params" aria-selected="true">Params</button>
+          <button type="button" role="tab" data-rt="headers" aria-selected="false">Headers</button>
+          <button type="button" role="tab" data-rt="body" aria-selected="false">Body</button>
+          <button type="button" role="tab" data-rt="auth" aria-selected="false">Auth</button>
+          <button type="button" role="tab" data-rt="options" aria-selected="false">Options</button>
+        </div>
+        <div class="req-pane" data-req-pane>
+          <table class="kv">
+            <tr><th>Key</th><th>Value</th></tr>
+            <tr><td>status</td><td>open</td></tr>
+            <tr><td>limit</td><td>2</td></tr>
+          </table>
+        </div>
+        <div class="route" data-route aria-hidden="true">
+          <span class="node" data-node="0">Browser</span>
+          <span class="wire"><i></i></span>
+          <span class="node prog" data-node="1">simple-rest</span>
+          <span class="wire"><i></i></span>
+          <span class="node" data-node="2" data-host>localhost:3000</span>
+        </div>
+        <div class="status" data-status>
+          <b class="ok">200 OK</b><span>38 ms</span><span>214 B</span><span>HTTP/1.1</span>
+        </div>
+        <div class="resp-tabs">
+          <div role="tablist" aria-label="Response">
+            <button type="button" role="tab" data-pt="body" aria-selected="true">Body</button>
+            <button type="button" role="tab" data-pt="headers" aria-selected="false">Headers <i data-hcount>4</i></button>
+          </div>
+          <span class="grow"></span>
+          <span class="sub hide-s"><b>Pretty</b><span>Raw</span><span>Preview</span></span>
+        </div>
+        <pre class="out" data-out tabindex="0">{
+  <span class="k">"items"</span>: [
+    { <span class="k">"id"</span>: <span class="n">1042</span>, <span class="k">"status"</span>: <span class="s">"open"</span>, <span class="k">"total"</span>: <span class="n">129.90</span> },
+    { <span class="k">"id"</span>: <span class="n">1043</span>, <span class="k">"status"</span>: <span class="s">"open"</span>, <span class="k">"total"</span>: <span class="n">48.00</span> }
+  ],
+  <span class="k">"next"</span>: <span class="s">"/orders?status=open&amp;limit=2&amp;after=1043"</span>
+}</pre>
+      </div>
+    </div>
+    <p class="note">Sample requests and answers. Nothing is sent from this page.</p>
+  </div>
+</section>
 
-<section class="band">
+<section class="section" id="download">
   <div class="wrap">
-    <h2 id="features">What it does</h2>
-    <p class="intro">
-      Everything a day of API work needs, in a browser tab served by a 7 MB
-      binary.
-    </p>
+    <div class="head">
+      <h2>Download</h2>
+      <p>One file per system. Put it in a folder of its own: it keeps its data next to itself and updates itself in place.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile">
+        <h3>Windows</h3>
+        <p>x64, Windows 10 or 11. Double-click it, or start it from a console.</p>
+        <code>simple-rest-*-windows-amd64.exe</code>
+        <div class="act">
+          <a class="btn btn-primary" id="download-win" href="#" aria-disabled="true">Download for Windows</a>
+          <span class="size" id="size-win"></span>
+        </div>
+      </div>
+      <div class="tile">
+        <h3>Linux</h3>
+        <p>x64, a static binary for any distribution.</p>
+        <code>chmod +x simple-rest-*-linux-amd64</code>
+        <div class="act">
+          <a class="btn btn-primary" id="download-linux" href="#" aria-disabled="true">Download for Linux</a>
+          <span class="size" id="size-linux"></span>
+        </div>
+      </div>
+      <div class="tile">
+        <h3>Raspberry Pi</h3>
+        <p>A Pi 3, 4 or 5 with a 64-bit system. Open the UI from any machine on a network you trust.</p>
+        <code>./simple-rest-*-linux-arm64 -listen 0.0.0.0:8787</code>
+        <div class="act">
+          <a class="btn btn-primary" id="download-rpi" href="#" aria-disabled="true">Download for Raspberry Pi</a>
+          <span class="size" id="size-rpi"></span>
+        </div>
+      </div>
+      <div class="tile">
+        <h3>Checksums</h3>
+        <p>The SHA-256 of every file, the list the updater checks a download against.</p>
+        <code>sha256sum -c --ignore-missing simple-rest-*-checksums.txt</code>
+        <div class="act">
+          <a class="btn btn-ghost" id="download-sums" href="#" aria-disabled="true">Download checksums</a>
+          <span class="size" id="size-sums"></span>
+        </div>
+      </div>
+    </div>
+    <ul class="notes">
+      <li>The files are not signed with a certificate, so Windows SmartScreen says “Windows protected your PC”. Choose More info, then Run anyway.</li>
+      <li>Running 1.3.0 or older? Those copies do not see newer releases. Download the new file once and put it in place of the old one, next to the same data file; from 1.4.0 on the app updates itself again.</li>
+      <li>macOS, Windows on ARM and a 32-bit Raspberry Pi build with one command, see <a href="https://github.com/Mysttic/simple-rest/blob/master/CONTRIBUTING.md#building">Building</a>.</li>
+    </ul>
+  </div>
+</section>
 
-    <div class="features">
-      <div class="feature">
-        <h3>No CORS in the way</h3>
-        <p>
-          The page in your browser talks only to the program. The program sends
-          the real request, so any API answers, with every header visible.
-        </p>
+<section class="section alt" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>Why CORS never gets in the way</h2>
+      <p>The page in your browser talks only to the program that served it. The program sends the real request, so the API answers a program, not a website.</p>
+    </div>
+    <ol class="path">
+      <li>
+        <span class="tag">Your browser</span>
+        <code>http://127.0.0.1:8787/</code>
+        <p>The editor, the collections and the response viewer. It asks the program and nobody else.</p>
+      </li>
+      <li class="is-prog">
+        <span class="tag">simple-rest</span>
+        <code>one file, next to its data</code>
+        <p>Sends the request with your headers, auth, TLS options and cookie jar, and hands back the whole answer.</p>
+      </li>
+      <li>
+        <span class="tag">Any API</span>
+        <code>localhost, the intranet, the internet</code>
+        <p>Answers a program, so it needs no CORS headers, and every response header stays visible.</p>
+      </li>
+    </ol>
+    <p class="foot">By default the program listens on 127.0.0.1 only and refuses requests that other websites in your browser send to it.</p>
+  </div>
+</section>
+
+<section class="section" id="schedules">
+  <div class="wrap split">
+    <div>
+      <div class="head">
+        <h2>Schedules keep <span class="var">{{token}}</span> fresh</h2>
+        <p>A schedule sends a saved login every so often, also with no browser open, and puts the token from the answer into a variable. Send always uses the fresh one.</p>
       </div>
-      <div class="feature">
-        <h3>Requests, the usual way</h3>
-        <p>
-          Every method, query parameters synced with the URL, headers, raw or
-          form bodies, Basic, Bearer and API key auth, timeouts, redirects, TLS
-          verification and a cookie jar.
-        </p>
+      <ul class="ticks">
+        <li>Every 10 seconds to once a day, or from the lifetime in the answer, such as <code>expires_in</code>, minus a margin.</li>
+        <li>The value comes from a JSON path, a header or a regular expression.</li>
+        <li>A rejected login (401, 403) stops the schedule at once, so the account does not get locked. 5xx, 408 and 429 are retried less and less often.</li>
+        <li>Values stay in the program's memory: never in the data file, an export or the history. Every start of the program turns the schedules off.</li>
+      </ul>
+    </div>
+    <figure class="sched" data-sched>
+      <div class="sched-card">
+        <div class="sched-top">
+          <b>Token refresh</b>
+          <span class="state"><i></i>ok <span data-sched-ago>12s</span></span>
+        </div>
+        <dl>
+          <dt>Request</dt><dd><span class="m m-POST">POST</span> Login, env dev</dd>
+          <dt>Every</dt><dd data-sched-every>Every 10 minutes, or from expires_in, 60 s before it</dd>
+          <dt><span class="var">token</span></dt><dd><code data-sched-token>eyJhbG…Qx7c (105 chars)</code></dd>
+          <dt>Next run</dt><dd><span data-sched-next>in 3:48</span></dd>
+        </dl>
       </div>
-      <div class="feature">
+      <div class="life" aria-hidden="true">
+        <div class="life-track" data-life></div>
+        <div class="life-axis"><span>0:00</span><span>5:00</span><span>10:00</span><span>15:00</span></div>
+      </div>
+      <figcaption data-sched-cap>Each token lives 5 minutes; the schedule fetches the next one a minute before the last one runs out.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section alt" id="tcp">
+  <div class="wrap split rev">
+    <div>
+      <div class="head">
+        <h2>A TCP console for devices on your network</h2>
+        <p>For a lab analyser, a scale or anything else that speaks plain TCP. The program connects as a client, keeps the connection open and frames every message for you.</p>
+      </div>
+      <ul class="ticks">
+        <li>Framing presets None, LF, CR LF, MLLP and STX/ETX. What comes in is split into messages by the frame.</li>
+        <li>Messages as text with escapes or as hex, with <code>{{variables}}</code> from the connection's environment.</li>
+        <li>Wait for reply times the answer: <code>Reply in 59 ms</code> or <code>No reply within 5 s</code>.</li>
+        <li>The log names the control characters or shows the bytes in hex, decoded as UTF-8, Windows-1250, ISO-8859-2 or Latin-1.</li>
+      </ul>
+      <a class="sibling" href="../simple-hl7/">
+        <img src="../simple-hl7/img/icon.svg" alt="" width="40" height="40">
+        <span><b>Testing a whole HL7 gateway?</b> simple-hl7 listens as well as sends, checks every ACK and runs repeatable scenarios.</span>
+      </a>
+    </div>
+    <figure class="console" data-tcp>
+      <div class="frames" role="tablist" aria-label="Framing">
+        <button type="button" role="tab" data-frame="none" aria-selected="false">None</button>
+        <button type="button" role="tab" data-frame="lf" aria-selected="false">LF</button>
+        <button type="button" role="tab" data-frame="crlf" aria-selected="false">CR LF</button>
+        <button type="button" role="tab" data-frame="mllp" aria-selected="true">MLLP</button>
+        <button type="button" role="tab" data-frame="stx" aria-selected="false">STX/ETX</button>
+      </div>
+      <div class="con-head">
+        <b data-tcp-name>Lab analyser</b>
+        <code data-tcp-host>192.168.1.40:2575</code>
+        <span class="live"><i></i>Connected</span>
+      </div>
+      <div class="con-frame">Frame <code data-tcp-frame>0B … 1C 0D</code></div>
+      <div class="log" data-tcp-log>
+        <div class="row tx"><span class="t">09:05:28.305</span><span class="d">TX</span><span class="b">177 B</span><span class="x"><i>&lt;VT&gt;</i>MSH|^~\&amp;|SIMPLE-REST|LAB|ANALYZER|LAB|20261002093000||ORM^O01|MSG00042|P|2.5<i>&lt;CR&gt;</i>PID|1||100234||Kowalska^Anna||19850312|F<i>&lt;CR&gt;</i>ORC|NW|ORD-7781<i>&lt;CR&gt;</i>OBR|1|ORD-7781||CBC^Complete blood count<i>&lt;FS&gt;</i><i>&lt;CR&gt;</i></span></div>
+        <div class="row rx"><span class="t">09:05:28.306</span><span class="d">RX</span><span class="b">99 B</span><span class="x"><i>&lt;VT&gt;</i>MSH|^~\&amp;|ANALYZER|LAB|SIMPLE-REST|LAB|20261002070528||ACK^O01|ACKMSG00042|P|2.5<i>&lt;CR&gt;</i>MSA|AA|MSG00042<i>&lt;FS&gt;</i><i>&lt;CR&gt;</i></span></div>
+      </div>
+      <div class="con-foot"><span class="wait">✓ Wait for reply</span><b data-tcp-reply>Reply in 1 ms</b></div>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="head">
+      <h2>Everything else a day of API work needs</h2>
+    </div>
+    <div class="feats">
+      <div class="feat">
+        <h3>Requests</h3>
+        <p>GET, POST, PUT, PATCH, DELETE, HEAD and OPTIONS. Params kept in sync with the URL, headers, raw or form bodies, Basic, Bearer or API key auth, timeouts, redirects, TLS verification and a cookie jar.</p>
+      </div>
+      <div class="feat">
         <h3>Collections and environments</h3>
-        <p>
-          Saved requests in collections, a history of what you sent, and
-          <code>{{variables}}</code> from the active environment substituted in
-          URL, headers, body and auth.
-        </p>
+        <p>Saved requests in collections, a history of the last 200, and <code>{{variables}}</code> from the active environment in the URL, params, headers, body and auth.</p>
       </div>
-      <div class="feature">
-        <h3>Schedules keep a token fresh</h3>
-        <p>
-          The program sends a saved login request every few minutes, also with
-          no browser open, and puts the token from the answer into
-          <code>{{token}}</code>. Values stay in memory, and every start of the
-          program turns the schedules off.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>A TCP console for devices</h3>
-        <p>
-          The program connects as a client to a device or system anywhere on
-          your local network and keeps the connection open until you
-          disconnect. Framing presets None, MLLP, STX/ETX, LF and CR LF,
-          <code>{{variables}}</code> in messages, and Wait for reply that times
-          the answer.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>Reads what Postman exports</h3>
-        <p>
-          Import a Postman Collection v2.1 or a Postman environment, export
-          your own as JSON, copy any request as a <code>curl</code> command.
-        </p>
-      </div>
-      <div class="feature">
+      <div class="feat">
         <h3>Responses you can read</h3>
-        <p>
-          Status, time, size and protocol, headers, JSON with colours, raw text,
-          an HTML or image preview, copy or save the body to a file.
-        </p>
+        <p>Status, time, size and protocol, the headers, JSON in colour, raw text, an HTML or image preview, and the body copied or saved to a file.</p>
       </div>
-      <div class="feature">
-        <h3>Your data stays in one file</h3>
-        <p>
-          Collections, history and environments live in a JSON file next to the
-          program. Move the folder and everything comes along.
-        </p>
+      <div class="feat">
+        <h3>From Postman, to curl</h3>
+        <p>Import a Postman Collection v2.1 or a Postman environment, with folder and collection auth. Export your own as JSON, or copy any request as a <code>curl</code> command.</p>
+      </div>
+      <div class="feat">
+        <h3>One data file</h3>
+        <p>Collections, history, environments and settings live in <code>simple-rest-data.json</code> next to the program. Move the folder and everything comes along.</p>
+      </div>
+      <div class="feat">
+        <h3>From another device</h3>
+        <p>Run it on a Raspberry Pi or a server with <code>-listen 0.0.0.0:8787</code> and use the UI from a laptop, a tablet or a phone. The requests leave from the machine with the program.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="wrap">
-  <h2>How it looks</h2>
-  <p class="intro">
-    One window: what you are sending on top, what came back underneath.
-  </p>
-  <div class="shots two">
-    <figure>
-      <img src="img/environments.png" alt="A window with the variables of the github environment" loading="lazy" decoding="async">
-      <figcaption>Variables per environment</figcaption>
-    </figure>
-    <figure>
-      <img src="img/update.png" alt="The update card in settings, offering a newer release" loading="lazy" decoding="async">
-      <figcaption>A newer release, found and installed by the app</figcaption>
-    </figure>
+<section class="section alt" id="screens">
+  <div class="wrap">
+    <div class="head">
+      <h2>Screens</h2>
+    </div>
+    <ul class="gallery" aria-label="Screens of simple-rest">
+      <li>
+        <a class="shot" href="img/promo.png" data-width="1600" data-height="1000">
+          <img src="img/tiles/promo.webp" width="960" height="600" alt="A GitHub request with its JSON answer filling the window" loading="lazy" decoding="async">
+          <strong>Response</strong>
+          <span>Status, time, size and the JSON in colour.</span>
+        </a>
+      </li>
+      <li>
+        <a class="shot" href="img/request.png" data-width="1600" data-height="482">
+          <img src="img/tiles/request.webp" width="960" height="600" alt="The request editor with a JSON body and variables in the address" loading="lazy" decoding="async">
+          <strong>Request</strong>
+          <span>Collections on the left, the request you edit on the right.</span>
+        </a>
+      </li>
+      <li>
+        <a class="shot" href="img/schedules.png" data-width="908" data-height="745">
+          <img src="img/tiles/schedules.webp" width="960" height="600" alt="The Schedules window with a token refresh that is on, its last run and the values it set" loading="lazy" decoding="async">
+          <strong>Schedules</strong>
+          <span>A login every few minutes keeps the token fresh.</span>
+        </a>
+      </li>
+      <li>
+        <a class="shot" href="img/environments.png" data-width="808" data-height="462">
+          <img src="img/tiles/environments.webp" width="960" height="600" alt="A window with the variables of the github environment" loading="lazy" decoding="async">
+          <strong>Environments</strong>
+          <span>Variables per environment.</span>
+        </a>
+      </li>
+      <li>
+        <a class="shot" href="img/tcp.png" data-width="1600" data-height="1000">
+          <img src="img/tiles/tcp.webp" width="960" height="600" alt="The TCP console connected to a lab analyser: an HL7 order sent over MLLP and the ACK that came back" loading="lazy" decoding="async">
+          <strong>TCP console</strong>
+          <span>An HL7 order over MLLP and the ACK it got back.</span>
+        </a>
+      </li>
+      <li>
+        <a class="shot" href="img/update.png" data-width="530" data-height="242">
+          <img src="img/tiles/update.webp" width="960" height="600" alt="The update card in settings, offering a newer release" loading="lazy" decoding="async">
+          <strong>Update</strong>
+          <span>A newer release, found and installed by the app.</span>
+        </a>
+      </li>
+    </ul>
   </div>
-  <figure class="shot-wide">
-    <img src="img/request.png" alt="The request editor with a JSON body and variables in the address" loading="lazy" decoding="async">
-    <figcaption>Collections on the left, the request you are editing on the right</figcaption>
-  </figure>
-  <figure class="shot-wide">
-    <img src="img/schedules.png" alt="The Schedules window with a token refresh that is on, its last run and the values it set" loading="lazy" decoding="async">
-    <figcaption>A schedule that logs in and keeps {{token}} fresh</figcaption>
-  </figure>
-  <figure class="shot-wide">
-    <img src="img/tcp.png" alt="The TCP console connected to a lab analyzer: an HL7 order sent over MLLP and the ACK that came back" loading="lazy" decoding="async">
-    <figcaption>The TCP console: an HL7 order over MLLP and the ACK it got back</figcaption>
-  </figure>
+  <dialog class="viewer" aria-label="Screen">
+    <div class="viewer-bar">
+      <b class="viewer-title"></b>
+      <span class="viewer-count"></span>
+      <button type="button" class="viewer-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="viewer-body"><img alt=""></div>
+    <button type="button" class="viewer-nav viewer-prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" class="viewer-nav viewer-next" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </dialog>
 </section>
 
-<section class="band">
+<section class="section" id="security">
   <div class="wrap">
-    <h2 id="privacy">Privacy</h2>
-    <p class="intro">
-      By default the program listens on 127.0.0.1 only and refuses requests
-      that other websites in your browser send to it. It has no password:
-      other programs on the same machine can use it, and once started with
-      <code>-listen 0.0.0.0:8787</code> so can anyone on your network, who then
-      sees your variables and the tokens your schedules set. Do that only on a
-      network you trust.
-    </p>
-    <div class="features">
-      <div class="feature">
+    <div class="head">
+      <h2>Security</h2>
+    </div>
+    <div class="secs">
+      <div class="sec">
+        <h3>127.0.0.1 by default</h3>
+        <p>The program listens on this computer only and refuses requests with a foreign Host or Origin header, so other websites in your browser cannot use it.</p>
+      </div>
+      <div class="sec warn">
+        <h3>No password</h3>
+        <p>Started with <code>-listen 0.0.0.0:8787</code> it is open to your whole network, variables and tokens included. Do that only on a network you trust.</p>
+      </div>
+      <div class="sec">
         <h3>Nothing leaves on its own</h3>
-        <p>
-          No telemetry, no account, nothing collected. The app sends requests
-          by itself only for what you turn on: the check for a newer release
-          and the schedules you enable. Both start off, and every start of the
-          program turns the schedules off again.
-        </p>
+        <p>No telemetry, no account. The program connects by itself only for the update check and the schedules you turn on, and both start off.</p>
       </div>
-      <div class="feature">
+      <div class="sec">
         <h3>Updates you can verify</h3>
-        <p>
-          The updater fetches the release from this site, checks the size and
-          the SHA-256 against the published list, and only then swaps the
-          file.
-        </p>
+        <p>The updater checks the size and the SHA-256 of a new release against the published list before it swaps the file.</p>
       </div>
     </div>
+    <p class="foot">More in the <a href="https://github.com/Mysttic/simple-rest/blob/master/docs/security.md">security notes</a>.</p>
   </div>
 </section>
 
-<footer>
+</main>
+
+<footer class="site-footer">
   <div class="wrap">
-    <span>simple-rest, MIT licence</span>
-    <span>Windows 10 or 11, Linux, Raspberry Pi with a 64-bit system</span>
-    <a href="../">More projects by Mysttic</a>
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="28" height="28"><span>simple-rest</span></a>
+        <p>A REST client that is one file, for Windows, Linux and the Raspberry Pi.</p>
+      </div>
+      <nav aria-labelledby="foot-project">
+        <h2 id="foot-project">Project</h2>
+        <ul>
+          <li><a href="https://github.com/Mysttic/simple-rest">Source code</a></li>
+          <li><a href="https://github.com/Mysttic/simple-rest/releases">Releases</a></li>
+          <li><a href="https://github.com/Mysttic/simple-rest/blob/master/CHANGELOG.md">Changelog</a></li>
+          <li><a href="https://github.com/Mysttic/simple-rest/blob/master/docs/usage.md">Documentation</a></li>
+          <li><a href="https://github.com/Mysttic/simple-rest/issues/new">Report a bug</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-sibling">
+        <h2 id="foot-sibling">Next to it</h2>
+        <ul>
+          <li><a href="../simple-hl7/">simple-hl7, an HL7 gateway tester that is one file</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="fine">
+      <span>© 2026 Mysttic · MIT licence</span>
+      <a href="../">More from ProgramistticSolutions</a>
+      <span>This page counts visits without cookies.</span>
+    </div>
   </div>
 </footer>
 
+<script src="page.js"></script>
 <script src="../assets/releases.js"></script>
 <script>
-// The only per-project settings on this page. The suffixes are the release
-// contract that build.sh writes and the updater inside the app reads.
+// simple-rest's code is public, so from 1.4.0 on its releases stay in its own
+// repository, where the updater inside the app reads the same tag and the same
+// file names. Copies up to 1.3.0 still read simple-rest-v here (RELEASES.md).
 initDownloads({
-  tagPrefix: 'simple-rest-v',
+  repo: 'Mysttic/simple-rest',
+  tagPrefix: 'v',
   files: [
     { id: 'win', match: /-windows-amd64\.exe$/ },
     { id: 'linux', match: /-linux-amd64$/ },
@@ -256,5 +560,6 @@ initDownloads({
   ]
 });
 </script>
+<script src="../assets/visits.js" defer></script>
 </body>
 </html>

@@ -112,6 +112,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/save-link-to-notion/"/>
   </url>
   <url>
+    <loc>https://programistticsolutions.com/pl/simple-hl7/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/simple-hl7/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/simple-hl7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/simple-hl7/"/>
+  </url>
+  <url>
+    <loc>https://programistticsolutions.com/pl/simple-rest/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/simple-rest/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/simple-rest/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/simple-rest/"/>
+  </url>
+  <url>
     <loc>https://programistticsolutions.com/pl/tunnelbox/</loc>
     <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/tunnelbox/"/>
@@ -131,11 +145,17 @@
   </url>
   <url>
     <loc>https://programistticsolutions.com/simple-hl7/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/simple-hl7/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/simple-hl7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/simple-hl7/"/>
   </url>
   <url>
     <loc>https://programistticsolutions.com/simple-rest/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/simple-rest/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/simple-rest/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/simple-rest/"/>
   </url>
   <url>
     <loc>https://programistticsolutions.com/tunnelbox/</loc>
