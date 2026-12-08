@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Save Link to Notion: save the web into your Notion</title>
-<meta name="description" content="A Chrome and Brave extension that saves the page you are reading to your own Notion database in one click: the title, the link, your note, tags and the text you selected. Your keys stay in your browser.">
+<meta name="description" content="An extension for Chrome, Edge, Brave, Opera and other Chromium browsers that saves the page you are reading to your own Notion database in one click: the title, the link, your note, tags and the text you selected. Your keys stay in your browser.">
 <link rel="canonical" href="https://programistticsolutions.com/save-link-to-notion/">
 <link rel="alternate" hreflang="en" href="https://programistticsolutions.com/save-link-to-notion/">
 <link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/save-link-to-notion/">
@@ -36,7 +36,7 @@
   "url": "https://programistticsolutions.com/save-link-to-notion/",
   "description": "A browser extension that saves the page you are reading to your own Notion database: the title, the link, your note, tags and the text you selected.",
   "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Chrome, Brave",
+  "operatingSystem": "Chrome, Edge, Brave, Opera, Vivaldi",
   "image": "https://programistticsolutions.com/save-link-to-notion/img/og.jpg",
   "installUrl": "https://chromewebstore.google.com/detail/save-link-to-notion/lbgglpfijgojehpdeilncbacpgdceekh",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -66,7 +66,6 @@
         <a href="./" hreflang="en" lang="en" data-lang="en" aria-current="true" aria-label="English">EN</a>
         <a href="../pl/save-link-to-notion/" hreflang="pl" lang="pl" data-lang="pl" aria-label="Polski">PL</a>
       </div>
-      <a class="pill" href="https://chromewebstore.google.com/detail/save-link-to-notion/lbgglpfijgojehpdeilncbacpgdceekh">Add to Chrome</a>
     </div>
   </div>
 </header>
@@ -80,7 +79,7 @@
     <h1>Save the web into your&nbsp;Notion.</h1>
     <p class="sub">A browser extension that turns the page you are reading into a row of your own Notion database: title, link, cover, the sentence you marked, your note and tags. One click, or one shortcut.</p>
     <dl class="props">
-      <div><dt><span class="pi" aria-hidden="true">◎</span>Works in</dt><dd><b class="t c-blue">Chrome</b><b class="t c-orange">Brave</b></dd></div>
+      <div><dt><span class="pi" aria-hidden="true">◎</span>Works in</dt><dd><b class="t c-blue">Chrome</b><b class="t c-green">Edge</b><b class="t c-orange">Brave</b><b class="t c-red">Opera</b><b class="t c-purple">Vivaldi</b><span class="more">and other Chromium browsers</span></dd></div>
       <div><dt><span class="pi" aria-hidden="true">#</span>Price</dt><dd><b class="t c-green">Free</b></dd></div>
       <div><dt><span class="pi" aria-hidden="true">≡</span>Your data</dt><dd>Goes straight to your database. No account, no server.</dd></div>
     </dl>
@@ -207,6 +206,7 @@
     "justNow": "Just now",
     "pages": { "one": "page", "other": "pages" },
     "known": "Already in Notion, saved {date}. Saving again updates the row.",
+    "knownNow": "Already in Notion, saved a moment ago. Saving again updates the row.",
     "save": "Save to Notion",
     "update": "Update the row",
     "close": "Close",
@@ -236,7 +236,7 @@
       </ul>
       <figure class="shot-card">
         <a href="img/shots/options.webp" data-gallery-item data-caption="Settings: the key, the database and its columns"><img src="img/shots/options.webp" width="640" height="800" alt="The settings page with the Notion key, the database ID and the columns found by Test connection" loading="lazy" decoding="async"></a>
-        <figcaption><b>Test connection</b> shows which property gets what before you save anything. No database yet? It makes a ready one.</figcaption>
+        <figcaption><b>Test connection</b> shows which property gets what.</figcaption>
       </figure>
     </div>
   </div>
@@ -251,7 +251,7 @@
     <div class="minis">
       <article class="mini">
         <h3><span aria-hidden="true">📚</span> Reading list</h3>
-        <p>Articles to come back to, each with the reason you kept it. Gallery view, with the covers.</p>
+        <p>Articles to come back to, with covers.</p>
         <div class="m-gallery" aria-hidden="true">
           <div><i class="cv-sunset"></i><b>Building a Second Brain</b><span class="t c-yellow">notion</span></div>
           <div><i class="cv-deep"></i><b>A Field Guide to Deep Work</b><span class="t c-purple">focus</span></div>
@@ -261,7 +261,7 @@
       </article>
       <article class="mini">
         <h3><span aria-hidden="true">🎓</span> Research sources</h3>
-        <p>Every source with the exact quote and its address, ready for a paper, a thesis or a talk.</p>
+        <p>Every source with its exact quote.</p>
         <div class="m-list" aria-hidden="true">
           <div><b>Why Sleep Helps You Remember</b><q>…moves it into long-term memory.</q><span class="t c-blue">study</span></div>
           <div><b>Spaced repetition, explained</b><q>…just before you would forget it.</q><span class="t c-blue">study</span></div>
@@ -270,7 +270,7 @@
       </article>
       <article class="mini">
         <h3><span aria-hidden="true">🧰</span> Docs and how-tos</h3>
-        <p>The pages you open every week, grouped on a board and one search away in the toolbar.</p>
+        <p>The pages you open every week.</p>
         <div class="m-board" aria-hidden="true">
           <div><span class="t c-green">Docs</span><b>Getting started with webhooks</b><b>Keyboard shortcuts</b></div>
           <div><span class="t c-orange">Recipe</span><b>One-pan lemon orzo</b><b>Pantry staples</b></div>
@@ -310,13 +310,13 @@
   <div class="wrap">
     <div class="head">
       <h2>The real popup</h2>
-      <p class="intro">Shown with sample data. Tap one to see it whole.</p>
+      <p class="intro">Tap one to see it whole.</p>
     </div>
     <ol class="shot-grid" data-gallery>
-      <li><a href="img/shots/save.webp" data-gallery-item data-caption="Save Link: the page, ready to save"><img src="img/shots/save.webp" width="684" height="1440" alt="The Save Link tab with the page title and address, a highlight, an empty note, four tags and the Save to Database button" loading="lazy" decoding="async"></a><h3>Ready before you are</h3><p>Title, address and selection, filled in.</p></li>
-      <li><a class="fit" href="img/shots/known.webp" data-gallery-item data-caption="Already in Notion"><img src="img/shots/known.webp" width="383" height="703" alt="The Save Link tab saying the page is already in Notion, saved on Aug 2, 2026 with a note" loading="lazy" decoding="async"></a><h3>Already saved? It says so</h3><p>With the date and your note.</p></li>
-      <li><a href="img/shots/saved.webp" data-gallery-item data-caption="Saved: everything, searchable"><img src="img/shots/saved.webp" width="684" height="1440" alt="The Saved tab listing saved pages with a search box, and the Copy and Open in Notion buttons on one row" loading="lazy" decoding="async"></a><h3>Everything, searchable</h3><p>The whole database, from the toolbar.</p></li>
-      <li><a href="img/shots/ai.webp" data-gallery-item data-caption="Ask AI: a write waiting for approval"><img src="img/shots/ai.webp" width="684" height="1440" alt="The Ask AI tab with a summary and a card asking to approve a write to Notion" loading="lazy" decoding="async"></a><h3>Ask about the page</h3><p>Writes wait for Approve.</p></li>
+      <li><a href="img/shots/save.webp" data-gallery-item data-caption="Save Link: the page, ready to save"><img src="img/shots/save.webp" width="684" height="1440" alt="The Save Link tab with the page title and address, a highlight, an empty note, four tags and the Save to Database button" loading="lazy" decoding="async"></a><h3>Ready to save</h3></li>
+      <li><a class="fit" href="img/shots/known.webp" data-gallery-item data-caption="Already in Notion"><img src="img/shots/known.webp" width="383" height="703" alt="The Save Link tab saying the page is already in Notion, saved on Aug 2, 2026 with a note" loading="lazy" decoding="async"></a><h3>Already saved? It says so</h3></li>
+      <li><a href="img/shots/saved.webp" data-gallery-item data-caption="Saved: everything, searchable"><img src="img/shots/saved.webp" width="684" height="1440" alt="The Saved tab listing saved pages with a search box, and the Copy and Open in Notion buttons on one row" loading="lazy" decoding="async"></a><h3>Everything, searchable</h3></li>
+      <li><a href="img/shots/ai.webp" data-gallery-item data-caption="Ask AI: a write waiting for approval"><img src="img/shots/ai.webp" width="684" height="1440" alt="The Ask AI tab with a summary and a card asking to approve a write to Notion" loading="lazy" decoding="async"></a><h3>Ask AI about the page</h3></li>
     </ol>
   </div>
 </section>
@@ -333,7 +333,7 @@
     <div id="install">
       <h2>Ready in a minute</h2>
       <ul class="todo">
-        <li><label><input type="checkbox"><span><b>Add it to Chrome or Brave</b> from the Chrome Web Store.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Add it to your browser</b> from the Chrome Web Store.</span></label></li>
         <li><label><input type="checkbox"><span><b>Make a Notion integration</b> at <a href="https://www.notion.so/profile/integrations">notion.so/profile/integrations</a> and connect it to your database: <i>⋯</i>, <i>Connections</i>.</span></label></li>
         <li><label><input type="checkbox"><span><b>Paste its key in the settings</b> with your database's address, or let the extension make a ready database.</span></label></li>
         <li><label><input type="checkbox"><span><b>Optional:</b> an OpenRouter key for summaries and Ask AI.</span></label></li>
@@ -354,7 +354,7 @@
       <details><summary>Does my database need special columns?</summary><p>No. It finds the title, link, text and multi-select properties by itself, and skips one you do not have. Test connection in the settings shows what it found.</p></details>
       <details><summary>What if I save the same page twice?</summary><p>You get one row, not two. The popup tells you the page is already in Notion and when you saved it, and saving again updates that row.</p></details>
       <details><summary>Does it see the pages I visit?</summary><p>No. It reads a tab only when you open the popup on it, use the right-click menu or press the shortcut. No script of the extension runs on any other page.</p></details>
-      <details><summary>Which browsers does it work in?</summary><p>Chrome and Brave, on Windows, macOS and Linux.</p></details>
+      <details><summary>Which browsers does it work in?</summary><p>Any browser built on Chromium that installs from the Chrome Web Store: Chrome, Edge, Brave, Opera, Vivaldi, Arc and others, on Windows, macOS and Linux. Edge asks once to allow extensions from other stores; Opera needs its Install Chrome Extensions add-on first.</p></details>
       <details><summary>Is it made by Notion?</summary><p>No. It is an independent extension that uses Notion's public API through an integration you create yourself.</p></details>
     </div>
   </div>

@@ -296,7 +296,7 @@
       f.note.value = known ? known.note : '';
       f.clip.checked = false;
       f.known.hidden = !known;
-      if (known) f.known.textContent = words.known.replace('{date}', known.when);
+      if (known) f.known.textContent = known.when === words.justNow ? words.knownNow : words.known.replace('{date}', known.when);
       f.save.textContent = known ? words.update : words.save;
       const offer = [...pageTags(), { name: words.laterTag, colour: 'gray' }];
       f.tags.replaceChildren(...offer.map((t, i) => {
