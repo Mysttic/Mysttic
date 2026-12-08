@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Save Link to Notion: to, co czytasz, w Twoim Notion</title>
+<title>Save Link to Notion: zachowaj to, co czytasz, w Twoim Notion</title>
 <meta name="description" content="Rozszerzenie do Chrome i Brave, które jednym kliknięciem zapisuje czytaną stronę w Twojej bazie danych Notion: tytuł, link, notatkę, tagi i zaznaczony tekst. Twoje klucze zostają w przeglądarce.">
 <link rel="canonical" href="https://programistticsolutions.com/pl/save-link-to-notion/">
 <link rel="alternate" hreflang="en" href="https://programistticsolutions.com/save-link-to-notion/">
@@ -12,19 +12,20 @@
 <script src="../../assets/lang.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ProgramistticSolutions">
-<meta property="og:title" content="Save Link to Notion: to, co czytasz, w Twoim Notion">
-<meta property="og:description" content="Tytuł, link, notatka, tagi i zaznaczony tekst trafiają jednym kliknięciem do Twojej bazy w Notion. Ponowny zapis tej samej strony aktualizuje jej wiersz.">
+<meta property="og:title" content="Save Link to Notion: zachowaj to, co czytasz, w Twoim Notion">
+<meta property="og:description" content="Tytuł, link, notatka, tagi i zaznaczone zdanie trafiają jednym kliknięciem do Twojej bazy w Notion. Ponowny zapis tej samej strony aktualizuje jej wiersz.">
 <meta property="og:url" content="https://programistticsolutions.com/pl/save-link-to-notion/">
 <meta property="og:image" content="https://programistticsolutions.com/save-link-to-notion/img/og-pl.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Okienko Save Link to Notion z informacją, że strona jest już w Notion">
+<meta property="og:image:alt" content="Zachowaj to, co czytasz: zakreślone zdanie i strona zapisana w Notion">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../save-link-to-notion/img/icon.svg">
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../save-link-to-notion/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../save-link-to-notion/page.css">
 <script src="../../assets/theme.js"></script>
 <script type="application/ld+json">
@@ -54,327 +55,264 @@
 
 <header class="top">
   <div class="bar">
-    <a class="brand" href="#start"><img src="../../save-link-to-notion/img/icon.svg" alt="" width="30" height="30"><span>Save Link to Notion</span></a>
-    <nav class="sets" aria-label="Części strony">
-      <a href="#jak">Jak to działa</a>
-      <a href="#funkcje">Funkcje</a>
-      <a href="#ekrany">Ekrany</a>
-      <a href="#prywatnosc">Prywatność</a>
-      <a href="#instalacja">Instalacja</a>
-    </nav>
-    <div class="langs">
-      <a href="../../save-link-to-notion/" hreflang="en" lang="en" data-lang="en" aria-label="English">EN</a>
-      <a href="./" hreflang="pl" lang="pl" data-lang="pl" aria-current="true" aria-label="Polski">PL</a>
+    <a class="brand" href="#start"><img src="../../save-link-to-notion/img/icon.svg" alt="" width="28" height="28"><span>Save Link to Notion</span></a>
+    <div class="right">
+      <div class="langs">
+        <a href="../../save-link-to-notion/" hreflang="en" lang="en" data-lang="en" aria-label="English">EN</a>
+        <a href="./" hreflang="pl" lang="pl" data-lang="pl" aria-current="true" aria-label="Polski">PL</a>
+      </div>
+      <a class="pill" href="https://chromewebstore.google.com/detail/save-link-to-notion/lbgglpfijgojehpdeilncbacpgdceekh">Dodaj do Chrome</a>
     </div>
   </div>
 </header>
 
 <main id="main">
 
-<section class="hero" id="start" data-part>
+<section class="hero" id="start">
   <div class="wrap">
-    <div class="copy">
-      <p class="kicker">Dla tych, którzy trzymają lektury w Notion</p>
-      <h1>To, co czytasz, <em>w Twoim Notion</em></h1>
-      <p class="lead">Artykuł wart zachowania to przepisywanie do Notion tytułu, linku i cytatu, który się spodobał. To rozszerzenie robi to jednym kliknięciem, w Twojej własnej bazie.</p>
-      <div class="cta">
-        <a class="button" href="https://chromewebstore.google.com/detail/save-link-to-notion/lbgglpfijgojehpdeilncbacpgdceekh">Dodaj do Chrome za darmo</a>
-        <a class="button ghost" href="#jak">Jak to działa</a>
-      </div>
-      <ul class="facts">
-        <li>Chrome i Brave</li>
-        <li>Twoja własna baza</li>
-        <li>Bez konta i bez serwera</li>
-      </ul>
+    <p class="over">Rozszerzenie do Chrome i Brave</p>
+    <h1>Zachowaj <span class="hl" data-hl>to, co czytasz</span>.</h1>
+    <p class="sub">Strona, na której jesteś, trafia jednym kliknięciem do Twojej bazy w Notion: z tytułem, linkiem, zaznaczonym zdaniem, notatką i tagami.</p>
+    <div class="cta">
+      <a class="button" href="https://chromewebstore.google.com/detail/save-link-to-notion/lbgglpfijgojehpdeilncbacpgdceekh">Dodaj do Chrome za darmo</a>
+      <a class="quiet" href="#strona">Zobacz, co dostajesz ↓</a>
     </div>
 
-    <figure class="scene" data-scene>
-      <div class="browser" aria-hidden="true">
-        <div class="chrome">
-          <span class="dots"><i></i><i></i><i></i></span>
-          <span class="url">maria.dev/blog/second-brain-in-notion</span>
-          <span class="ext" data-ext><img src="../../save-link-to-notion/img/icon.svg" alt="" width="20" height="20"></span>
-        </div>
-        <div class="doc">
-          <p class="by">maria.dev · 6 min czytania</p>
-          <p class="title">Drugi mózg w Notion</p>
-          <p class="body">Zapisuj pomysły, kiedy przychodzą, i układaj je według tego, jak szybko będą potrzebne. <mark data-mark>Notatki są warte tyle, ile Twoja umiejętność odnalezienia ich ponownie.</mark> Przeglądaj je co tydzień.</p>
-        </div>
-        <p class="press" data-press><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>D</kbd></p>
+    <figure class="desk" data-desk>
+      <div class="sheet article" aria-hidden="true">
+        <p class="site"><i class="dot"></i>maria.dev</p>
+        <p class="a-title">Drugi mózg w Notion</p>
+        <p class="a-body">Zapisuj pomysły, kiedy przychodzą, i układaj je według tego, jak szybko będą potrzebne. <mark data-mark>Notatki są warte tyle, ile Twoja umiejętność odnalezienia ich ponownie.</mark> Raz w tygodniu przeczytaj, co masz, i wyrzuć to, co straciło znaczenie.</p>
+        <p class="a-body dim">Metoda pasuje do każdego narzędzia. Liczy się to, żeby myśl spotkana przy lekturze trafiła w jedno miejsce, razem z tym, skąd pochodzi.</p>
       </div>
-      <div class="db" aria-hidden="true">
-        <div class="db-head"><b>Do przeczytania</b><span>baza danych Notion</span></div>
-        <div class="grid">
-          <div class="row head"><span>Nazwa</span><span>Tagi</span><span class="hl">Cytaty</span></div>
-          <div class="row new" data-row>
-            <span class="name"><i class="fav f-a"></i>Drugi mózg w Notion</span>
-            <span class="tags"><b>produktywność</b><b>notion</b></span>
-            <span class="hl">„Notatki są warte tyle, ile…”</span>
-          </div>
-          <div class="row">
-            <span class="name"><i class="fav f-b"></i>You Might Not Need an Effect</span>
-            <span class="tags"><b>react</b><b>dev</b></span>
-            <span class="hl"></span>
-          </div>
-          <div class="row">
-            <span class="name"><i class="fav f-c"></i>The Grug Brained Developer</span>
-            <span class="tags"><b>dev</b></span>
-            <span class="hl"></span>
-          </div>
-        </div>
+      <p class="keys" aria-hidden="true" data-keys><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>D</kbd></p>
+      <div class="sheet saved" aria-hidden="true" data-saved>
+        <div class="cover"></div>
+        <span class="icon">✦</span>
+        <p class="s-title">Drugi mózg w Notion</p>
+        <dl class="props">
+          <div><dt>Link</dt><dd class="link">maria.dev/blog/drugi-mozg-w-notion</dd></div>
+          <div><dt>Tags</dt><dd><b>produktywność</b><b>notion</b></dd></div>
+          <div><dt>Highlights</dt><dd class="q">Notatki są warte tyle, ile Twoja umiejętność odnalezienia ich ponownie.</dd></div>
+        </dl>
+        <p class="stamp">Zapisane w „Do przeczytania”</p>
       </div>
-      <p class="done" data-done><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Zapisane w „Do przeczytania”, nic nie przepisane ręcznie</p>
-      <figcaption class="sr">Artykuł w przeglądarce z zaznaczonym jednym zdaniem. Po jednym skrócie artykuł jest najnowszym wierszem bazy Notion „Do przeczytania”, z tagami i zaznaczonym zdaniem.</figcaption>
+      <figcaption class="sr">Artykuł z zakreślonym jednym zdaniem. Po jednym skrócie jest stroną w bazie Notion, z okładką artykułu, linkiem, dwoma tagami i zakreślonym zdaniem.</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="count" aria-label="Jedna strona: ręcznie i z rozszerzeniem">
+<section class="part page" id="strona">
   <div class="wrap">
-    <ul class="tally">
-      <li><b data-count="4">4</b><span>rzeczy do skopiowania z każdej strony: tytuł, link, cytat, tagi</span></li>
-      <li><b data-count="2">2</b><span>okna, między którymi się przy tym skacze</span></li>
-      <li class="win"><b>1</b><span>kliknięcie albo skrót zamiast tego</span></li>
-    </ul>
-  </div>
-</section>
+    <div class="head">
+      <h2>Wiersz, który wygląda jak strona, z której pochodzi</h2>
+      <p class="intro">Wszystko, co byś przepisywał, trafia do własnej kolumny. Otwórz wiersz, a może w nim być i cały artykuł.</p>
+    </div>
 
-<section class="part how" id="jak" data-part>
-  <div class="wrap">
-    <h2>Ze strony do wiersza</h2>
-    <p class="intro">Wszystko, co byś przepisywał, trafia do własnej kolumny, a wiersz wygląda jak strona, z której pochodzi.</p>
-    <div class="scope">
-      <figure class="map" aria-label="Co trafia gdzie">
-        <div class="map-head"><span>Na stronie</span><span>W Twojej bazie</span></div>
-        <ol>
-          <li class="c1"><span class="from">Tytuł</span><span class="to"><b>Name</b><i>tytuł</i></span></li>
-          <li class="c2"><span class="from">Adres</span><span class="to"><b>Link</b><i>URL</i></span></li>
-          <li class="c3"><span class="from">Zaznaczony tekst</span><span class="to"><b>Highlights</b><i>tekst</i></span></li>
-          <li class="c4"><span class="from">Twoja notatka</span><span class="to"><b>Description</b><i>tekst</i></span></li>
-          <li class="c5"><span class="from">Twoje tagi</span><span class="to"><b>Tags</b><i>wielokrotny wybór</i></span></li>
-          <li class="c6"><span class="from">Obrazek podglądu i ikona</span><span class="to"><b>Okładka i ikona</b><i>strony</i></span></li>
-        </ol>
-      </figure>
-      <ol class="stages">
-        <li class="stage">
-          <p class="step">1 · Zaznacz</p>
-          <h3>To, co ważne</h3>
-          <p>Zaznacz zdanie, które chcesz zapamiętać. Zapisze się razem ze stroną, słowo w słowo.</p>
-        </li>
-        <li class="stage">
-          <p class="step">2 · Zapisz</p>
-          <h3>Jednym kliknięciem albo bez</h3>
-          <p>Dodaj notatkę i tagi w okienku albo zapisz od razu z menu lub klawiatury.</p>
-        </li>
-        <li class="stage">
-          <p class="step">3 · Znajdź</p>
-          <h3>W swojej bazie</h3>
-          <p>Wiersz z wypełnionymi kolumnami, do wyszukania w Notion i z paska przeglądarki.</p>
-        </li>
-        <li class="stage">
-          <p class="step">4 · Jeszcze raz?</p>
-          <h3>Ten sam wiersz</h3>
-          <p>Okienko mówi, że strona jest już zapisana. Ponowny zapis aktualizuje wiersz, bez duplikatów.</p>
-        </li>
+    <div class="spread">
+      <article class="npage" aria-label="Zapisana strona w Notion">
+        <div class="n-cover"></div>
+        <div class="n-in">
+          <span class="n-icon">✦</span>
+          <h3 class="n-title">Drugi mózg w Notion</h3>
+          <dl class="n-props">
+            <div><dt>Link</dt><dd class="link">https://maria.dev/blog/drugi-mozg-w-notion</dd></div>
+            <div><dt>Tags</dt><dd><b>produktywność</b><b>notion</b><b>article</b></dd></div>
+            <div><dt>Highlights</dt><dd>Notatki są warte tyle, ile Twoja umiejętność odnalezienia ich ponownie.</dd></div>
+            <div><dt>Description</dt><dd>Do cotygodniowego przeglądu. Sprawdzić układanie „jak szybko”.</dd></div>
+          </dl>
+          <div class="n-body">
+            <h4>Najpierw zapisz, potem układaj</h4>
+            <p>Zapisuj pomysły, kiedy przychodzą, i układaj je według tego, jak szybko będą potrzebne.</p>
+            <blockquote>Notatki są warte tyle, ile Twoja umiejętność odnalezienia ich ponownie.</blockquote>
+            <ul><li>Jedna skrzynka na wszystko</li><li>Przegląd co tydzień</li><li>Usuwaj bez żalu</li></ul>
+          </div>
+        </div>
+      </article>
+      <ol class="margin">
+        <li><b>Okładka i ikona</b> pochodzą z samej strony, więc lista wierszy wygląda jak półka.</li>
+        <li><b>Link</b> pozwala poznać, że strona jest już zapisana. Ponowny zapis aktualizuje ten wiersz.</li>
+        <li><b>Tagi</b> wybierasz z tych, które ma baza, albo dopisujesz nowe.</li>
+        <li><b>Highlights</b> trzymają zakreślone zdanie, słowo w słowo.</li>
+        <li><b>Twoja notatka</b> mówi, po co to zachowałeś. Albo AI napisze streszczenie, jeśli poprosisz.</li>
+        <li><b>Clip full article</b>, jeśli go zaznaczysz, kopiuje tekst jako prawdziwe nagłówki, cytaty, listy i obrazki.</li>
       </ol>
     </div>
+    <p class="aside">Nazwy kolumn nie muszą się zgadzać: rozszerzenie czyta Twoją bazę. Albo zakłada dla Ciebie gotową.</p>
   </div>
 </section>
 
-<section class="part ways" id="sposoby" data-part>
+<section class="part ways" id="sposoby">
   <div class="wrap">
-    <h2>Trzy sposoby zapisu</h2>
-    <p class="intro">Wybierz ten, który pasuje do chwili.</p>
-    <ol class="trio">
-      <li>
-        <p class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>S</kbd></p>
-        <h3>Okienko</h3>
-        <p>Sprawdź tytuł, dodaj notatkę i tagi, a jeśli chcesz, wytnij cały artykuł.</p>
-      </li>
-      <li>
-        <p class="keys"><kbd class="word">Prawy przycisk</kbd></p>
-        <h3>Menu</h3>
-        <p>Zapisz tę stronę, link na niej albo tylko zaznaczony tekst.</p>
-      </li>
-      <li>
-        <p class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>D</kbd></p>
-        <h3>Bez odrywania się</h3>
-        <p>Zapis w tle. Ikona na pasku to potwierdza, a Ty czytasz dalej.</p>
-      </li>
-    </ol>
-    <p class="more">Na Macu <kbd>Cmd</kbd> zamiast <kbd>Ctrl</kbd>. Oba skróty można zmienić w przeglądarce.</p>
-  </div>
-</section>
+    <div class="head">
+      <h2>Zapisuj tak, jak czytasz</h2>
+      <p class="intro">Zatrzymaj się i dopisz notatkę albo czytaj dalej, a zapis zrobi się w tle.</p>
+    </div>
+    <div class="switch" data-switch>
+      <div class="tabs" role="tablist" aria-label="Sposoby zapisu" hidden>
+        <button type="button" role="tab" id="t-popup" aria-controls="p-popup" aria-selected="true">Okienko</button>
+        <button type="button" role="tab" id="t-menu" aria-controls="p-menu" aria-selected="false" tabindex="-1">Prawy przycisk</button>
+        <button type="button" role="tab" id="t-key" aria-controls="p-key" aria-selected="false" tabindex="-1">Skrót</button>
+      </div>
 
-<section class="part" id="dla-kogo" data-part>
-  <div class="wrap">
-    <h2>Dla tego, co zachowujesz</h2>
-    <p class="intro">Dla każdego, czyj drugi mózg mieszka w Notion.</p>
-    <ul class="cases">
-      <li class="case">
-        <svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><rect class="s" x="30" y="10" width="44" height="60" rx="4"/><path class="s" d="M40 26h24M40 36h24M40 46h16"/><path class="a" d="M78 18h16v38l-8-6-8 6z"/></svg>
-        <h3>Na później</h3>
-        <p>Artykuły, do których chcesz wrócić, na jednej liście, każdy z powodem, dla którego go zapisałeś.</p>
-      </li>
-      <li class="case">
-        <svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><path class="s" d="M20 18c10-4 22-4 38 4v48c-16-8-28-8-38-4zM100 18c-10-4-22-4-38 4v48c16-8 28-8 38-4z"/><rect class="a" x="70" y="34" width="22" height="7" rx="2"/></svg>
-        <h3>Nauka i badania</h3>
-        <p>Źródła z dokładnym cytatem i adresem, gotowe do pracy, dyplomu albo wystąpienia.</p>
-      </li>
-      <li class="case">
-        <svg class="pic" viewBox="0 0 120 80" aria-hidden="true"><rect class="s" x="18" y="14" width="84" height="52" rx="5"/><path class="s" d="M18 26h84M36 40l-8 7 8 7M50 54l8-14"/><rect class="a" x="66" y="40" width="26" height="6" rx="2"/></svg>
-        <h3>Dokumentacja i odpowiedzi</h3>
-        <p>Dokumentacja i poradniki, które otwierasz co tydzień, o jedno wyszukanie od paska.</p>
-      </li>
-    </ul>
-  </div>
-</section>
+      <div class="panel" id="p-popup" role="tabpanel" aria-labelledby="t-popup">
+        <div class="say">
+          <h3>Okienko</h3>
+          <p class="k"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>S</kbd> albo ikona na pasku</p>
+          <p>Tytuł, adres i zaznaczenie są już wpisane. Dodaj notatkę i tagi, zaznacz <b>Clip full article</b>, jeśli chcesz tekst, i zapisz.</p>
+        </div>
+        <div class="show popup"><img src="../../save-link-to-notion/img/shots/save.webp" width="684" height="1440" alt="Zakładka Save Link z tytułem i adresem strony, cytatem, pustą notatką, czterema tagami i przyciskiem Save to Database" loading="lazy" decoding="async"></div>
+      </div>
 
-<section class="part" id="funkcje" data-part>
-  <div class="wrap">
-    <h2>Co potrafi</h2>
-    <ul class="feats">
-      <li>
-        <h3>Nigdy dwa razy</h3>
-        <p>Wie, kiedy strona jest już w Notion, a ponowny zapis aktualizuje ten wiersz zamiast dodawać kolejny.</p>
-      </li>
-      <li>
-        <h3>Twoja baza, taka, jaka jest</h3>
-        <p>Nazwy kolumn nie muszą się zgadzać: rozszerzenie je odczytuje. Albo jednym kliknięciem zakłada gotową bazę.</p>
-      </li>
-      <li>
-        <h3>Wygląda jak strona</h3>
-        <p>Wiersz dostaje obrazek podglądu strony jako okładkę, a ikonę witryny jako ikonę.</p>
-      </li>
-      <li>
-        <h3>Cały artykuł</h3>
-        <p><b>Clip full article</b> kopiuje czytelny tekst do strony w Notion, z prawdziwymi nagłówkami, listami, cytatami, kodem i obrazkami.</p>
-      </li>
-      <li>
-        <h3>AI, kiedy poprosisz</h3>
-        <p>Streszczenie i propozycje tagów jednym kliknięciem oraz rozmowa o stronie. Nic nie trafi do Notion bez Twojej zgody.</p>
-      </li>
-      <li>
-        <h3>Nic nie ginie offline</h3>
-        <p>Zapis, który nie dotrze do Notion, czeka i przechodzi sam później. Ikona na pasku pokazuje, ile czeka.</p>
-      </li>
-    </ul>
-  </div>
-</section>
+      <div class="panel" id="p-menu" role="tabpanel" aria-labelledby="t-menu">
+        <div class="say">
+          <h3>Prawy przycisk</h3>
+          <p class="k">na stronie, na linku albo na zaznaczonym tekście</p>
+          <p>Zapisz tę stronę, stronę, do której prowadzi link, albo tylko zaznaczenie, nic nie otwierając.</p>
+        </div>
+        <div class="show">
+          <div class="menu" aria-hidden="true">
+            <p class="sel">„…ile Twoja umiejętność odnalezienia ich ponownie.”</p>
+            <ul>
+              <li>Kopiuj</li>
+              <li>Szukaj „Notatki są warte tyle…”</li>
+              <li class="sep"></li>
+              <li class="on"><img src="../../save-link-to-notion/img/icon.svg" alt="" width="16" height="16">Save selection to Notion</li>
+              <li class="sep"></li>
+              <li>Zbadaj</li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
-<section class="part" id="ekrany" data-part>
-  <div class="wrap">
-    <h2>Jak to wygląda</h2>
-    <p class="intro">Trzy zakładki okienka i ustawienia, z przykładowymi danymi. Rozszerzenie mówi po angielsku.</p>
-    <div data-gallery>
-      <ol class="pops">
-        <li>
-          <a href="../../save-link-to-notion/img/shots/save.webp"><img src="../../save-link-to-notion/img/shots/save.webp" width="684" height="1440" alt="Zakładka Save Link z tytułem i adresem strony, cytatem, pustą notatką, czterema tagami i przyciskiem Save to Database" loading="lazy" decoding="async"><span>Save Link: strona gotowa do zapisu</span></a>
-          <h3>Gotowe, zanim Ty jesteś</h3>
-          <p>Tytuł, adres i zaznaczenie są już wpisane. Tagi wybierasz z tych, które są w bazie, albo dopisujesz nowe.</p>
-        </li>
-        <li>
-          <a class="mid" href="../../save-link-to-notion/img/shots/known.webp"><img src="../../save-link-to-notion/img/shots/known.webp" width="383" height="703" alt="Zakładka Save Link z informacją, że strona jest już w Notion, zapisana 2 sierpnia 2026 z notatką" loading="lazy" decoding="async"><span>Już w Notion</span></a>
-          <h3>Już zapisana? Powie Ci</h3>
-          <p>Z datą i notatką, którą zostawiłeś. Ponowny zapis aktualizuje ten sam wiersz.</p>
-        </li>
-        <li>
-          <a href="../../save-link-to-notion/img/shots/saved.webp"><img src="../../save-link-to-notion/img/shots/saved.webp" width="684" height="1440" alt="Zakładka Saved z listą zapisanych stron, polem wyszukiwania i przyciskami Copy i Open in Notion przy jednym wierszu" loading="lazy" decoding="async"><span>Saved: wszystko, z wyszukiwaniem</span></a>
-          <h3>Wszystko zapisane pod ręką</h3>
-          <p>Przeszukaj całą bazę z paska, skopiuj link albo otwórz wiersz w Notion.</p>
-        </li>
-        <li>
-          <a class="end" href="../../save-link-to-notion/img/shots/ai.webp"><img src="../../save-link-to-notion/img/shots/ai.webp" width="684" height="1440" alt="Zakładka Ask AI ze streszczeniem i kartą z prośbą o zgodę na zapis do Notion" loading="lazy" decoding="async"><span>Ask AI: zapis czeka na zgodę</span></a>
-          <h3>Zapytaj o stronę</h3>
-          <p>Z Twoim kluczem OpenRouter i wybranym modelem. Wszystko, co chce dodać do Notion, czeka na <b>Approve</b>.</p>
-        </li>
-      </ol>
-      <div class="wide">
-        <a href="../../save-link-to-notion/img/shots/options.webp"><img src="../../save-link-to-notion/img/shots/options.webp" width="640" height="800" alt="Ustawienia z kluczem Notion, identyfikatorem bazy i kolumnami znalezionymi przez Test connection" loading="lazy" decoding="async"><span>Ustawienia: klucz, baza i jej kolumny</span></a>
-        <div><h3>Ustawione w minutę</h3><p><b>Test connection</b> pokazuje, która kolumna dostała którą rolę, i mówi, co zmienić, gdy kolumna ma zły typ.</p></div>
+      <div class="panel" id="p-key" role="tabpanel" aria-labelledby="t-key">
+        <div class="say">
+          <h3>Skrót</h3>
+          <p class="k"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>D</kbd></p>
+          <p>Zapis w tle. Ikona na pasku pokazuje znaczek, a Ty czytasz dalej. Bez internetu zapis czeka i przechodzi później.</p>
+        </div>
+        <div class="show">
+          <div class="toolbar" aria-hidden="true">
+            <span class="addr">maria.dev/blog/drugi-mozg-w-notion</span>
+            <span class="ext"><img src="../../save-link-to-notion/img/icon.svg" alt="" width="22" height="22"><i>✓</i></span>
+          </div>
+        </div>
       </div>
     </div>
+    <p class="aside">Na Macu Cmd zamiast Ctrl. Oba skróty można zmienić w przeglądarce.</p>
   </div>
 </section>
 
-<section class="keep" id="prywatnosc" data-part>
+<section class="part who" id="dla-kogo">
   <div class="wrap">
-    <div class="keep-in">
-      <h2>Twoje klucze zostają w przeglądarce</h2>
-      <p class="intro">Rozszerzenie rozmawia z Notion i, kiedy o to poprosisz, z Twoim dostawcą AI. Z nikim więcej.</p>
-      <ul class="vows">
-        <li>
-          <h3>Bez serwera pośrodku</h3>
-          <p>Bez konta i bez śledzenia. To, co zapisujesz, idzie prosto do Twojej bazy.</p>
-        </li>
-        <li>
-          <h3>Strona tylko na Twój ruch</h3>
-          <p>Czyta kartę, na której jesteś, tylko gdy ją zapisujesz. Na odwiedzanych stronach nic nie działa.</p>
-        </li>
-        <li>
-          <h3>AI widzi to, co wyślesz</h3>
-          <p>Tytuł i adres strony, zaznaczenie i wiadomości, i tylko gdy używasz funkcji AI.</p>
-        </li>
-      </ul>
-      <p class="policy"><a href="../../save-link-to-notion/privacy.html">Polityka prywatności (po angielsku)</a></p>
+    <div class="head">
+      <h2>Na wszystko, co zachowujesz</h2>
+      <p class="intro">Jeśli Twój drugi mózg mieszka w Notion, to są jego drzwi wejściowe.</p>
+    </div>
+    <ul class="cards">
+      <li>
+        <p class="drawer">Do przeczytania</p>
+        <h3>Na później</h3>
+        <p>Artykuły, do których chcesz wrócić, na jednej liście, każdy z powodem, dla którego go zapisałeś.</p>
+        <p class="tag">#na-pozniej</p>
+      </li>
+      <li>
+        <p class="drawer">Źródła</p>
+        <h3>Nauka i badania</h3>
+        <p>Każde źródło z dokładnym cytatem i adresem, gotowe do pracy, dyplomu albo wystąpienia.</p>
+        <p class="tag">#praca-dyplomowa</p>
+      </li>
+      <li>
+        <p class="drawer">Dokumentacja</p>
+        <h3>Dokumentacja i odpowiedzi</h3>
+        <p>Dokumentacja i poradniki, które otwierasz co tydzień, o jedno wyszukanie od paska.</p>
+        <p class="tag">#docs</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="part shelf" id="ekrany">
+  <div class="wrap">
+    <div class="head row">
+      <div>
+        <h2>Okienko, zakładka po zakładce</h2>
+        <p class="intro">Z przykładowymi danymi. Rozszerzenie mówi po angielsku. Kliknij, żeby zobaczyć całość.</p>
+      </div>
+      <div class="arrows" hidden><button type="button" data-prev aria-label="Poprzednie ekrany">←</button><button type="button" data-next aria-label="Następne ekrany">→</button></div>
     </div>
   </div>
+  <ol class="strip" data-gallery data-strip>
+    <li>
+      <a href="../../save-link-to-notion/img/shots/save.webp"><img src="../../save-link-to-notion/img/shots/save.webp" width="684" height="1440" alt="Zakładka Save Link z tytułem i adresem strony, cytatem, pustą notatką, czterema tagami i przyciskiem Save to Database" loading="lazy" decoding="async"><span>Save Link: strona gotowa do zapisu</span></a>
+      <h3>Gotowe, zanim Ty jesteś</h3>
+      <p>Tytuł, adres i zaznaczenie już wpisane.</p>
+    </li>
+    <li>
+      <a class="mid" href="../../save-link-to-notion/img/shots/known.webp"><img src="../../save-link-to-notion/img/shots/known.webp" width="383" height="703" alt="Zakładka Save Link z informacją, że strona jest już w Notion, zapisana 2 sierpnia 2026 z notatką" loading="lazy" decoding="async"><span>Już w Notion</span></a>
+      <h3>Już zapisana? Powie Ci</h3>
+      <p>Z datą i notatką. Ponowny zapis aktualizuje wiersz.</p>
+    </li>
+    <li>
+      <a href="../../save-link-to-notion/img/shots/saved.webp"><img src="../../save-link-to-notion/img/shots/saved.webp" width="684" height="1440" alt="Zakładka Saved z listą zapisanych stron, polem wyszukiwania i przyciskami Copy i Open in Notion przy jednym wierszu" loading="lazy" decoding="async"><span>Saved: wszystko, z wyszukiwaniem</span></a>
+      <h3>Wszystko pod ręką</h3>
+      <p>Cała baza do przeszukania z paska.</p>
+    </li>
+    <li>
+      <a class="end" href="../../save-link-to-notion/img/shots/ai.webp"><img src="../../save-link-to-notion/img/shots/ai.webp" width="684" height="1440" alt="Zakładka Ask AI ze streszczeniem i kartą z prośbą o zgodę na zapis do Notion" loading="lazy" decoding="async"><span>Ask AI: zapis czeka na zgodę</span></a>
+      <h3>Zapytaj o stronę</h3>
+      <p>Twój klucz OpenRouter, Twój model. Zapis czeka na Approve.</p>
+    </li>
+    <li>
+      <a href="../../save-link-to-notion/img/shots/options.webp"><img src="../../save-link-to-notion/img/shots/options.webp" width="640" height="800" alt="Ustawienia z kluczem Notion, identyfikatorem bazy i kolumnami znalezionymi przez Test connection" loading="lazy" decoding="async"><span>Ustawienia: klucz, baza i jej kolumny</span></a>
+      <h3>Ustawione w minutę</h3>
+      <p>Test connection pokazuje, która kolumna co robi.</p>
+    </li>
+  </ol>
 </section>
 
-<section class="part" id="instalacja" data-part>
+<section class="part trust" id="prywatnosc">
   <div class="wrap">
-    <div class="split">
+    <blockquote class="pull">Twoje klucze zostają w przeglądarce. <span>To, co zapisujesz, idzie prosto do Twojej bazy.</span></blockquote>
+    <ul class="vows">
+      <li><h3>Bez serwera pośrodku</h3><p>Bez konta, bez śledzenia, nic nie trafia do autora.</p></li>
+      <li><h3>Strona tylko na Twój ruch</h3><p>Czyta kartę, na której jesteś, tylko gdy ją zapisujesz. Na odwiedzanych stronach nic nie działa.</p></li>
+      <li><h3>AI tylko, gdy poprosisz</h3><p>Tytuł, adres, zaznaczenie i Twoje wiadomości idą do Twojego dostawcy AI, i tylko wtedy.</p></li>
+    </ul>
+    <p class="aside"><a href="../../save-link-to-notion/privacy.html">Polityka prywatności (po angielsku)</a></p>
+  </div>
+</section>
+
+<section class="part start" id="instalacja">
+  <div class="wrap">
+    <div class="todo-wrap">
       <div>
         <h2>Gotowe w minutę</h2>
         <p class="intro">Potrzebujesz konta w Notion. Rozszerzenie jest darmowe i aktualizuje się samo.</p>
         <div class="cta">
           <a class="button" href="https://chromewebstore.google.com/detail/save-link-to-notion/lbgglpfijgojehpdeilncbacpgdceekh">Dodaj do Chrome za darmo</a>
         </div>
-        <p class="note">Działa w Chrome i Brave. Funkcje AI są opcjonalne i używają Twojego klucza OpenRouter.</p>
       </div>
-      <ol class="setup">
-        <li>
-          <h3>Dodaj je do przeglądarki</h3>
-          <p>Z Chrome Web Store, jednym kliknięciem.</p>
-        </li>
-        <li>
-          <h3>Utwórz integrację Notion</h3>
-          <p>Na <a href="https://www.notion.so/profile/integrations">notion.so/profile/integrations</a>, a potem połącz ją ze swoją bazą: <b>⋯</b>, <b>Connections</b>.</p>
-        </li>
-        <li>
-          <h3>Wklej jej klucz w ustawieniach</h3>
-          <p>Razem z adresem bazy albo pozwól rozszerzeniu założyć gotową bazę.</p>
-        </li>
-      </ol>
+      <ul class="todo">
+        <li><label><input type="checkbox"><span><b>Dodaj je do Chrome albo Brave</b> z Chrome Web Store.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Utwórz integrację Notion</b> na <a href="https://www.notion.so/profile/integrations">notion.so/profile/integrations</a> i połącz ją ze swoją bazą: <i>⋯</i>, <i>Connections</i>.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Wklej jej klucz w ustawieniach</b> razem z adresem bazy albo pozwól rozszerzeniu założyć gotową bazę.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Opcjonalnie:</b> klucz OpenRouter do streszczeń i Ask AI.</span></label></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="part" id="pytania" data-part>
+<section class="part qa" id="pytania">
   <div class="wrap">
     <h2>Pytania</h2>
-    <div class="faq">
-      <details>
-        <summary>Czy to coś kosztuje?</summary>
-        <p>Nie. W Chrome Web Store jest za darmo. Funkcje AI używają Twojego klucza OpenRouter, więc ich ewentualny koszt to sprawa między Tobą a OpenRouter, a możesz z nich w ogóle nie korzystać.</p>
-      </details>
-      <details>
-        <summary>Czy moja baza potrzebuje specjalnych kolumn?</summary>
-        <p>Nie. Rozszerzenie samo znajduje kolumny tytułu, linku, tekstu i wielokrotnego wyboru, a kolumnę, której nie masz, pomija zamiast zgłaszać błąd. <b>Test connection</b> w ustawieniach pokazuje, co znalazło.</p>
-      </details>
-      <details>
-        <summary>Czy widzi strony, które odwiedzam?</summary>
-        <p>Nie. Czyta kartę tylko wtedy, gdy otworzysz na niej okienko, użyjesz menu pod prawym przyciskiem albo naciśniesz skrót. Na żadnej innej stronie nie działa żaden skrypt rozszerzenia.</p>
-      </details>
-      <details>
-        <summary>W jakich przeglądarkach działa?</summary>
-        <p>W Chrome i Brave, na Windows, macOS i Linuksie.</p>
-      </details>
-      <details>
-        <summary>Czy to rozszerzenie od Notion?</summary>
-        <p>Nie. To niezależne rozszerzenie, które korzysta z publicznego API Notion przez integrację, którą tworzysz sam.</p>
-      </details>
-    </div>
+    <dl class="faq">
+      <div><dt>Czy to coś kosztuje?</dt><dd>Nie. W Chrome Web Store jest za darmo. Funkcje AI używają Twojego klucza OpenRouter, więc ich ewentualny koszt to sprawa między Tobą a OpenRouter, a możesz z nich w ogóle nie korzystać.</dd></div>
+      <div><dt>Czy moja baza potrzebuje specjalnych kolumn?</dt><dd>Nie. Rozszerzenie samo znajduje kolumny tytułu, linku, tekstu i wielokrotnego wyboru, a tę, której nie masz, pomija. Test connection w ustawieniach pokazuje, co znalazło.</dd></div>
+      <div><dt>Czy widzi strony, które odwiedzam?</dt><dd>Nie. Czyta kartę tylko wtedy, gdy otworzysz na niej okienko, użyjesz menu pod prawym przyciskiem albo naciśniesz skrót. Na żadnej innej stronie nie działa żaden skrypt rozszerzenia.</dd></div>
+      <div><dt>W jakich przeglądarkach działa?</dt><dd>W Chrome i Brave, na Windows, macOS i Linuksie.</dd></div>
+      <div><dt>Czy to rozszerzenie od Notion?</dt><dd>Nie. To niezależne rozszerzenie, które korzysta z publicznego API Notion przez integrację, którą tworzysz sam.</dd></div>
+    </dl>
   </div>
 </section>
 

@@ -1,118 +1,85 @@
-// Save Link to Notion page. The hero marks a sentence in the article, presses
-// the shortcut, and the article drops into the database as its newest row,
-// over and over while it is in view. The top bar marks the part being read,
-// the tally counts up once, cards rise into place, and the screens open in a
-// viewer. Without this script, or when the system asks for less motion, the
-// page is complete and still: the sentence is marked and the row is there.
+// Save Link to Notion page. The highlighter crosses the headline once; on the
+// desk the sentence is marked, the shortcut goes down and the saved page lands
+// on the article, again while it is in view. The ways to save become tabs, the
+// shelf of screens gets arrows, and the screens open in a viewer. Without this
+// script, or when the system asks for less motion, the page is complete and
+// still: the words are marked, the saved page lies on the desk, and the three
+// ways to save are shown one under another.
 (() => {
-  const root = document.documentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (x) => Math.min(1, Math.max(0, x));
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-  // The scene: the sentence is marked, the three keys go down one by one,
-  // the toolbar icon shows its tick, the row drops in, a pause, and again.
-  const scene = document.querySelector('[data-scene]');
-  if (scene && !still) {
-    const mark = scene.querySelector('[data-mark]');
-    const keys = [...scene.querySelectorAll('[data-press] kbd')];
-    const ext = scene.querySelector('[data-ext]');
-    const row = scene.querySelector('[data-row]');
-    const done = scene.querySelector('[data-done]');
+  // The headline and the desk.
+  const desk = document.querySelector('[data-desk]');
+  const hl = document.querySelector('[data-hl]');
+  if (desk && hl && !still) {
+    const mark = desk.querySelector('[data-mark]');
+    const keys = [...desk.querySelectorAll('[data-keys] kbd')];
+    const saved = desk.querySelector('[data-saved]');
     let visible = true;
-    scene.classList.add('is-live');
+    document.body.classList.add('is-live');
+    setTimeout(() => hl.classList.add('on'), 350);
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }, { threshold: 0.2 }).observe(scene);
+      new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }, { threshold: 0.25 }).observe(desk);
     }
-    const reset = () => {
-      mark.classList.remove('on');
-      keys.forEach((key) => key.classList.remove('down'));
-      ext.classList.remove('on');
-      row.classList.remove('in');
-      done.classList.remove('show');
-    };
     const run = async () => {
       for (;;) {
         while (!visible || document.hidden) await wait(400);
-        reset();
-        await wait(900);
+        mark.classList.remove('on');
+        saved.classList.remove('in');
+        await wait(1400);
         mark.classList.add('on');
         await wait(1300);
-        for (const key of keys) {
-          key.classList.add('down');
-          await wait(140);
-        }
-        await wait(260);
+        for (const key of keys) { key.classList.add('down'); await wait(140); }
+        await wait(220);
         keys.forEach((key) => key.classList.remove('down'));
-        ext.classList.add('on');
-        await wait(350);
-        row.classList.add('in');
-        await wait(500);
-        done.classList.add('show');
-        await wait(3800);
+        saved.classList.add('in');
+        await wait(4800);
       }
     };
     run();
   }
 
-  // The tally counts up once, the first time it comes into view.
-  if (!still && 'IntersectionObserver' in window) {
-    const numbers = [...document.querySelectorAll('[data-count]')];
-    const watch = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      watch.unobserve(entry.target);
-      const el = entry.target;
-      const to = Number(el.dataset.count);
-      const start = performance.now();
-      const tick = (now) => {
-        const t = clamp((now - start) / 900);
-        el.textContent = Math.round(to * (1 - Math.pow(1 - t, 3)));
-        if (t < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }), { threshold: 0.6 });
-    numbers.forEach((el) => watch.observe(el));
-  }
+  // The top bar gets its line once the page moves.
+  const edge = () => document.body.classList.toggle('scrolled', scrollY > 20);
+  addEventListener('scroll', edge, { passive: true });
+  edge();
 
-  // The top bar: which part is being read.
-  const parts = [...document.querySelectorAll('main [data-part]')];
-  const links = [...document.querySelectorAll('.sets a')];
-  let current = '';
-  let queued = false;
-  function draw() {
-    queued = false;
-    document.body.classList.toggle('scrolled', scrollY > 20);
-    const line = scrollY + innerHeight * 0.35;
-    let at = parts[0];
-    parts.forEach((part) => { if (part.offsetTop <= line) at = part; });
-    if (scrollY + innerHeight >= root.scrollHeight - 4) at = parts[parts.length - 1];
-    // A part with no link of its own lights the link of the part before it.
-    let id = at ? at.id : '';
-    for (let i = parts.indexOf(at); i >= 0 && !links.some((link) => link.hash === '#' + id); i--) id = parts[i].id;
-    if (id !== current) {
-      current = id;
-      links.forEach((link) => {
-        if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
+  // Ways to save: tabs, with arrow keys between them.
+  const sw = document.querySelector('[data-switch]');
+  if (sw) {
+    const list = sw.querySelector('[role="tablist"]');
+    const tabs = [...sw.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+    const pick = (i, focus) => {
+      tabs.forEach((tab, j) => {
+        const on = i === j;
+        tab.setAttribute('aria-selected', on);
+        tab.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
       });
-    }
+      if (focus) tabs[i].focus();
+    };
+    list.hidden = false;
+    sw.classList.add('is-tabbed');
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => pick(i));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') pick((i + 1) % tabs.length, true);
+        if (event.key === 'ArrowLeft') pick((i - 1 + tabs.length) % tabs.length, true);
+      });
+    });
+    pick(0);
   }
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
-  addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', queue);
-  addEventListener('load', queue);
-  draw();
 
-  // Cards rise into place the first time they are seen.
-  if (!still && 'IntersectionObserver' in window) {
-    const cards = [...document.querySelectorAll('.trio li, .case, .feats li, .pops li, .wide, .vows li, .setup li, .faq details')];
-    cards.forEach((card) => card.classList.add('rise'));
-    const watch = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('in');
-      watch.unobserve(entry.target);
-    }), { threshold: 0.12 });
-    cards.forEach((card) => watch.observe(card));
+  // The shelf: arrows scroll it by one screen.
+  const strip = document.querySelector('[data-strip]');
+  const arrows = document.querySelector('.arrows');
+  if (strip && arrows) {
+    arrows.hidden = false;
+    const step = () => strip.querySelector('li').offsetWidth + 24;
+    arrows.querySelector('[data-prev]').addEventListener('click', () => strip.scrollBy({ left: -step(), behavior: still ? 'auto' : 'smooth' }));
+    arrows.querySelector('[data-next]').addEventListener('click', () => strip.scrollBy({ left: step(), behavior: still ? 'auto' : 'smooth' }));
   }
 
   // The viewer: a tap on a screen opens it whole, the arrows and keys step
