@@ -361,7 +361,7 @@
   const tcp = $('[data-tcp]');
   if (tcp) {
     const NAMES = { '\x0b': 'VT', '\x1c': 'FS', '\r': 'CR', '\n': 'LF', '\x02': 'STX', '\x03': 'ETX' };
-    const show = (s) => esc(s).replace(/[\x0b\x1c\r\n\x02\x03]/g, (c) => `<i>&lt;${NAMES[c]}&gt;</i>`);
+    const show = (s) => esc(s).replace(/([|^~])/g, '$1<wbr>').replace(/[\x0b\x1c\r\n\x02\x03]/g, (c) => `<i>&lt;${NAMES[c]}&gt;</i><wbr>`);
     const PRESETS = {
       none: { name: 'Echo service', host: '10.0.0.5:7', frame: '—', tx: 'hello', rx: 'hello', ms: 2 },
       lf: { name: 'Sensor gateway', host: '10.0.0.12:5000', frame: '… 0A', tx: 'READ temp\n', rx: 'temp=21.4\n', ms: 4 },
@@ -417,7 +417,7 @@
       picture.height = Number(shot.dataset.height);
       picture.alt = $('img', shot).alt;
       picture.src = shot.href;
-      title.textContent = $('strong', shot).textContent;
+      title.textContent = $('span', shot).textContent;
       count.textContent = `${at + 1} / ${shots.length}`;
       body.scrollTop = 0;
     };

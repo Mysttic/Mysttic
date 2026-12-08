@@ -92,12 +92,12 @@
       <span>simple-rest</span>
     </a>
     <nav class="nav" aria-label="Page sections">
-      <a href="#download">Download</a>
       <a href="#how">No CORS</a>
       <a href="#schedules">Schedules</a>
       <a href="#tcp">TCP console</a>
       <a href="#features">Features</a>
-      <a href="#security">Security</a>
+      <a href="#screens">Screens</a>
+      <a href="#download">Download</a>
     </nav>
     <div class="langs">
       <a href="./" hreflang="en" lang="en" data-lang="en" aria-current="true" aria-label="English">EN</a>
@@ -112,11 +112,7 @@
   <div class="wrap">
     <h1>A REST client<br> that is one file</h1>
     <div class="hero-row">
-      <p class="lead">
-        Collections, environments, history and a response viewer, without the
-        installer, the account or the cloud. Download one file, run it, and the
-        browser opens.
-      </p>
+      <p class="lead">Collections, environments, history and a response viewer. Download one file, run it, and it opens in your browser.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#download">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
@@ -128,11 +124,23 @@
         </a>
       </div>
     </div>
-    <p class="meta">
-      <span>Latest release <b id="release-version">checking…</b><span id="release-date"></span></span>
-      <span>Windows, Linux, Raspberry Pi</span>
-      <span>MIT licence</span>
-    </p>
+    <ul class="facts">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 11.2-5.6M16 16l5 5m0-5-5 5"/></svg>
+        <b>No account, no sign-in</b>
+        <span>No cloud and no workspace to join.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></svg>
+        <b>Interface in the browser</b>
+        <span>Opens by itself at <code>127.0.0.1:8787</code>.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M10 12.5l4 2.5-4 2.5z"/></svg>
+        <b>One file to run</b>
+        <span>Windows, Linux or Raspberry Pi. Nothing to install.</span>
+      </li>
+    </ul>
   </div>
 
   <div class="stage">
@@ -207,7 +215,7 @@
           <span class="node" data-node="2" data-host>localhost:3000</span>
         </div>
         <div class="status" data-status>
-          <b class="ok">200 OK</b><span>38 ms</span><span>214 B</span><span>HTTP/1.1</span>
+          <b class="ok">200 OK</b><span>38&nbsp;ms</span><span>214&nbsp;B</span><span>HTTP/1.1</span>
         </div>
         <div class="resp-tabs">
           <div role="tablist" aria-label="Response">
@@ -226,59 +234,6 @@
 }</pre>
       </div>
     </div>
-    <p class="note">Sample requests and answers. Nothing is sent from this page.</p>
-  </div>
-</section>
-
-<section class="section" id="download">
-  <div class="wrap">
-    <div class="head">
-      <h2>Download</h2>
-      <p>One file per system. Put it in a folder of its own: it keeps its data next to itself and updates itself in place.</p>
-    </div>
-    <div class="tiles">
-      <div class="tile">
-        <h3>Windows</h3>
-        <p>x64, Windows 10 or 11. Double-click it, or start it from a console.</p>
-        <code>simple-rest-*-windows-amd64.exe</code>
-        <div class="act">
-          <a class="btn btn-primary" id="download-win" href="#" aria-disabled="true">Download for Windows</a>
-          <span class="size" id="size-win"></span>
-        </div>
-      </div>
-      <div class="tile">
-        <h3>Linux</h3>
-        <p>x64, a static binary for any distribution.</p>
-        <code>chmod +x simple-rest-*-linux-amd64</code>
-        <div class="act">
-          <a class="btn btn-primary" id="download-linux" href="#" aria-disabled="true">Download for Linux</a>
-          <span class="size" id="size-linux"></span>
-        </div>
-      </div>
-      <div class="tile">
-        <h3>Raspberry Pi</h3>
-        <p>A Pi 3, 4 or 5 with a 64-bit system. Open the UI from any machine on a network you trust.</p>
-        <code>./simple-rest-*-linux-arm64 -listen 0.0.0.0:8787</code>
-        <div class="act">
-          <a class="btn btn-primary" id="download-rpi" href="#" aria-disabled="true">Download for Raspberry Pi</a>
-          <span class="size" id="size-rpi"></span>
-        </div>
-      </div>
-      <div class="tile">
-        <h3>Checksums</h3>
-        <p>The SHA-256 of every file, the list the updater checks a download against.</p>
-        <code>sha256sum -c --ignore-missing simple-rest-*-checksums.txt</code>
-        <div class="act">
-          <a class="btn btn-ghost" id="download-sums" href="#" aria-disabled="true">Download checksums</a>
-          <span class="size" id="size-sums"></span>
-        </div>
-      </div>
-    </div>
-    <ul class="notes">
-      <li>The files are not signed with a certificate, so Windows SmartScreen says “Windows protected your PC”. Choose More info, then Run anyway.</li>
-      <li>Running 1.3.0 or older? Those copies do not see newer releases. Download the new file once and put it in place of the old one, next to the same data file; from 1.4.0 on the app updates itself again.</li>
-      <li>macOS, Windows on ARM and a 32-bit Raspberry Pi build with one command, see <a href="https://github.com/Mysttic/simple-rest/blob/master/CONTRIBUTING.md#building">Building</a>.</li>
-    </ul>
   </div>
 </section>
 
@@ -286,26 +241,25 @@
   <div class="wrap">
     <div class="head">
       <h2>Why CORS never gets in the way</h2>
-      <p>The page in your browser talks only to the program that served it. The program sends the real request, so the API answers a program, not a website.</p>
+      <p>The page talks only to the program, and the program sends the real request.</p>
     </div>
     <ol class="path">
       <li>
         <span class="tag">Your browser</span>
         <code>http://127.0.0.1:8787/</code>
-        <p>The editor, the collections and the response viewer. It asks the program and nobody else.</p>
+        <p>Asks the program and nobody else.</p>
       </li>
       <li class="is-prog">
         <span class="tag">simple-rest</span>
         <code>one file, next to its data</code>
-        <p>Sends the request with your headers, auth, TLS options and cookie jar, and hands back the whole answer.</p>
+        <p>Sends the request with your headers, auth and cookies.</p>
       </li>
       <li>
         <span class="tag">Any API</span>
         <code>localhost, the intranet, the internet</code>
-        <p>Answers a program, so it needs no CORS headers, and every response header stays visible.</p>
+        <p>Answers a program, so CORS never applies.</p>
       </li>
     </ol>
-    <p class="foot">By default the program listens on 127.0.0.1 only and refuses requests that other websites in your browser send to it.</p>
   </div>
 </section>
 
@@ -314,14 +268,8 @@
     <div>
       <div class="head">
         <h2>Schedules keep <span class="var">{{token}}</span> fresh</h2>
-        <p>A schedule sends a saved login every so often, also with no browser open, and puts the token from the answer into a variable. Send always uses the fresh one.</p>
+        <p>A saved login runs every few minutes, even with the browser closed, and puts the new token into a variable.</p>
       </div>
-      <ul class="ticks">
-        <li>Every 10 seconds to once a day, or from the lifetime in the answer, such as <code>expires_in</code>, minus a margin.</li>
-        <li>The value comes from a JSON path, a header or a regular expression.</li>
-        <li>A rejected login (401, 403) stops the schedule at once, so the account does not get locked. 5xx, 408 and 429 are retried less and less often.</li>
-        <li>Values stay in the program's memory: never in the data file, an export or the history. Every start of the program turns the schedules off.</li>
-      </ul>
     </div>
     <figure class="sched" data-sched>
       <div class="sched-card">
@@ -331,7 +279,7 @@
         </div>
         <dl>
           <dt>Request</dt><dd><span class="m m-POST">POST</span> Login, env dev</dd>
-          <dt>Every</dt><dd data-sched-every>Every 10 minutes, or from expires_in, 60 s before it</dd>
+          <dt>Every</dt><dd data-sched-every>Every 10 minutes, or from expires_in, 60&nbsp;s before it</dd>
           <dt><span class="var">token</span></dt><dd><code data-sched-token>eyJhbG…Qx7c (105 chars)</code></dd>
           <dt>Next run</dt><dd><span data-sched-next>in 3:48</span></dd>
         </dl>
@@ -340,7 +288,6 @@
         <div class="life-track" data-life></div>
         <div class="life-axis"><span>0:00</span><span>5:00</span><span>10:00</span><span>15:00</span></div>
       </div>
-      <figcaption data-sched-cap>Each token lives 5 minutes; the schedule fetches the next one a minute before the last one runs out.</figcaption>
     </figure>
   </div>
 </section>
@@ -350,18 +297,8 @@
     <div>
       <div class="head">
         <h2>A TCP console for devices on your network</h2>
-        <p>For a lab analyser, a scale or anything else that speaks plain TCP. The program connects as a client, keeps the connection open and frames every message for you.</p>
+        <p>For a lab analyser, a scale or any device that speaks plain TCP: framing, hex and reply times.</p>
       </div>
-      <ul class="ticks">
-        <li>Framing presets None, LF, CR LF, MLLP and STX/ETX. What comes in is split into messages by the frame.</li>
-        <li>Messages as text with escapes or as hex, with <code>{{variables}}</code> from the connection's environment.</li>
-        <li>Wait for reply times the answer: <code>Reply in 59 ms</code> or <code>No reply within 5 s</code>.</li>
-        <li>The log names the control characters or shows the bytes in hex, decoded as UTF-8, Windows-1250, ISO-8859-2 or Latin-1.</li>
-      </ul>
-      <a class="sibling" href="../simple-hl7/">
-        <img src="../simple-hl7/img/icon.svg" alt="" width="40" height="40">
-        <span><b>Testing a whole HL7 gateway?</b> simple-hl7 listens as well as sends, checks every ACK and runs repeatable scenarios.</span>
-      </a>
     </div>
     <figure class="console" data-tcp>
       <div class="frames" role="tablist" aria-label="Framing">
@@ -378,10 +315,10 @@
       </div>
       <div class="con-frame">Frame <code data-tcp-frame>0B … 1C 0D</code></div>
       <div class="log" data-tcp-log>
-        <div class="row tx"><span class="t">09:05:28.305</span><span class="d">TX</span><span class="b">177 B</span><span class="x"><i>&lt;VT&gt;</i>MSH|^~\&amp;|SIMPLE-REST|LAB|ANALYZER|LAB|20261002093000||ORM^O01|MSG00042|P|2.5<i>&lt;CR&gt;</i>PID|1||100234||Kowalska^Anna||19850312|F<i>&lt;CR&gt;</i>ORC|NW|ORD-7781<i>&lt;CR&gt;</i>OBR|1|ORD-7781||CBC^Complete blood count<i>&lt;FS&gt;</i><i>&lt;CR&gt;</i></span></div>
-        <div class="row rx"><span class="t">09:05:28.306</span><span class="d">RX</span><span class="b">99 B</span><span class="x"><i>&lt;VT&gt;</i>MSH|^~\&amp;|ANALYZER|LAB|SIMPLE-REST|LAB|20261002070528||ACK^O01|ACKMSG00042|P|2.5<i>&lt;CR&gt;</i>MSA|AA|MSG00042<i>&lt;FS&gt;</i><i>&lt;CR&gt;</i></span></div>
+        <div class="row tx"><span class="t">09:05:28.305</span><span class="d">TX</span><span class="b">177&nbsp;B</span><span class="x"><i>&lt;VT&gt;</i>MSH|<wbr>^<wbr>~<wbr>\&amp;|<wbr>SIMPLE-REST|<wbr>LAB|<wbr>ANALYZER|<wbr>LAB|<wbr>20261002093000|<wbr>|<wbr>ORM^<wbr>O01|<wbr>MSG00042|<wbr>P|<wbr>2.5<i>&lt;CR&gt;</i>PID|<wbr>1|<wbr>|<wbr>100234|<wbr>|<wbr>Kowalska^<wbr>Anna|<wbr>|<wbr>19850312|<wbr>F<i>&lt;CR&gt;</i>ORC|<wbr>NW|<wbr><span class="nw">ORD-7781</span><i>&lt;CR&gt;</i>OBR|<wbr>1|<wbr><span class="nw">ORD-7781</span>|<wbr>|<wbr>CBC^<wbr>Complete blood count<i>&lt;FS&gt;</i><i>&lt;CR&gt;</i></span></div>
+        <div class="row rx"><span class="t">09:05:28.306</span><span class="d">RX</span><span class="b">99&nbsp;B</span><span class="x"><i>&lt;VT&gt;</i>MSH|<wbr>^<wbr>~<wbr>\&amp;|<wbr>ANALYZER|<wbr>LAB|<wbr>SIMPLE-REST|<wbr>LAB|<wbr>20261002070528|<wbr>|<wbr>ACK^<wbr>O01|<wbr>ACKMSG00042|<wbr>P|<wbr>2.5<i>&lt;CR&gt;</i>MSA|<wbr>AA|<wbr>MSG00042<i>&lt;FS&gt;</i><i>&lt;CR&gt;</i></span></div>
       </div>
-      <div class="con-foot"><span class="wait">✓ Wait for reply</span><b data-tcp-reply>Reply in 1 ms</b></div>
+      <div class="con-foot"><span class="wait">✓ Wait for reply</span><b data-tcp-reply>Reply in 1&nbsp;ms</b></div>
     </figure>
   </div>
 </section>
@@ -394,27 +331,27 @@
     <div class="feats">
       <div class="feat">
         <h3>Requests</h3>
-        <p>GET, POST, PUT, PATCH, DELETE, HEAD and OPTIONS. Params kept in sync with the URL, headers, raw or form bodies, Basic, Bearer or API key auth, timeouts, redirects, TLS verification and a cookie jar.</p>
+        <p>Every method, params, headers, bodies, and Basic, Bearer or API key auth.</p>
       </div>
       <div class="feat">
         <h3>Collections and environments</h3>
-        <p>Saved requests in collections, a history of the last 200, and <code>{{variables}}</code> from the active environment in the URL, params, headers, body and auth.</p>
+        <p>Saved requests, the last 200 in history, <code>{{variables}}</code> everywhere.</p>
       </div>
       <div class="feat">
         <h3>Responses you can read</h3>
-        <p>Status, time, size and protocol, the headers, JSON in colour, raw text, an HTML or image preview, and the body copied or saved to a file.</p>
+        <p>Status, time, size, headers, JSON in colour, HTML and image preview.</p>
       </div>
       <div class="feat">
         <h3>From Postman, to curl</h3>
-        <p>Import a Postman Collection v2.1 or a Postman environment, with folder and collection auth. Export your own as JSON, or copy any request as a <code>curl</code> command.</p>
+        <p>Postman v2.1 import, JSON export, any request as <code>curl</code>.</p>
       </div>
       <div class="feat">
         <h3>One data file</h3>
-        <p>Collections, history, environments and settings live in <code>simple-rest-data.json</code> next to the program. Move the folder and everything comes along.</p>
+        <p>Everything in <code>simple-rest-data.json</code> next to the program.</p>
       </div>
       <div class="feat">
         <h3>From another device</h3>
-        <p>Run it on a Raspberry Pi or a server with <code>-listen 0.0.0.0:8787</code> and use the UI from a laptop, a tablet or a phone. The requests leave from the machine with the program.</p>
+        <p>Run it on a Pi or a server and use it from a phone or a laptop.</p>
       </div>
     </div>
   </div>
@@ -429,43 +366,37 @@
       <li>
         <a class="shot" href="img/promo.png" data-width="1600" data-height="1000">
           <img src="img/tiles/promo.webp" width="960" height="600" alt="A GitHub request with its JSON answer filling the window" loading="lazy" decoding="async">
-          <strong>Response</strong>
-          <span>Status, time, size and the JSON in colour.</span>
+          <span>Response</span>
         </a>
       </li>
       <li>
         <a class="shot" href="img/request.png" data-width="1600" data-height="482">
           <img src="img/tiles/request.webp" width="960" height="600" alt="The request editor with a JSON body and variables in the address" loading="lazy" decoding="async">
-          <strong>Request</strong>
-          <span>Collections on the left, the request you edit on the right.</span>
+          <span>Request</span>
         </a>
       </li>
       <li>
         <a class="shot" href="img/schedules.png" data-width="908" data-height="745">
           <img src="img/tiles/schedules.webp" width="960" height="600" alt="The Schedules window with a token refresh that is on, its last run and the values it set" loading="lazy" decoding="async">
-          <strong>Schedules</strong>
-          <span>A login every few minutes keeps the token fresh.</span>
+          <span>Schedules</span>
         </a>
       </li>
       <li>
         <a class="shot" href="img/environments.png" data-width="808" data-height="462">
           <img src="img/tiles/environments.webp" width="960" height="600" alt="A window with the variables of the github environment" loading="lazy" decoding="async">
-          <strong>Environments</strong>
-          <span>Variables per environment.</span>
+          <span>Environments</span>
         </a>
       </li>
       <li>
         <a class="shot" href="img/tcp.png" data-width="1600" data-height="1000">
           <img src="img/tiles/tcp.webp" width="960" height="600" alt="The TCP console connected to a lab analyser: an HL7 order sent over MLLP and the ACK that came back" loading="lazy" decoding="async">
-          <strong>TCP console</strong>
-          <span>An HL7 order over MLLP and the ACK it got back.</span>
+          <span>TCP console</span>
         </a>
       </li>
       <li>
         <a class="shot" href="img/update.png" data-width="530" data-height="242">
           <img src="img/tiles/update.webp" width="960" height="600" alt="The update card in settings, offering a newer release" loading="lazy" decoding="async">
-          <strong>Update</strong>
-          <span>A newer release, found and installed by the app.</span>
+          <span>Update</span>
         </a>
       </li>
     </ul>
@@ -490,22 +421,45 @@
     <div class="secs">
       <div class="sec">
         <h3>127.0.0.1 by default</h3>
-        <p>The program listens on this computer only and refuses requests with a foreign Host or Origin header, so other websites in your browser cannot use it.</p>
+        <p>Listens on this computer only and refuses other websites.</p>
       </div>
       <div class="sec warn">
         <h3>No password</h3>
-        <p>Started with <code>-listen 0.0.0.0:8787</code> it is open to your whole network, variables and tokens included. Do that only on a network you trust.</p>
+        <p>With <code>-listen 0.0.0.0:8787</code> the whole network can use it.</p>
       </div>
       <div class="sec">
         <h3>Nothing leaves on its own</h3>
-        <p>No telemetry, no account. The program connects by itself only for the update check and the schedules you turn on, and both start off.</p>
+        <p>No telemetry, no account. Update check and schedules start off.</p>
       </div>
       <div class="sec">
         <h3>Updates you can verify</h3>
-        <p>The updater checks the size and the SHA-256 of a new release against the published list before it swaps the file.</p>
+        <p>The updater checks the size and <span class="nw">SHA-256</span> before it swaps the file.</p>
       </div>
     </div>
-    <p class="foot">More in the <a href="https://github.com/Mysttic/simple-rest/blob/master/docs/security.md">security notes</a>.</p>
+  </div>
+</section>
+
+<section class="section alt" id="download">
+  <div class="wrap">
+    <div class="head dl-head">
+      <h2>Download, run, and the browser opens</h2>
+      <p class="ver" id="dl-version">Version <b id="release-version">…</b><span id="release-date"></span></p>
+    </div>
+    <ol class="steps">
+      <li><b>Download one file</b><span>for your system.</span></li>
+      <li><b>Run it</b><span>in a folder of its own.</span></li>
+      <li><b>The browser opens</b><span>at <code>http://127.0.0.1:8787</code>.</span></li>
+    </ol>
+    <div class="get">
+      <div class="get-files" id="dl-files">
+        <a class="btn btn-primary" id="download-win" href="https://github.com/Mysttic/simple-rest/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg> Windows <span class="size" id="size-win"></span></a>
+        <a class="btn btn-primary" id="download-linux" href="https://github.com/Mysttic/simple-rest/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg> Linux <span class="size" id="size-linux"></span></a>
+        <a class="btn btn-primary" id="download-rpi" href="https://github.com/Mysttic/simple-rest/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg> Raspberry Pi <span class="size" id="size-rpi"></span></a>
+        <a class="sums" id="download-sums" href="https://github.com/Mysttic/simple-rest/releases/latest"><span class="nw">SHA-256</span> checksums<span id="size-sums" hidden></span></a>
+      </div>
+      <a class="btn btn-primary" id="download-github" href="https://github.com/Mysttic/simple-rest/releases/latest" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg> Download from GitHub</a>
+    </div>
+    <p class="after">Windows 10 and 11, Linux x64, a Raspberry Pi 3, 4 or 5 with a 64-bit system. The files are not signed, so SmartScreen asks once. Running 1.3.0 or older? Replace the file by hand once; from 1.4.0 on it updates itself.</p>
   </div>
 </section>
 
@@ -526,12 +480,6 @@
           <li><a href="https://github.com/Mysttic/simple-rest/blob/master/CHANGELOG.md">Changelog</a></li>
           <li><a href="https://github.com/Mysttic/simple-rest/blob/master/docs/usage.md">Documentation</a></li>
           <li><a href="https://github.com/Mysttic/simple-rest/issues/new">Report a bug</a></li>
-        </ul>
-      </nav>
-      <nav aria-labelledby="foot-sibling">
-        <h2 id="foot-sibling">Next to it</h2>
-        <ul>
-          <li><a href="../simple-hl7/">simple-hl7, an HL7 gateway tester that is one file</a></li>
         </ul>
       </nav>
     </div>
@@ -557,7 +505,9 @@ initDownloads({
     { id: 'linux', match: /-linux-amd64$/ },
     { id: 'rpi', match: /-linux-arm64$/ },
     { id: 'sums', match: /-checksums\.txt$/ }
-  ]
+  ],
+  sizes: 'short',
+  single: { link: 'download-github', hide: ['dl-files', 'dl-version'] }
 });
 </script>
 <script src="../assets/visits.js" defer></script>

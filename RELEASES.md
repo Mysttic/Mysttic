@@ -477,6 +477,25 @@ initDownloads({
 </script>
 ```
 
+When the API cannot be read, every button turns into a link to the releases
+page. A page that would rather show one way to download than a row of
+identical links passes `single`: the id of one link, hidden until then, and
+the ids of the elements it replaces. `sizes: 'short'` writes the size alone
+next to each button, without the file name. The simple-rest and simple-hl7
+pages use both:
+
+```html
+<script>
+initDownloads({
+  repo: 'Mysttic/simple-hl7',
+  tagPrefix: 'v',
+  files: [ /* win, linux, sums */ ],
+  sizes: 'short',
+  single: { link: 'download-github', hide: ['dl-files', 'dl-version'] }
+});
+</script>
+```
+
 A new project also joins as a card in `index.html` at the root; the shape to
 copy sits there as a comment. And it joins [the apps in the profile
 readme](#the-apps-in-the-profile-readme).
@@ -724,30 +743,38 @@ screenshots, the icon and the link previews from the extension repository's
 
 The simple-rest and simple-hl7 pages do not use `assets/style.css` either.
 The two programs are siblings, one file each that serves a page in the
-browser, so their pages link to each other, but they are written for
-different readers and look nothing alike. simple-rest's, in
+browser, but they are written for different readers and look nothing alike;
+like every other page, each one links back to the hub in its footer and to
+nothing else here. simple-rest's, in
 `simple-rest/page.css` and `page.js`, is for developers: the app's own dark,
 Cascadia Mono (SIL OFL 1.1, `simple-rest/fonts/`) for headings and code, and
 under the headline a working copy of the app's window, with collections, two
 environments, Send, the route a request takes through the program, cURL and
-history, all on sample answers, nothing sent. Below it the downloads, why
-CORS never gets in the way, a schedule's token line running thirty times
-faster than the clock, and the TCP console with its five framings. It is dark
-only, like the app. simple-hl7's, in `simple-hl7/page.css` and `page.js`, is
+history, all on sample answers, nothing sent. Between the headline and the
+window the three things people ask first: no account, the interface in the
+browser, one file to run. Below it why CORS never gets in the way, a
+schedule's token line running thirty times faster than the clock, the TCP
+console with its five framings, the screens with their titles alone and the
+downloads at the end. It is dark only, like the app. simple-hl7's, in `simple-hl7/page.css` and `page.js`, is
 for the people who connect hospital systems and accept integration gateways:
 a test record on white paper in IBM Plex Sans and Mono (SIL OFL 1.1,
 `simple-hl7/fonts/`), dark at night in the app's monitor colours, following
-the system or the choice made elsewhere on the site. Under the headline one
-ADT^A01 and its ACK, byte by byte with the control bytes boxed, the 46.8 ms
-split on a ruler and the verdict stamped; then the program on both sides of a
-gateway, a fault picker whose messages are the program's own warnings word
-for word, scenario 08's response times as a chart with a table under it, the
-nine scenarios as a test protocol, the CSV export and the Simple and Full
-views. Every sample uses patient data that belongs to nobody. The Polish
+the system or the choice made elsewhere on the site. Under the headline the
+same three facts and the program's screen drawn in markup, with its own view
+switch: Simple, Standard and Full hide what `public/js/view.js` in the
+program hides, and the parts of the screen turn on and off one by one, as in
+Custom (the screenshot of the Full view stands in without JavaScript). Then
+one ADT^A01 and its ACK, byte by byte with the control bytes boxed, the
+46.8 ms split on a ruler and the verdict stamped; the program on both sides
+of a gateway, a fault picker whose messages are the program's own warnings
+word for word, scenario 08's response times as a chart with a table under
+it, the nine scenarios as a test protocol, the CSV export, the screens and
+the downloads. Every sample uses patient data that belongs to nobody. The Polish
 versions live under `pl/simple-rest/` and `pl/simple-hl7/` and load
 everything from the English directories; the words the scripts write come
 from a JSON block in each page. simple-hl7's Polish page uses the scenario
-names and warnings the Polish interface shows. `scripts/make_simple_pages.py`
+names and warnings the Polish interface shows, and its text keeps a
+one-letter word on the line of the word after it. `scripts/make_simple_pages.py`
 copies the screenshots from both repositories, cuts the gallery tiles and
 draws the link previews with the pages' own fonts; `simple-rest/img/tcp.png`
 is kept from 1.2.0, because the 1.4.0 screenshot has its top bar drawn twice.
