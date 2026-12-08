@@ -84,8 +84,8 @@ a { color: var(--info); text-underline-offset: .18em; }
 a:hover { color: #8cc4ff; }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 code { font-family: var(--mono); font-size: .9em; white-space: nowrap; }
-h1, h2, h3 { margin: 0; font-family: var(--mono); font-weight: 700; text-wrap: balance; }
-p { margin: 0; text-wrap: pretty; }
+h1, h2, h3 { margin: 0; font-family: var(--mono); font-weight: 700; }
+p { margin: 0; }
 .nw { white-space: nowrap; }
 button { font: inherit; color: inherit; }
 
@@ -184,7 +184,7 @@ button { font: inherit; color: inherit; }
   gap: 1.5rem 3rem;
   margin-top: clamp(1.25rem, 2.5vw, 2rem);
 }
-.lead { max-width: 44rem; color: #c5c8cf; font-size: clamp(1.08rem, 1.5vw, 1.25rem); }
+.lead { flex: 1 1 28rem; color: #c5c8cf; font-size: clamp(1.08rem, 1.5vw, 1.25rem); }
 .cta { display: flex; flex-wrap: wrap; gap: .75rem; }
 .facts {
   display: grid;
@@ -367,7 +367,7 @@ button { font: inherit; color: inherit; }
 .send:disabled { opacity: .7; cursor: progress; }
 .req-tabs, .resp-tabs [role="tablist"] { display: flex; gap: .25rem; }
 .req-tabs { padding: .2rem .9rem 0; overflow-x: auto; border-bottom: 1px solid var(--line); }
-.req-tabs button { white-space: nowrap; }
+.req-tabs button, .resp-tabs button { white-space: nowrap; }
 .req-tabs button, .resp-tabs button {
   padding: .5rem .7rem;
   border: 0;
@@ -474,8 +474,9 @@ button { font: inherit; color: inherit; }
 /* Sections. */
 .section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
 .section.alt { background: var(--band); border-block: 1px solid #222327; }
-.head { max-width: 46rem; margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem); }
+.head { margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem); }
 .head h2 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); line-height: 1.08; letter-spacing: -.025em; }
+.split .head h2 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); }
 .head p { margin-top: .9rem; color: #c5c8cf; font-size: 1.08rem; }
 .dl-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .75rem 3rem; max-width: none; }
 
@@ -495,7 +496,7 @@ button { font: inherit; color: inherit; }
 .get .size { color: rgba(255, 255, 255, .75); font: 400 .8rem/1 var(--mono); }
 .get .size:empty { display: none; }
 .sums { color: var(--fg-2); font-size: .92rem; }
-.after { max-width: 62rem; margin-top: 1.5rem; color: var(--fg-2); font-size: .93rem; }
+.after { margin-top: 1.5rem; color: var(--fg-2); font-size: .93rem; }
 
 /* No CORS: three stops, the middle one is the program. */
 .path {
@@ -533,7 +534,7 @@ button { font: inherit; color: inherit; }
 }
 .path .is-prog { border-color: var(--acc); box-shadow: 0 0 0 4px rgba(79, 140, 255, .12); }
 .tag { display: block; font: 700 1.2rem/1.2 var(--mono); }
-.path code { display: block; margin-top: .35rem; color: var(--acc); font-size: .82rem; }
+.path code { display: block; margin-top: .35rem; color: var(--acc); font-size: .82rem; white-space: normal; }
 .path p { margin-top: .9rem; color: #c5c8cf; font-size: .95rem; }
 
 /* Two columns: the text, the figure. */
@@ -703,7 +704,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 /* Footer. */
 .site-footer { padding: 3rem 0 2rem; border-top: 1px solid var(--line); background: var(--band); }
 .foot-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2rem; }
-.foot-grid p { margin-top: .75rem; color: var(--fg-2); font-size: .92rem; max-width: 26rem; }
+.foot-grid p { margin-top: .75rem; color: var(--fg-2); font-size: .92rem; }
 .foot-grid h2 { margin-bottom: .6rem; color: var(--fg-2); font: 600 .8rem/1 var(--sans); }
 .foot-grid ul { margin: 0; padding: 0; list-style: none; }
 .foot-grid li + li { margin-top: .35rem; }
@@ -753,6 +754,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   .url { flex-basis: calc(100% - 5.7rem); }
   .send, .curl { flex: 1; min-height: 2.5rem; }
   .route { font-size: .68rem; gap: .3rem; }
+  .resp-tabs .sub { display: none; }
   .row { grid-template-columns: 5.6rem 1.6rem minmax(0, 1fr); }
   .row .b { display: none; }
   .sched dl { grid-template-columns: minmax(0, 1fr); gap: .1rem; }

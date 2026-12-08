@@ -247,7 +247,7 @@
 <section class="section" id="frame">
   <div class="wrap">
     <div class="head">
-      <h2>The frame, byte by byte</h2>
+      <h2>The frame, byte by&nbsp;byte</h2>
       <p>Pick a fault and see what the program says.</p>
     </div>
     <div class="faults" data-faults>
@@ -283,7 +283,7 @@
 <section class="section alt" id="timing">
   <div class="wrap split">
     <div class="head">
-      <h2>Response times you can quote</h2>
+      <h2>Response times you can&nbsp;quote</h2>
       <p>Every ACK timed on a monotonic clock. A series gives the minimum, average, maximum and p95.</p>
     </div>
     <figure class="chart" data-chart>
@@ -314,7 +314,7 @@
         <tr><th scope="col">No.</th><th scope="col">Scenario</th><th scope="col">What it checks</th><th scope="col">Result</th></tr>
       </thead>
       <tbody>
-        <tr><td>01</td><td>Does the gateway answer</td><td>Any ACK within 3&nbsp;s, a correct frame, <span class="nw">MSA-2</span> = <span class="nw">MSH-10.</span></td><td><span class="res">OK · 46.9&nbsp;ms</span></td></tr>
+        <tr><td>01</td><td>Does the gateway answer</td><td>Any ACK within 3&nbsp;s, a correct frame, <span class="nw">MSA-2 = MSH-10.</span></td><td><span class="res">OK · 46.9&nbsp;ms</span></td></tr>
         <tr><td>02</td><td>Patient admission (ADT^A01)</td><td>AA within 1&nbsp;s with a matching control ID.</td><td><span class="res">OK · AA&nbsp;47.2&nbsp;ms</span></td></tr>
         <tr><td>03</td><td>One patient's stay (A01, A08, A03)</td><td>Three messages in order, each AA within 1&nbsp;s.</td><td><span class="res">OK · 3/3 in 148&nbsp;ms</span></td></tr>
         <tr><td>04</td><td>Polish characters (<span class="nw">ISO-8859-2</span>)</td><td>Encoded the way <span class="nw">MSH-18</span> declares.</td><td><span class="res">OK · AA&nbsp;59.5&nbsp;ms</span></td></tr>
@@ -331,7 +331,7 @@
 <section class="section alt" id="report">
   <div class="wrap split rev">
     <div class="head">
-      <h2>A CSV for the acceptance report</h2>
+      <h2>A CSV for the acceptance&nbsp;report</h2>
       <p>Opens in Excel in columns with a double click. Every event also goes to <code>logs/events.ndjson</code>.</p>
     </div>
     <figure class="sheetx" aria-label="The start of a CSV export opened as a table">
@@ -382,7 +382,7 @@
 <section class="section alt" id="security">
   <div class="wrap">
     <div class="head">
-      <h2>Patient data stays on the server</h2>
+      <h2>Patient data stays on the&nbsp;server</h2>
     </div>
     <div class="secs">
       <div class="sec">
@@ -394,11 +394,11 @@
         <p>No password: limit the port, or use <code>--listen 127.0.0.1:7575</code> and SSH.</p>
       </div>
       <div class="sec">
-        <h3>Examples that belong to nobody</h3>
+        <h3>Examples that belong to&nbsp;nobody</h3>
         <p>PESEL numbers in the samples fail their checksum.</p>
       </div>
       <div class="sec">
-        <h3>Files you can verify</h3>
+        <h3>Files you can&nbsp;verify</h3>
         <p><span class="nw">SHA-256</span> of every file in each release.</p>
       </div>
     </div>
