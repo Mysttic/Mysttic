@@ -3,247 +3,483 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>simple-hl7, an HL7 gateway tester in one file</title>
-<meta name="description" content="Test HL7 v2 gateways over MLLP: receive and send, check the frame byte by byte, see every event with millisecond timestamps and the gateway's response times. One file, no installation.">
+<title>simple-hl7: test an HL7 gateway to the byte and the millisecond</title>
+<meta name="description" content="An HL7 v2 gateway tester that is one file. Send and receive over MLLP on the hospital's own server, check every frame byte by byte and time every ACK, with nine ready scenarios and a CSV for the report.">
+<link rel="canonical" href="https://programistticsolutions.com/simple-hl7/">
+<link rel="alternate" hreflang="en" href="https://programistticsolutions.com/simple-hl7/">
+<link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/simple-hl7/">
+<link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/simple-hl7/">
+<script src="../assets/lang.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProgramistticSolutions">
+<meta property="og:title" content="simple-hl7: every HL7 message, to the byte and the millisecond">
+<meta property="og:description" content="Test an integration gateway on the hospital's own server: MLLP both ways, every frame checked, every ACK timed, nine ready scenarios. One file, nothing to install.">
+<meta property="og:url" content="https://programistticsolutions.com/simple-hl7/">
+<meta property="og:image" content="https://programistticsolutions.com/simple-hl7/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="simple-hl7: an MLLP frame byte by byte and the ACK that came back in 46.8 ms">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css">
 <script src="../assets/theme.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://programistticsolutions.com/simple-hl7/#app",
+  "name": "simple-hl7",
+  "url": "https://programistticsolutions.com/simple-hl7/",
+  "description": "An HL7 v2 gateway tester that is one file: MLLP server and client, frame checks byte by byte, ACK response times, ready scenarios and CSV export.",
+  "image": "https://programistticsolutions.com/simple-hl7/img/promo.png",
+  "screenshot": [
+    "https://programistticsolutions.com/simple-hl7/img/promo.png",
+    "https://programistticsolutions.com/simple-hl7/img/full.png",
+    "https://programistticsolutions.com/simple-hl7/img/series.png"
+  ],
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows 10, Windows 11, Windows Server, Linux x64",
+  "inLanguage": ["en", "pl"],
+  "downloadUrl": "https://github.com/Mysttic/simple-hl7/releases/latest",
+  "license": "https://opensource.org/licenses/MIT",
+  "sameAs": ["https://github.com/Mysttic/simple-hl7"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ProgramistticSolutions",
+    "url": "https://programistticsolutions.com/"
+  }
+}
+</script>
+<script type="application/json" id="page-text">
+{
+  "faults": {
+    "ok": { "msg": "No warnings: prefix 0B, segments separated by CR, CR before the suffix, suffix 1C 0D." },
+    "suffix": { "msg": "Suffix mismatch: expected 1C0D, got 0D0A" },
+    "lf": { "msg": "Segments separated by LF instead of CR" },
+    "nocr": { "msg": "Missing trailing CR before suffix" },
+    "enc": { "msg": "MSH-18 declares UNICODE UTF-8 but payload contains 9 invalid UTF-8 bytes (looks like a single-byte encoding such as cp1250 or iso88592)" }
+  },
+  "said": "The program says",
+  "ack": "ACK",
+  "ms": "ms",
+  "message": "Message",
+  "running": "running…",
+  "pidBytes": "PID-5 as it arrived, byte by byte",
+  "min": "min", "avg": "average", "max": "max", "p95": "p95"
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 
-<header class="top">
-  <div class="wrap">
-    <img src="img/icon.svg" alt="" loading="lazy" decoding="async">
-    <b>simple-hl7</b>
-    <nav>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <img src="img/icon.svg" alt="" width="28" height="28">
+      <span>simple-hl7</span>
+    </a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#record">Record</a>
+      <a href="#frame">Frame</a>
+      <a href="#timing">Response times</a>
+      <a href="#scenarios">Scenarios</a>
+      <a href="#screens">Screens</a>
       <a href="#download">Download</a>
-      <a href="#features">Features</a>
-      <a href="#security">Security</a>
-      <a href="../">Other projects</a>
-      <button class="theme" type="button" data-theme-toggle hidden></button>
     </nav>
+    <div class="langs">
+      <a href="./" hreflang="en" lang="en" data-lang="en" aria-current="true" aria-label="English">EN</a>
+      <a href="../pl/simple-hl7/" hreflang="pl" lang="pl" data-lang="pl" aria-label="Polski">PL</a>
+    </div>
   </div>
 </header>
 
-<div class="hero wrap">
-  <h1>An HL7 gateway tester<br>that is one file</h1>
-  <p class="lead">
-    Receive and send HL7 v2 over MLLP, check every frame byte by byte and see
-    each connection, message and ACK with millisecond timestamps. Made for
-    testing integration gateways at a hospital, on the hospital's own server.
-  </p>
-  <p class="claim">Copy one file to the server, run it, open the browser. That is the whole setup.</p>
-  <img class="banner" src="img/promo.png" alt="simple-hl7 with the listener panels on the left, the live timeline in the middle and a colour-coded ADT^A01 message in the inspector">
-</div>
+<main id="main">
 
-<div class="downloads wrap" id="download">
-  <h2>Download</h2>
-  <p class="release">
-    Latest release: <span class="badge" id="release-version">checking…</span>
-    <span id="release-date"></span>
-  </p>
-
-  <div class="tiles">
-    <div class="tile">
-      <h3>Windows</h3>
-      <p class="what">
-        One <code>.exe</code> for Windows 10, 11 and Windows Server, no installer
-        and no runtime to install. Put it in a folder of its own: it keeps its
-        configuration, scenarios and logs next to itself.
-      </p>
-      <a class="button" id="download-win" href="#" aria-disabled="true">Download for Windows x64</a>
-      <span class="size" id="size-win"></span>
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">An HL7 v2 gateway tester for hospital integration</p>
+    <h1>Every HL7 message,<br> to the byte and the millisecond</h1>
+    <div class="hero-row">
+      <p class="lead">Send and receive HL7 v2 over MLLP on the hospital's own server. Every frame checked, every ACK timed.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          Download
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/Mysttic/simple-hl7">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          Source on GitHub
+        </a>
+      </div>
     </div>
-
-    <div class="tile">
-      <h3>Linux</h3>
-      <p class="what">
-        One binary for x64 distributions with glibc 2.28 or newer: RHEL, Rocky
-        and Alma 8+, Ubuntu 20.04+, Debian 10+. <code>chmod +x</code>, run, done.
-      </p>
-      <a class="button" id="download-linux" href="#" aria-disabled="true">Download for Linux x64</a>
-      <span class="size" id="size-linux"></span>
-    </div>
-
-    <div class="tile">
-      <h3>Checksums</h3>
-      <p class="what">
-        SHA-256 of the two files above, to check a copy that travelled to a
-        server through several hands.
-      </p>
-      <a class="button" id="download-sums" href="#" aria-disabled="true">Download checksums</a>
-      <span class="size" id="size-sums"></span>
-    </div>
+    <ul class="facts">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 11.2-5.6M16 16l5 5m0-5-5 5"/></svg>
+        <b>No account, no sign-in</b>
+        <span>Nothing to register, nothing sent anywhere.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></svg>
+        <b>Interface in the browser</b>
+        <span>Open <code>http://server:7575</code> from any computer.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M10 12.5l4 2.5-4 2.5z"/></svg>
+        <b>One file to run</b>
+        <span>Windows or Linux. No installer, no runtime, no Docker.</span>
+      </li>
+    </ul>
   </div>
 
-  <p class="note">
-    The files are not signed with a certificate, so Windows SmartScreen shows
-    “Windows protected your PC”. Choose “More info”, then “Run anyway”. Each file
-    is about 85 MB because it carries its own Node.js runtime. The interface is
-    in Polish.
-  </p>
-</div>
+  <figure class="demo" data-demo aria-label="The simple-hl7 interface and its view switch">
+    <div class="views" data-views hidden>
+      <div class="vseg" role="group" aria-label="View">
+        <button type="button" data-preset="simple" aria-pressed="false">Simple</button>
+        <button type="button" data-preset="standard" aria-pressed="false">Standard</button>
+        <button type="button" data-preset="full" aria-pressed="true">Full</button>
+        <button type="button" data-preset="custom" aria-pressed="false">Custom</button>
+      </div>
+      <p class="vnote">Pick a view or switch parts on and off. The interface is in Polish.</p>
+      <div class="vparts" role="group" aria-label="Parts of the screen">
+        <div class="vg"><span>Top bar</span><button type="button" data-keys="top.clock top.counter top.pause" aria-pressed="true">Clock</button><button type="button" data-keys="top.filters top.export" aria-pressed="true">Filters, export</button></div>
+        <div class="vg"><span>Server</span><button type="button" data-keys="listeners" aria-pressed="true">Panel</button><button type="button" data-keys="listeners.framing listeners.ack listeners.stats" data-under="listeners" aria-pressed="true">Details</button></div>
+        <div class="vg"><span>Client</span><button type="button" data-keys="sender" aria-pressed="true">Panel</button><button type="button" data-keys="sender.framing sender.timeouts" data-under="sender" aria-pressed="true">Frame, timeouts</button><button type="button" data-keys="sender.ackFraming sender.series sender.options sender.preview sender.status sender.details" data-under="sender" aria-pressed="true">Series, options</button></div>
+        <div class="vg"><span>Scenarios</span><button type="button" data-keys="scenarios" aria-pressed="true">Panel</button></div>
+        <div class="vg"><span>Timeline</span><button type="button" data-keys="timeline.endpoint" aria-pressed="true">Endpoint</button><button type="button" data-keys="timeline.delta timeline.bytes timeline.conn" aria-pressed="true">Δ, bytes, connections</button></div>
+        <div class="vg"><span>Inspector</span><button type="button" data-keys="inspector" aria-pressed="true">Panel</button><button type="button" data-keys="inspector.framing inspector.hex" data-under="inspector" aria-pressed="true">Frame, Hex</button><button type="button" data-keys="inspector.details inspector.tools" data-under="inspector" aria-pressed="true">Details, tools</button></div>
+      </div>
+    </div>
+    <img src="img/full.png" width="1920" height="1080" alt="simple-hl7 in its Full view: the server and client panels on the left, the timeline in the middle and the inspector with frame checks on the right">
+  </figure>
+</section>
 
-<section class="band">
+<section class="section" id="record">
   <div class="wrap">
-    <h2 id="features">What it does</h2>
-    <p class="intro">
-      Everything a gateway acceptance test needs, in a browser tab served by
-      the program running next to the gateway.
-    </p>
+    <div class="head">
+      <h2>One message and its ACK, as recorded</h2>
+    </div>
+  </div>
+  <figure class="record" data-record aria-label="One message and its ACK, recorded by simple-hl7">
+    <div class="rec-head">
+      <span><b>ADT^A01</b> to the gateway <code>10.20.0.15:2575</code></span>
+      <span class="rec-time">2026-11-05&nbsp;17:04:05.410</span>
+      <span class="stamp">AA · 46.8&nbsp;ms</span>
+    </div>
+    <div class="lane">
+      <span class="lane-name">Sent<small>847&nbsp;B</small></span>
+      <div class="bytes">
+        <span class="c" title="Start block">0B</span>
+        <span class="g"><b>MSH</b>|<wbr>^<wbr>~<wbr>\&amp;|<wbr>HIS|<wbr>SZPITAL_LODZ|<wbr>BRAMKA|<wbr>LAB_CENTRALNE|<wbr>20261105170405|<wbr>|<wbr>ADT^<wbr>A01^<wbr>ADT_A01|<wbr><mark>20261105170405398001</mark>|<wbr>P|<wbr>2.5|<wbr>|<wbr>|<wbr>AL|<wbr>NE|<wbr>PL|<wbr>UNICODE <span class="nw">UTF-8</span></span>
+        <span class="c" title="Segment separator">0D</span>
+        <span class="g"><b>EVN</b>|<wbr>A01|<wbr>20261105170405|<wbr>|<wbr>|<wbr>|<wbr>20261105170405</span>
+        <span class="c" title="Segment separator">0D</span>
+        <span class="g"><b>PID</b>|<wbr>1|<wbr>|<wbr>85010212345^<wbr>^<wbr>^<wbr>SZPITAL_LODZ^<wbr>PI|<wbr>|<wbr>Zażółć^<wbr>Gęślą^<wbr>Jaźń|<wbr>|<wbr>19850102|<wbr>M</span>
+        <span class="c" title="Segment separator">0D</span>
+        <span class="g"><b>PV1</b>|<wbr>1|<wbr>I|<wbr>ODDZ_WEWN^<wbr>SALA_3^<wbr>LOZKO_2^<wbr>SZPITAL_LODZ</span>
+        <span class="c" title="Segment separator">0D</span>
+        <span class="c end" title="End block">1C</span><span class="c end" title="End block">0D</span>
+      </div>
+    </div>
+    <div class="ruler" aria-label="Where the 46.8 ms went">
+      <div class="ruler-bar">
+        <span class="r-connect" style="--w:.6%"></span>
+        <span class="r-send" style="--w:1.2%"></span>
+        <span class="r-first" style="--w:96.8%"><em data-ms>46.8&nbsp;ms</em></span>
+        <span class="r-rest" style="--w:1.4%"></span>
+      </div>
+      <ul class="ruler-key">
+        <li><i class="r-connect"></i>Connect 0.00&nbsp;ms</li>
+        <li><i class="r-send"></i>Send 0.14&nbsp;ms</li>
+        <li><i class="r-first"></i>First byte 46.6&nbsp;ms</li>
+        <li><i class="r-rest"></i>Rest of the ACK 0.04&nbsp;ms</li>
+      </ul>
+    </div>
+    <div class="lane">
+      <span class="lane-name">ACK<small>131&nbsp;B</small></span>
+      <div class="bytes">
+        <span class="c" title="Start block">0B</span>
+        <span class="g"><b>MSH</b>|<wbr>^<wbr>~<wbr>\&amp;|<wbr>BRAMKA|<wbr>LAB_CENTRALNE|<wbr>HIS|<wbr>SZPITAL_LODZ|<wbr>20261105170405|<wbr>|<wbr>ACK^<wbr>A01^<wbr>ACK|<wbr>ACK398001|<wbr>P|<wbr>2.5</span>
+        <span class="c" title="Segment separator">0D</span>
+        <span class="g"><b>MSA</b>|<wbr><span class="aa">AA</span>|<wbr><mark>20261105170405398001</mark></span>
+        <span class="c" title="Segment separator">0D</span>
+        <span class="c end" title="End block">1C</span><span class="c end" title="End block">0D</span>
+      </div>
+    </div>
+    <ul class="checks">
+      <li>Prefix 0B</li>
+      <li>Segments separated by CR</li>
+      <li>CR before the suffix</li>
+      <li>Suffix 1C&nbsp;0D</li>
+      <li>MSA-1 is AA</li>
+      <li>MSA-2 matches MSH-10</li>
+      <li>ACK within 1000&nbsp;ms</li>
+    </ul>
+  </figure>
+</section>
 
-    <div class="features">
-      <div class="feature">
-        <h3>Server and client at once</h3>
-        <p>
-          Listeners wait for the gateway on as many ports as you need and answer
-          with AA, AE, AR, no ACK at all or an ACK from your own template, with
-          an optional delay. The client connects to the gateway and sends.
-        </p>
+<section class="section alt" id="where">
+  <div class="wrap">
+    <div class="head">
+      <h2>Either end of the gateway</h2>
+      <p>Send like the HIS, receive like the laboratory, or both at once.</p>
+    </div>
+    <div class="loop" aria-label="simple-hl7 on both sides of an integration gateway">
+      <div class="end me"><b>simple-hl7</b><span>client</span></div>
+      <div class="hop"><code>ORM^O01</code><i></i></div>
+      <div class="mid"><b>Integration gateway</b><span>10.20.0.15:2575</span></div>
+      <div class="hop"><code>ORM^O01</code><i></i></div>
+      <div class="end"><b>Laboratory system</b><span>LIS</span></div>
+      <div class="end me back"><b>simple-hl7</b><span>listener :2575</span></div>
+      <div class="hop back"><code>ORU^R01</code><i></i></div>
+      <div class="mid back"><b>Integration gateway</b><span>result back</span></div>
+      <div class="hop back"><code>ORU^R01</code><i></i></div>
+      <div class="end back"><b>Laboratory system</b><span>result</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="frame">
+  <div class="wrap">
+    <div class="head">
+      <h2>The frame, byte by&nbsp;byte</h2>
+      <p>Pick a fault and see what the program says.</p>
+    </div>
+    <div class="faults" data-faults>
+      <div class="fault-tabs" role="tablist" aria-label="Faults">
+        <button type="button" role="tab" data-fault="ok" aria-selected="true">Correct frame</button>
+        <button type="button" role="tab" data-fault="suffix" aria-selected="false">Wrong suffix</button>
+        <button type="button" role="tab" data-fault="lf" aria-selected="false">LF between segments</button>
+        <button type="button" role="tab" data-fault="nocr" aria-selected="false">No CR before the suffix</button>
+        <button type="button" role="tab" data-fault="enc" aria-selected="false">Wrong encoding</button>
       </div>
-      <div class="feature">
-        <h3>The frame, checked byte by byte</h3>
-        <p>
-          Prefix and suffix against what you expect, CR or LF between segments,
-          the CR before the suffix, stray control bytes. A wrong suffix shows up
-          after three seconds of silence, without waiting for a disconnect.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>Every millisecond on the timeline</h3>
-        <p>
-          Connections, messages and ACKs with millisecond timestamps, and the
-          gateway's response time split into connect, send, first byte and ACK,
-          measured on a monotonic clock. Series of messages give min, average,
-          max and p95.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>Messages you can read</h3>
-        <p>
-          Colour-coded segments with field names on hover, a tree with HL7 2.5
-          field names, a hex view with the frame bytes marked, and a check of
-          the encoding against MSH-18: UTF-8, CP1250, ISO-8859-2 and more.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>Scenarios you can repeat</h3>
-        <p>
-          YAML files with send, receive and wait steps and checks on the ACK,
-          fields, frame and timing. Nine ready ones, from “does the gateway
-          answer at all” to an order sent out and its result coming back.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>Proof for the report</h3>
-        <p>
-          Export the timeline as CSV for a table of response times, or as NDJSON
-          with every byte. The full history also goes to a log file next to the
-          program.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>One file, no installation</h3>
-        <p>
-          No Docker, no Node.js, no installer. On first start the program writes
-          its configuration, scenarios and example messages next to itself.
-          Run it from a console or as a service.
-        </p>
-      </div>
-      <div class="feature">
-        <h3>A manual for every screen</h3>
-        <p>
-          Every panel, form and dialog has its own page in the manual, with a
-          screenshot and every field explained.
-        </p>
+      <div class="sheet">
+        <div class="bytes big" data-fault-bytes>
+          <span class="c">0B</span>
+          <span class="g"><b>MSH</b>|<wbr>^<wbr>~<wbr>\&amp;|<wbr>HIS|<wbr>SZPITAL_LODZ|<wbr>…|<wbr>UNICODE <span class="nw">UTF-8</span></span>
+          <span class="c">0D</span>
+          <span class="g"><b>EVN</b>|<wbr>A01|<wbr>…</span>
+          <span class="c">0D</span>
+          <span class="g"><b>PID</b>|<wbr>1|<wbr>|<wbr>…|<wbr>|<wbr>Zażółć^<wbr>Gęślą^<wbr>Jaźń|<wbr>|<wbr>…</span>
+          <span class="c">0D</span>
+          <span class="g"><b>PV1</b>|<wbr>1|<wbr>I|<wbr>…</span>
+          <span class="c">0D</span>
+          <span class="c end">1C</span><span class="c end">0D</span>
+        </div>
+        <div class="said" data-fault-said>
+          <span class="said-label">The program says</span>
+          <p class="said-msg ok" data-fault-msg>No warnings: prefix 0B, segments separated by CR, CR before the suffix, suffix 1C&nbsp;0D.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="wrap">
-  <h2>How it looks</h2>
-  <p class="intro">
-    One window: what to send and listen on to the left, everything that happened
-    in the middle, the selected event to the right.
-  </p>
-  <!-- Narrow panels, so three to a row like the phone shots on the Chatt page:
-       the three inspector views first, then the sending side. -->
-  <div class="shots three">
-    <figure>
-      <img src="img/framing.png" alt="The inspector showing a frame that ended with 0D 0A instead of 1C 0D" loading="lazy" decoding="async">
-      <figcaption>A wrong suffix from the gateway, caught and explained</figcaption>
-    </figure>
-    <figure>
-      <img src="img/hex.png" alt="The hex view of a frame with the prefix and suffix bytes marked" loading="lazy" decoding="async">
-      <figcaption>The frame in hex, prefix and suffix marked</figcaption>
-    </figure>
-    <figure>
-      <img src="img/tree.png" alt="The tree view of an ORU^R01 result with segment and field names" loading="lazy" decoding="async">
-      <figcaption>A lab result as a tree, with the field names from HL7 2.5</figcaption>
-    </figure>
-    <figure>
-      <img src="img/client.png" alt="The result of a send: ACK AA, matching control id and a timing bar" loading="lazy" decoding="async">
-      <figcaption>The gateway's answer and where the time went</figcaption>
-    </figure>
-    <figure>
-      <img src="img/scenarios.png" alt="The scenarios panel with the gateway address and the list of ready scenarios" loading="lazy" decoding="async">
-      <figcaption>Ready scenarios, pointed at the gateway</figcaption>
+<section class="section alt" id="timing">
+  <div class="wrap split">
+    <div class="head">
+      <h2>Response times you can&nbsp;quote</h2>
+      <p>Every ACK timed on a monotonic clock. A series gives the minimum, average, maximum and p95.</p>
+    </div>
+    <figure class="chart" data-chart>
+      <div class="chart-head">
+        <b>Scenario 08</b>
+        <span>20 × ADT^A08, one connection, limit 500&nbsp;ms</span>
+      </div>
+      <div class="plot" data-plot aria-hidden="true"></div>
+      <table class="stats">
+        <thead><tr><th scope="col">Sent</th><th scope="col">AA</th><th scope="col">Min</th><th scope="col">Average</th><th scope="col">Max</th><th scope="col">p95</th></tr></thead>
+        <tbody><tr><td>20</td><td>20</td><td>45.9&nbsp;ms</td><td>47.8&nbsp;ms</td><td>58.7&nbsp;ms</td><td>52.8&nbsp;ms</td></tr></tbody>
+      </table>
     </figure>
   </div>
 </section>
 
-<section class="band">
+<section class="section" id="scenarios">
   <div class="wrap">
-    <h2 id="security">Security</h2>
-    <p class="intro">
-      The interface has no password. Anyone who opens it can send HL7 to any
-      address the server reaches and change the listeners, so do not expose it
-      to the internet: limit its port on the firewall, or start the program with
-      <code>--listen 127.0.0.1:8080</code> and reach it through SSH.
-    </p>
-    <div class="features">
-      <div class="feature">
-        <h3>Patient data stays on the server</h3>
-        <p>
-          The log and the exports hold the full messages. Nothing is sent
-          anywhere by the program: no telemetry, no account, no update check.
-          Delete the folder when the tests are over.
-        </p>
+    <div class="head row">
+      <div>
+        <h2>Nine ready scenarios</h2>
+        <p>YAML files next to the program. Edit them or add your own.</p>
       </div>
-      <div class="feature">
-        <h3>Files you can verify</h3>
-        <p>
-          Every release comes with the SHA-256 of both files, published next to
-          them on this page.
-        </p>
+      <button type="button" class="btn btn-primary" data-run hidden>Run them again</button>
+    </div>
+    <table class="protocol" data-protocol>
+      <thead>
+        <tr><th scope="col">No.</th><th scope="col">Scenario</th><th scope="col">What it checks</th><th scope="col">Result</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>01</td><td>Does the gateway answer</td><td>Any ACK within 3&nbsp;s, a correct frame, <span class="nw">MSA-2 = MSH-10.</span></td><td><span class="res">OK · 46.9&nbsp;ms</span></td></tr>
+        <tr><td>02</td><td>Patient admission (ADT^A01)</td><td>AA within 1&nbsp;s with a matching control ID.</td><td><span class="res">OK · AA&nbsp;47.2&nbsp;ms</span></td></tr>
+        <tr><td>03</td><td>One patient's stay (A01, A08, A03)</td><td>Three messages in order, each AA within 1&nbsp;s.</td><td><span class="res">OK · 3/3 in 148&nbsp;ms</span></td></tr>
+        <tr><td>04</td><td>Polish characters (<span class="nw">ISO-8859-2</span>)</td><td>Encoded the way <span class="nw">MSH-18</span> declares.</td><td><span class="res">OK · AA&nbsp;59.5&nbsp;ms</span></td></tr>
+        <tr><td>05</td><td>A broken message is rejected</td><td>ADT^A01 without PID: AE or AR expected.</td><td><span class="res">OK · AE&nbsp;51.0&nbsp;ms</span></td></tr>
+        <tr><td>06</td><td>Lab order and its result</td><td>ORM^O01 out, ORU^R01 back within 5 minutes.</td><td><span class="res">OK · result in 254&nbsp;ms</span></td></tr>
+        <tr><td>07</td><td>Receiving from the gateway</td><td>Any message within 2 minutes, its frame checked.</td><td><span class="res">OK · frame correct</span></td></tr>
+        <tr><td>08</td><td>Response time over 20 messages</td><td>Every ACK AA within 500&nbsp;ms.</td><td><span class="res">OK · p95 52.8&nbsp;ms</span></td></tr>
+        <tr><td>09</td><td>A wrong suffix is refused</td><td>0D&nbsp;0A instead of 1C&nbsp;0D: no ACK expected.</td><td><span class="res">OK · no ACK, as expected</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section alt" id="report">
+  <div class="wrap split rev">
+    <div class="head">
+      <h2>A CSV for the acceptance&nbsp;report</h2>
+      <p>Opens in Excel in columns with a double click. Every event also goes to <code>logs/events.ndjson</code>.</p>
+    </div>
+    <figure class="sheetx" aria-label="The start of a CSV export opened as a table">
+      <div class="sheetx-bar"><b>simple-hl7-events-2026-11-05.csv</b></div>
+      <div class="scroll">
+        <table class="csv">
+          <thead><tr><th>id</th><th>ts</th><th>type</th><th>summary</th><th>latencyMs</th></tr></thead>
+          <tbody>
+            <tr><td>412</td><td>2026-11-05T16:04:05.398Z</td><td>msg.out</td><td>Sent ADT^A01 20261105170405398001 (847 bytes)</td><td></td></tr>
+            <tr><td>413</td><td>2026-11-05T16:04:05.444Z</td><td>ack.in</td><td>ACK AA for 20261105170405398001 in 46.8&nbsp;ms</td><td>46,8</td></tr>
+            <tr><td>414</td><td>2026-11-05T16:04:05.455Z</td><td>msg.out</td><td>Sent ADT^A08 20261105170405455002 (254 bytes)</td><td></td></tr>
+            <tr><td>415</td><td>2026-11-05T16:04:05.500Z</td><td>ack.in</td><td>ACK AA for 20261105170405455002 in 44.9&nbsp;ms</td><td>44,9</td></tr>
+            <tr><td>416</td><td>2026-11-05T16:04:05.512Z</td><td>msg.out</td><td>Sent ADT^A08 20261105170405512003 (254 bytes)</td><td></td></tr>
+            <tr class="bad"><td>417</td><td>2026-11-05T16:04:08.512Z</td><td>ack.timeout</td><td>No ACK within 3000&nbsp;ms for 20261105170405512003</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="screens">
+  <div class="wrap">
+    <div class="head">
+      <h2>Screens</h2>
+    </div>
+    <ul class="gallery" aria-label="Screens of simple-hl7">
+      <li><a class="shot" href="img/frame.png" data-width="460" data-height="1036"><img src="img/tiles/frame.webp" width="960" height="600" alt="The inspector showing a frame that ended with 0D 0A instead of 1C 0D" loading="lazy" decoding="async"><span>Wrong suffix</span></a></li>
+      <li><a class="shot" href="img/hex.png" data-width="460" data-height="1036"><img src="img/tiles/hex.webp" width="960" height="600" alt="The hex view of a frame with the prefix and suffix bytes marked" loading="lazy" decoding="async"><span>Hex</span></a></li>
+      <li><a class="shot" href="img/tree.png" data-width="460" data-height="1036"><img src="img/tiles/tree.webp" width="960" height="600" alt="The tree view of an ORU^R01 result with segment and field names" loading="lazy" decoding="async"><span>Tree</span></a></li>
+      <li><a class="shot" href="img/series.png" data-width="770" data-height="1115"><img src="img/tiles/series.webp" width="960" height="600" alt="The summary of five sends: all AA, minimum, average, maximum and p95, and the timing bar of the last one" loading="lazy" decoding="async"><span>Series</span></a></li>
+      <li><a class="shot" href="img/scenario.png" data-width="770" data-height="509"><img src="img/tiles/scenario.webp" width="960" height="600" alt="A failed scenario: the gateway answered AA to a message without PID" loading="lazy" decoding="async"><span>Scenario result</span></a></li>
+      <li><a class="shot" href="img/scenarios.png" data-width="389" data-height="1036"><img src="img/tiles/scenarios.webp" width="960" height="600" alt="The scenarios panel with the gateway address and the list of ready scenarios" loading="lazy" decoding="async"><span>Scenarios</span></a></li>
+    </ul>
+  </div>
+  <dialog class="viewer" aria-label="Screen">
+    <div class="viewer-bar">
+      <b class="viewer-title"></b>
+      <span class="viewer-count"></span>
+      <button type="button" class="viewer-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="viewer-body"><img alt=""></div>
+    <button type="button" class="viewer-nav viewer-prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" class="viewer-nav viewer-next" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </dialog>
+</section>
+
+<section class="section alt" id="security">
+  <div class="wrap">
+    <div class="head">
+      <h2>Patient data stays on the&nbsp;server</h2>
+    </div>
+    <div class="secs">
+      <div class="sec">
+        <h3>Nothing leaves</h3>
+        <p>No telemetry, no account, no update check.</p>
+      </div>
+      <div class="sec warn">
+        <h3>Keep it off the internet</h3>
+        <p>No password: limit the port, or use <code>--listen 127.0.0.1:7575</code> and SSH.</p>
+      </div>
+      <div class="sec">
+        <h3>Examples that belong to&nbsp;nobody</h3>
+        <p>PESEL numbers in the samples fail their checksum.</p>
+      </div>
+      <div class="sec">
+        <h3>Files you can&nbsp;verify</h3>
+        <p><span class="nw">SHA-256</span> of every file in each release.</p>
       </div>
     </div>
   </div>
 </section>
 
-<footer>
+<section class="section" id="download">
   <div class="wrap">
-    <span>simple-hl7, MIT licence</span>
-    <span>Windows 10 or 11, Windows Server, Linux x64</span>
-    <a href="../">More projects by Mysttic</a>
+    <div class="head row">
+      <h2>Download, run, open the browser</h2>
+      <p class="ver" id="dl-version">Version <b id="release-version">…</b><span id="release-date"></span></p>
+    </div>
+    <ol class="steps">
+      <li><b>Download one file</b><span>for Windows or Linux, x64.</span></li>
+      <li><b>Run it</b><span>from a console or as a service.</span></li>
+      <li><b>Open the browser</b><span>at <code>http://server:7575</code>.</span></li>
+    </ol>
+    <div class="get">
+      <div class="get-files" id="dl-files">
+        <a class="btn btn-primary" id="download-win" href="https://github.com/Mysttic/simple-hl7/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          Windows <span class="size" id="size-win"></span>
+        </a>
+        <a class="btn btn-primary" id="download-linux" href="https://github.com/Mysttic/simple-hl7/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          Linux <span class="size" id="size-linux"></span>
+        </a>
+        <a class="sums" id="download-sums" href="https://github.com/Mysttic/simple-hl7/releases/latest"><span class="nw">SHA-256</span> checksums<span id="size-sums" hidden></span></a>
+      </div>
+      <a class="btn btn-primary" id="download-github" href="https://github.com/Mysttic/simple-hl7/releases/latest" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+        Download from GitHub
+      </a>
+    </div>
+    <p class="after">Windows 10, 11 and Server; Linux x64 with glibc 2.28 or newer. The files are not signed, so SmartScreen asks once. The <a href="https://github.com/Mysttic/simple-hl7/blob/master/docs/PRZEWODNIK.md">guide</a> and <a href="https://github.com/Mysttic/simple-hl7/blob/master/docs/DEPLOY.md">running it as a service</a> are in Polish.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="28" height="28"><span>simple-hl7</span></a>
+        <p>An HL7 v2 gateway tester that is one file, for Windows and Linux servers.</p>
+      </div>
+      <nav aria-labelledby="foot-project">
+        <h2 id="foot-project">Project</h2>
+        <ul>
+          <li><a href="https://github.com/Mysttic/simple-hl7">Source code</a></li>
+          <li><a href="https://github.com/Mysttic/simple-hl7/releases">Releases</a></li>
+          <li><a href="https://github.com/Mysttic/simple-hl7/blob/master/CHANGELOG.md">Changelog</a></li>
+          <li><a href="https://github.com/Mysttic/simple-hl7/blob/master/docs/PRZEWODNIK.md">Guide (Polish)</a></li>
+          <li><a href="https://github.com/Mysttic/simple-hl7/issues/new">Report a bug</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="fine">
+      <span>© 2026 Mysttic · MIT licence · HL7 is a registered trademark of Health Level Seven International.</span>
+      <a href="../">More from ProgramistticSolutions</a>
+      <span>This page counts visits without cookies.</span>
+    </div>
   </div>
 </footer>
 
+<script src="page.js"></script>
 <script src="../assets/releases.js"></script>
 <script>
-// The only per-project settings on this page. The suffixes are the release contract that
-// scripts/build-exe.mjs and the release workflow write.
 initDownloads({
-  tagPrefix: 'simple-hl7-v',
+  repo: 'Mysttic/simple-hl7',
+  tagPrefix: 'v',
   files: [
     { id: 'win', match: /-windows-amd64\.exe$/ },
     { id: 'linux', match: /-linux-amd64$/ },
     { id: 'sums', match: /-checksums\.txt$/ }
-  ]
+  ],
+  sizes: 'short',
+  single: { link: 'download-github', hide: ['dl-files', 'dl-version'] }
 });
 </script>
+<script src="../assets/visits.js" defer></script>
 </body>
 </html>

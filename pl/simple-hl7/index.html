@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>simple-hl7: test bramki HL7 co do bajtu i milisekundy</title>
+<meta name="description" content="Tester bramek HL7 v2 w jednym pliku. Wysyła i odbiera przez MLLP na serwerze szpitala, sprawdza każdą ramkę bajt po bajcie i mierzy czas każdego ACK. Dziewięć gotowych scenariuszy i CSV do protokołu.">
+<link rel="canonical" href="https://programistticsolutions.com/pl/simple-hl7/">
+<link rel="alternate" hreflang="en" href="https://programistticsolutions.com/simple-hl7/">
+<link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/simple-hl7/">
+<link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/simple-hl7/">
+<script src="../../assets/lang.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProgramistticSolutions">
+<meta property="og:title" content="simple-hl7: każda wiadomość HL7 co do bajtu i milisekundy">
+<meta property="og:description" content="Test bramki integracyjnej na serwerze szpitala: MLLP w obie strony, każda ramka sprawdzona, każdy ACK zmierzony, dziewięć gotowych scenariuszy. Jeden plik, bez instalacji.">
+<meta property="og:url" content="https://programistticsolutions.com/pl/simple-hl7/">
+<meta property="og:image" content="https://programistticsolutions.com/simple-hl7/img/og-pl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="simple-hl7: ramka MLLP bajt po bajcie i ACK, który wrócił po 46,8 ms">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../simple-hl7/img/icon.svg">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../simple-hl7/fonts/ibm-plex-sans-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../simple-hl7/page.css">
+<script src="../../assets/theme.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://programistticsolutions.com/simple-hl7/#app",
+  "name": "simple-hl7",
+  "url": "https://programistticsolutions.com/pl/simple-hl7/",
+  "description": "Tester bramek HL7 v2 w jednym pliku: serwer i klient MLLP, sprawdzanie ramki bajt po bajcie, czasy odpowiedzi ACK, gotowe scenariusze i eksport CSV.",
+  "image": "https://programistticsolutions.com/simple-hl7/img/promo.png",
+  "screenshot": [
+    "https://programistticsolutions.com/simple-hl7/img/promo.png",
+    "https://programistticsolutions.com/simple-hl7/img/full.png",
+    "https://programistticsolutions.com/simple-hl7/img/series.png"
+  ],
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows 10, Windows 11, Windows Server, Linux x64",
+  "inLanguage": ["en", "pl"],
+  "downloadUrl": "https://github.com/Mysttic/simple-hl7/releases/latest",
+  "license": "https://opensource.org/licenses/MIT",
+  "sameAs": ["https://github.com/Mysttic/simple-hl7"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ProgramistticSolutions",
+    "url": "https://programistticsolutions.com/"
+  }
+}
+</script>
+<script type="application/json" id="page-text">
+{
+  "faults": {
+    "ok": { "msg": "Brak ostrzeżeń: prefiks 0B, segmenty rozdzielone CR, CR przed sufiksem, sufiks 1C 0D." },
+    "suffix": { "msg": "Sufiks niezgodny: oczekiwano 1C 0D, otrzymano 0D 0A" },
+    "lf": { "msg": "Segmenty rozdzielone LF zamiast CR" },
+    "nocr": { "msg": "Brak CR przed sufiksem" },
+    "enc": { "msg": "MSH-18 deklaruje UNICODE UTF-8, a treść ma 9 bajtów niepoprawnych w UTF-8 (wygląda na kodowanie jednobajtowe, np. cp1250 lub iso88592)" }
+  },
+  "said": "Program mówi",
+  "ack": "ACK",
+  "ms": "ms",
+  "message": "Wiadomość",
+  "running": "trwa…",
+  "pidBytes": "PID-5 tak, jak przyszło, bajt po bajcie",
+  "min": "min", "avg": "średnia", "max": "max", "p95": "p95"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <img src="../../simple-hl7/img/icon.svg" alt="" width="28" height="28">
+      <span>simple-hl7</span>
+    </a>
+    <nav class="nav" aria-label="Sekcje strony">
+      <a href="#record">Zapis</a>
+      <a href="#frame">Ramka</a>
+      <a href="#timing">Czasy odpowiedzi</a>
+      <a href="#scenarios">Scenariusze</a>
+      <a href="#screens">Zrzuty</a>
+      <a href="#download">Pobierz</a>
+    </nav>
+    <div class="langs">
+      <a href="../../simple-hl7/" hreflang="en" lang="en" data-lang="en" aria-label="English">EN</a>
+      <a href="./" hreflang="pl" lang="pl" data-lang="pl" aria-current="true" aria-label="Polski">PL</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">Tester bramek HL7 v2 dla integracji szpitalnych</p>
+    <h1>Każda wiadomość HL7<br> co do bajtu i&nbsp;milisekundy</h1>
+    <div class="hero-row">
+      <p class="lead">Wysyła i&nbsp;odbiera HL7 v2 przez MLLP na serwerze szpitala. Każda ramka sprawdzona, każdy ACK zmierzony.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          Pobierz
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/Mysttic/simple-hl7">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          Kod na GitHubie
+        </a>
+      </div>
+    </div>
+    <ul class="facts">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 11.2-5.6M16 16l5 5m0-5-5 5"/></svg>
+        <b>Bez konta i&nbsp;logowania</b>
+        <span>Nic do rejestrowania, nic nie wychodzi na zewnątrz.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/></svg>
+        <b>Interfejs w&nbsp;przeglądarce</b>
+        <span>Otwórz <code>http://serwer:7575</code> z&nbsp;dowolnego komputera.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M10 12.5l4 2.5-4 2.5z"/></svg>
+        <b>Jeden plik do uruchomienia</b>
+        <span>Windows albo Linux. Bez instalatora, środowiska i&nbsp;Dockera.</span>
+      </li>
+    </ul>
+  </div>
+
+  <figure class="demo" data-demo aria-label="Interfejs simple-hl7 i jego przełącznik widoku">
+    <div class="views" data-views hidden>
+      <div class="vseg" role="group" aria-label="Widok">
+        <button type="button" data-preset="simple" aria-pressed="false">Prosty</button>
+        <button type="button" data-preset="standard" aria-pressed="false">Standardowy</button>
+        <button type="button" data-preset="full" aria-pressed="true">Pełny</button>
+        <button type="button" data-preset="custom" aria-pressed="false">Własny</button>
+      </div>
+      <p class="vnote">Wybierz widok albo włącz i&nbsp;wyłącz części ekranu.</p>
+      <div class="vparts" role="group" aria-label="Części ekranu">
+        <div class="vg"><span>Górny pasek</span><button type="button" data-keys="top.clock top.counter top.pause" aria-pressed="true">Zegar</button><button type="button" data-keys="top.filters top.export" aria-pressed="true">Filtry, eksport</button></div>
+        <div class="vg"><span>Serwer</span><button type="button" data-keys="listeners" aria-pressed="true">Panel</button><button type="button" data-keys="listeners.framing listeners.ack listeners.stats" data-under="listeners" aria-pressed="true">Szczegóły</button></div>
+        <div class="vg"><span>Klient</span><button type="button" data-keys="sender" aria-pressed="true">Panel</button><button type="button" data-keys="sender.framing sender.timeouts" data-under="sender" aria-pressed="true">Ramka, timeouty</button><button type="button" data-keys="sender.ackFraming sender.series sender.options sender.preview sender.status sender.details" data-under="sender" aria-pressed="true">Seria, opcje</button></div>
+        <div class="vg"><span>Scenariusze</span><button type="button" data-keys="scenarios" aria-pressed="true">Panel</button></div>
+        <div class="vg"><span>Oś czasu</span><button type="button" data-keys="timeline.endpoint" aria-pressed="true">Punkt</button><button type="button" data-keys="timeline.delta timeline.bytes timeline.conn" aria-pressed="true">Δ, bajty, połączenia</button></div>
+        <div class="vg"><span>Inspektor</span><button type="button" data-keys="inspector" aria-pressed="true">Panel</button><button type="button" data-keys="inspector.framing inspector.hex" data-under="inspector" aria-pressed="true">Ramka, Hex</button><button type="button" data-keys="inspector.details inspector.tools" data-under="inspector" aria-pressed="true">Szczegóły, narzędzia</button></div>
+      </div>
+    </div>
+    <img src="../../simple-hl7/img/full.png" width="1920" height="1080" alt="simple-hl7 w widoku Pełnym: panele serwera i klienta po lewej, oś czasu pośrodku i inspektor ze sprawdzeniem ramki po prawej">
+  </figure>
+</section>
+
+<section class="section" id="record">
+  <div class="wrap">
+    <div class="head">
+      <h2>Jedna wiadomość i&nbsp;jej ACK w&nbsp;zapisie</h2>
+    </div>
+  </div>
+  <figure class="record" data-record aria-label="Jedna wiadomość i jej ACK zapisane przez simple-hl7">
+    <div class="rec-head">
+      <span><b>ADT^A01</b> do bramki <code>10.20.0.15:2575</code></span>
+      <span class="rec-time">2026-11-05&nbsp;17:04:05.410</span>
+      <span class="stamp">AA · 46,8&nbsp;ms</span>
+    </div>
+    <div class="lane">
+      <span class="lane-name">Wysłano<small>847&nbsp;B</small></span>
+      <div class="bytes">
+        <span class="c" title="Początek bloku">0B</span>
+        <span class="g"><b>MSH</b>|<wbr>^<wbr>~<wbr>\&amp;|<wbr>HIS|<wbr>SZPITAL_LODZ|<wbr>BRAMKA|<wbr>LAB_CENTRALNE|<wbr>20261105170405|<wbr>|<wbr>ADT^<wbr>A01^<wbr>ADT_A01|<wbr><mark>20261105170405398001</mark>|<wbr>P|<wbr>2.5|<wbr>|<wbr>|<wbr>AL|<wbr>NE|<wbr>PL|<wbr>UNICODE <span class="nw">UTF-8</span></span>
+        <span class="c" title="Separator segmentów">0D</span>
+        <span class="g"><b>EVN</b>|<wbr>A01|<wbr>20261105170405|<wbr>|<wbr>|<wbr>|<wbr>20261105170405</span>
+        <span class="c" title="Separator segmentów">0D</span>
+        <span class="g"><b>PID</b>|<wbr>1|<wbr>|<wbr>85010212345^<wbr>^<wbr>^<wbr>SZPITAL_LODZ^<wbr>PI|<wbr>|<wbr>Zażółć^<wbr>Gęślą^<wbr>Jaźń|<wbr>|<wbr>19850102|<wbr>M</span>
+        <span class="c" title="Separator segmentów">0D</span>
+        <span class="g"><b>PV1</b>|<wbr>1|<wbr>I|<wbr>ODDZ_WEWN^<wbr>SALA_3^<wbr>LOZKO_2^<wbr>SZPITAL_LODZ</span>
+        <span class="c" title="Separator segmentów">0D</span>
+        <span class="c end" title="Koniec bloku">1C</span><span class="c end" title="Koniec bloku">0D</span>
+      </div>
+    </div>
+    <div class="ruler" aria-label="Na co poszło 46,8 ms">
+      <div class="ruler-bar">
+        <span class="r-connect" style="--w:.6%"></span>
+        <span class="r-send" style="--w:1.2%"></span>
+        <span class="r-first" style="--w:96.8%"><em data-ms>46,8&nbsp;ms</em></span>
+        <span class="r-rest" style="--w:1.4%"></span>
+      </div>
+      <ul class="ruler-key">
+        <li><i class="r-connect"></i>Połączenie 0,00&nbsp;ms</li>
+        <li><i class="r-send"></i>Wysyłka 0,14&nbsp;ms</li>
+        <li><i class="r-first"></i>Pierwszy bajt 46,6&nbsp;ms</li>
+        <li><i class="r-rest"></i>Reszta ACK 0,04&nbsp;ms</li>
+      </ul>
+    </div>
+    <div class="lane">
+      <span class="lane-name">ACK<small>131&nbsp;B</small></span>
+      <div class="bytes">
+        <span class="c" title="Początek bloku">0B</span>
+        <span class="g"><b>MSH</b>|<wbr>^<wbr>~<wbr>\&amp;|<wbr>BRAMKA|<wbr>LAB_CENTRALNE|<wbr>HIS|<wbr>SZPITAL_LODZ|<wbr>20261105170405|<wbr>|<wbr>ACK^<wbr>A01^<wbr>ACK|<wbr>ACK398001|<wbr>P|<wbr>2.5</span>
+        <span class="c" title="Separator segmentów">0D</span>
+        <span class="g"><b>MSA</b>|<wbr><span class="aa">AA</span>|<wbr><mark>20261105170405398001</mark></span>
+        <span class="c" title="Separator segmentów">0D</span>
+        <span class="c end" title="Koniec bloku">1C</span><span class="c end" title="Koniec bloku">0D</span>
+      </div>
+    </div>
+    <ul class="checks">
+      <li>Prefiks 0B</li>
+      <li>Segmenty rozdzielone CR</li>
+      <li>CR przed sufiksem</li>
+      <li>Sufiks 1C&nbsp;0D</li>
+      <li>MSA-1 to AA</li>
+      <li>MSA-2 zgodne z&nbsp;MSH-10</li>
+      <li>ACK w&nbsp;ciągu 1000&nbsp;ms</li>
+    </ul>
+  </figure>
+</section>
+
+<section class="section alt" id="where">
+  <div class="wrap">
+    <div class="head">
+      <h2>Po dowolnej stronie&nbsp;bramki</h2>
+      <p>Wysyła jak HIS, odbiera jak laboratorium albo jedno i&nbsp;drugie naraz.</p>
+    </div>
+    <div class="loop" aria-label="simple-hl7 po obu stronach bramki integracyjnej">
+      <div class="end me"><b>simple-hl7</b><span>klient</span></div>
+      <div class="hop"><code>ORM^O01</code><i></i></div>
+      <div class="mid"><b>Bramka integracyjna</b><span>10.20.0.15:2575</span></div>
+      <div class="hop"><code>ORM^O01</code><i></i></div>
+      <div class="end"><b>System laboratoryjny</b><span>LIS</span></div>
+      <div class="end me back"><b>simple-hl7</b><span>listener :2575</span></div>
+      <div class="hop back"><code>ORU^R01</code><i></i></div>
+      <div class="mid back"><b>Bramka integracyjna</b><span>wynik z&nbsp;powrotem</span></div>
+      <div class="hop back"><code>ORU^R01</code><i></i></div>
+      <div class="end back"><b>System laboratoryjny</b><span>wynik</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="frame">
+  <div class="wrap">
+    <div class="head">
+      <h2>Ramka bajt po&nbsp;bajcie</h2>
+      <p>Wybierz błąd i&nbsp;zobacz, co mówi program.</p>
+    </div>
+    <div class="faults" data-faults>
+      <div class="fault-tabs" role="tablist" aria-label="Błędy">
+        <button type="button" role="tab" data-fault="ok" aria-selected="true">Poprawna ramka</button>
+        <button type="button" role="tab" data-fault="suffix" aria-selected="false">Zły sufiks</button>
+        <button type="button" role="tab" data-fault="lf" aria-selected="false">LF między segmentami</button>
+        <button type="button" role="tab" data-fault="nocr" aria-selected="false">Brak CR przed sufiksem</button>
+        <button type="button" role="tab" data-fault="enc" aria-selected="false">Złe kodowanie</button>
+      </div>
+      <div class="sheet">
+        <div class="bytes big" data-fault-bytes>
+          <span class="c">0B</span>
+          <span class="g"><b>MSH</b>|<wbr>^<wbr>~<wbr>\&amp;|<wbr>HIS|<wbr>SZPITAL_LODZ|<wbr>…|<wbr>UNICODE <span class="nw">UTF-8</span></span>
+          <span class="c">0D</span>
+          <span class="g"><b>EVN</b>|<wbr>A01|<wbr>…</span>
+          <span class="c">0D</span>
+          <span class="g"><b>PID</b>|<wbr>1|<wbr>|<wbr>…|<wbr>|<wbr>Zażółć^<wbr>Gęślą^<wbr>Jaźń|<wbr>|<wbr>…</span>
+          <span class="c">0D</span>
+          <span class="g"><b>PV1</b>|<wbr>1|<wbr>I|<wbr>…</span>
+          <span class="c">0D</span>
+          <span class="c end">1C</span><span class="c end">0D</span>
+        </div>
+        <div class="said" data-fault-said>
+          <span class="said-label">Program mówi</span>
+          <p class="said-msg ok" data-fault-msg>Brak ostrzeżeń: prefiks 0B, segmenty rozdzielone CR, CR przed sufiksem, sufiks 1C&nbsp;0D.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="timing">
+  <div class="wrap split">
+    <div class="head">
+      <h2>Czasy odpowiedzi, które można zacytować</h2>
+      <p>Każdy ACK mierzony zegarem monotonicznym. Seria daje minimum, średnią, maksimum i&nbsp;p95.</p>
+    </div>
+    <figure class="chart" data-chart>
+      <div class="chart-head">
+        <b>Scenariusz 08</b>
+        <span>20 × ADT^A08, jedno połączenie, limit 500&nbsp;ms</span>
+      </div>
+      <div class="plot" data-plot aria-hidden="true"></div>
+      <table class="stats">
+        <thead><tr><th scope="col">Wysłano</th><th scope="col">AA</th><th scope="col">Min</th><th scope="col">Średnia</th><th scope="col">Max</th><th scope="col">p95</th></tr></thead>
+        <tbody><tr><td>20</td><td>20</td><td>45,9&nbsp;ms</td><td>47,8&nbsp;ms</td><td>58,7&nbsp;ms</td><td>52,8&nbsp;ms</td></tr></tbody>
+      </table>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="scenarios">
+  <div class="wrap">
+    <div class="head row">
+      <div>
+        <h2>Dziewięć gotowych scenariuszy</h2>
+        <p>Pliki YAML obok programu. Można je zmieniać i&nbsp;dopisywać własne.</p>
+      </div>
+      <button type="button" class="btn btn-primary" data-run hidden>Uruchom ponownie</button>
+    </div>
+    <table class="protocol" data-protocol>
+      <thead>
+        <tr><th scope="col">Nr</th><th scope="col">Scenariusz</th><th scope="col">Co sprawdza</th><th scope="col">Wynik</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>01</td><td>Czy bramka odpowiada</td><td>Dowolny ACK w&nbsp;ciągu 3&nbsp;s, poprawna ramka, <span class="nw">MSA-2 = MSH-10.</span></td><td><span class="res">OK · 46,9&nbsp;ms</span></td></tr>
+        <tr><td>02</td><td>Przyjęcie pacjenta (ADT^A01)</td><td>AA w&nbsp;ciągu 1&nbsp;s ze zgodnym control ID.</td><td><span class="res">OK · AA&nbsp;47,2&nbsp;ms</span></td></tr>
+        <tr><td>03</td><td>Hospitalizacja jednego pacjenta (A01, A08, A03)</td><td>Trzy wiadomości po kolei, każda z&nbsp;AA w&nbsp;ciągu 1&nbsp;s.</td><td><span class="res">OK · 3/3 w&nbsp;148&nbsp;ms</span></td></tr>
+        <tr><td>04</td><td>Polskie znaki (<span class="nw">ISO-8859-2</span>)</td><td>Kodowanie zgodne z&nbsp;<span class="nw">MSH-18.</span></td><td><span class="res">OK · AA&nbsp;59,5&nbsp;ms</span></td></tr>
+        <tr><td>05</td><td>Błędna wiadomość jest odrzucana</td><td>ADT^A01 bez PID: oczekiwane AE albo AR.</td><td><span class="res">OK · AE&nbsp;51,0&nbsp;ms</span></td></tr>
+        <tr><td>06</td><td>Zlecenie do laboratorium i&nbsp;wynik zwrotny</td><td>ORM^O01 do bramki, ORU^R01 z&nbsp;powrotem w&nbsp;ciągu 5 minut.</td><td><span class="res">OK · wynik po 254&nbsp;ms</span></td></tr>
+        <tr><td>07</td><td>Odbiór wiadomości z&nbsp;bramki</td><td>Dowolna wiadomość w&nbsp;ciągu 2 minut, ze sprawdzeniem ramki.</td><td><span class="res">OK · ramka poprawna</span></td></tr>
+        <tr><td>08</td><td>Czas odpowiedzi przy 20 wiadomościach</td><td>Każdy ACK AA w&nbsp;ciągu 500&nbsp;ms.</td><td><span class="res">OK · p95 52,8&nbsp;ms</span></td></tr>
+        <tr><td>09</td><td>Ramka ze złym sufiksem nie jest przyjmowana</td><td>0D&nbsp;0A zamiast 1C&nbsp;0D: brak ACK to poprawna odpowiedź.</td><td><span class="res">OK · brak ACK, zgodnie z&nbsp;planem</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section alt" id="report">
+  <div class="wrap split rev">
+    <div class="head">
+      <h2>CSV do protokołu odbioru</h2>
+      <p>Excel z&nbsp;polskimi ustawieniami otwiera go dwuklikiem od razu w&nbsp;kolumnach. Każde zdarzenie trafia też do <code>logs/events.ndjson</code>.</p>
+    </div>
+    <figure class="sheetx" aria-label="Początek eksportu CSV otwartego jako tabela">
+      <div class="sheetx-bar"><b>simple-hl7-events-2026-11-05.csv</b></div>
+      <div class="scroll">
+        <table class="csv">
+          <thead><tr><th>id</th><th>ts</th><th>type</th><th>summary</th><th>latencyMs</th></tr></thead>
+          <tbody>
+            <tr><td>412</td><td>2026-11-05T16:04:05.398Z</td><td>msg.out</td><td>Sent ADT^A01 20261105170405398001 (847 bytes)</td><td></td></tr>
+            <tr><td>413</td><td>2026-11-05T16:04:05.444Z</td><td>ack.in</td><td>ACK AA for 20261105170405398001 in 46.8&nbsp;ms</td><td>46,8</td></tr>
+            <tr><td>414</td><td>2026-11-05T16:04:05.455Z</td><td>msg.out</td><td>Sent ADT^A08 20261105170405455002 (254 bytes)</td><td></td></tr>
+            <tr><td>415</td><td>2026-11-05T16:04:05.500Z</td><td>ack.in</td><td>ACK AA for 20261105170405455002 in 44.9&nbsp;ms</td><td>44,9</td></tr>
+            <tr><td>416</td><td>2026-11-05T16:04:05.512Z</td><td>msg.out</td><td>Sent ADT^A08 20261105170405512003 (254 bytes)</td><td></td></tr>
+            <tr class="bad"><td>417</td><td>2026-11-05T16:04:08.512Z</td><td>ack.timeout</td><td>No ACK within 3000&nbsp;ms for 20261105170405512003</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="screens">
+  <div class="wrap">
+    <div class="head">
+      <h2>Zrzuty ekranu</h2>
+    </div>
+    <ul class="gallery" aria-label="Zrzuty ekranu simple-hl7">
+      <li><a class="shot" href="../../simple-hl7/img/frame.png" data-width="460" data-height="1036"><img src="../../simple-hl7/img/tiles/frame.webp" width="960" height="600" alt="Inspektor z ramką zakończoną 0D 0A zamiast 1C 0D" loading="lazy" decoding="async"><span>Zły sufiks</span></a></li>
+      <li><a class="shot" href="../../simple-hl7/img/hex.png" data-width="460" data-height="1036"><img src="../../simple-hl7/img/tiles/hex.webp" width="960" height="600" alt="Widok hex ramki z zaznaczonymi bajtami prefiksu i sufiksu" loading="lazy" decoding="async"><span>Hex</span></a></li>
+      <li><a class="shot" href="../../simple-hl7/img/tree.png" data-width="460" data-height="1036"><img src="../../simple-hl7/img/tiles/tree.webp" width="960" height="600" alt="Widok drzewa wyniku ORU^R01 z nazwami segmentów i pól" loading="lazy" decoding="async"><span>Drzewo</span></a></li>
+      <li><a class="shot" href="../../simple-hl7/img/series.png" data-width="770" data-height="1115"><img src="../../simple-hl7/img/tiles/series.webp" width="960" height="600" alt="Podsumowanie pięciu wysyłek: wszystkie AA, minimum, średnia, maksimum i p95 oraz pasek czasów ostatniej" loading="lazy" decoding="async"><span>Seria</span></a></li>
+      <li><a class="shot" href="../../simple-hl7/img/scenario.png" data-width="770" data-height="509"><img src="../../simple-hl7/img/tiles/scenario.webp" width="960" height="600" alt="Nieudany scenariusz: bramka odpowiedziała AA na wiadomość bez PID" loading="lazy" decoding="async"><span>Wynik scenariusza</span></a></li>
+      <li><a class="shot" href="../../simple-hl7/img/scenarios.png" data-width="389" data-height="1036"><img src="../../simple-hl7/img/tiles/scenarios.webp" width="960" height="600" alt="Panel scenariuszy z adresem bramki i listą gotowych scenariuszy" loading="lazy" decoding="async"><span>Scenariusze</span></a></li>
+    </ul>
+  </div>
+  <dialog class="viewer" aria-label="Zrzut ekranu">
+    <div class="viewer-bar">
+      <b class="viewer-title"></b>
+      <span class="viewer-count"></span>
+      <button type="button" class="viewer-close" aria-label="Zamknij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="viewer-body"><img alt=""></div>
+    <button type="button" class="viewer-nav viewer-prev" aria-label="Poprzedni zrzut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" class="viewer-nav viewer-next" aria-label="Następny zrzut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </dialog>
+</section>
+
+<section class="section alt" id="security">
+  <div class="wrap">
+    <div class="head">
+      <h2>Dane pacjentów zostają na serwerze</h2>
+    </div>
+    <div class="secs">
+      <div class="sec">
+        <h3>Nic nie wychodzi</h3>
+        <p>Bez telemetrii, konta i&nbsp;sprawdzania aktualizacji.</p>
+      </div>
+      <div class="sec warn">
+        <h3>Nie wystawiaj do internetu</h3>
+        <p>Bez hasła: ogranicz port albo użyj <code>--listen 127.0.0.1:7575</code> i&nbsp;SSH.</p>
+      </div>
+      <div class="sec">
+        <h3>Przykłady niczyje</h3>
+        <p>PESEL-e w&nbsp;przykładach nie przechodzą sumy kontrolnej.</p>
+      </div>
+      <div class="sec">
+        <h3>Pliki do sprawdzenia</h3>
+        <p><span class="nw">SHA-256</span> każdego pliku w&nbsp;każdym wydaniu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="download">
+  <div class="wrap">
+    <div class="head row">
+      <h2>Pobierz, uruchom, otwórz w&nbsp;przeglądarce</h2>
+      <p class="ver" id="dl-version">Wersja <b id="release-version">…</b><span id="release-date"></span></p>
+    </div>
+    <ol class="steps">
+      <li><b>Pobierz jeden plik</b><span>na Windows albo Linux, x64.</span></li>
+      <li><b>Uruchom go</b><span>z&nbsp;konsoli albo jako usługę.</span></li>
+      <li><b>Otwórz przeglądarkę</b><span>pod <code>http://serwer:7575</code>.</span></li>
+    </ol>
+    <div class="get">
+      <div class="get-files" id="dl-files">
+        <a class="btn btn-primary" id="download-win" href="https://github.com/Mysttic/simple-hl7/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          Windows <span class="size" id="size-win"></span>
+        </a>
+        <a class="btn btn-primary" id="download-linux" href="https://github.com/Mysttic/simple-hl7/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          Linux <span class="size" id="size-linux"></span>
+        </a>
+        <a class="sums" id="download-sums" href="https://github.com/Mysttic/simple-hl7/releases/latest">Sumy kontrolne <span class="nw">SHA-256</span><span id="size-sums" hidden></span></a>
+      </div>
+      <a class="btn btn-primary" id="download-github" href="https://github.com/Mysttic/simple-hl7/releases/latest" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+        Pobierz z&nbsp;GitHuba
+      </a>
+    </div>
+    <p class="after">Windows 10, 11 i&nbsp;Server; Linux x64 z&nbsp;glibc 2.28 lub nowszą. Pliki nie są podpisane, więc SmartScreen zapyta raz. Więcej w <a href="https://github.com/Mysttic/simple-hl7/blob/master/docs/PRZEWODNIK.md">przewodniku</a> i&nbsp;w&nbsp;opisie <a href="https://github.com/Mysttic/simple-hl7/blob/master/docs/DEPLOY.md">uruchomienia jako usługa</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top"><img src="../../simple-hl7/img/icon.svg" alt="" width="28" height="28"><span>simple-hl7</span></a>
+        <p>Tester bramek HL7 v2 w&nbsp;jednym pliku, na serwery Windows i&nbsp;Linux.</p>
+      </div>
+      <nav aria-labelledby="foot-project">
+        <h2 id="foot-project">Projekt</h2>
+        <ul>
+          <li><a href="https://github.com/Mysttic/simple-hl7">Kod źródłowy</a></li>
+          <li><a href="https://github.com/Mysttic/simple-hl7/releases">Wydania</a></li>
+          <li><a href="https://github.com/Mysttic/simple-hl7/blob/master/CHANGELOG.md">Lista zmian</a></li>
+          <li><a href="https://github.com/Mysttic/simple-hl7/blob/master/docs/PRZEWODNIK.md">Przewodnik</a></li>
+          <li><a href="https://github.com/Mysttic/simple-hl7/issues/new">Zgłoś błąd</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="fine">
+      <span>© 2026 Mysttic · licencja MIT · HL7 jest zastrzeżonym znakiem towarowym Health Level Seven International.</span>
+      <a href="../../">Więcej od ProgramistticSolutions</a>
+      <span>Ta strona liczy odwiedziny bez plików cookie.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../simple-hl7/page.js"></script>
+<script src="../../assets/releases.js"></script>
+<script>
+initDownloads({
+  repo: 'Mysttic/simple-hl7',
+  tagPrefix: 'v',
+  files: [
+    { id: 'win', match: /-windows-amd64\.exe$/ },
+    { id: 'linux', match: /-linux-amd64$/ },
+    { id: 'sums', match: /-checksums\.txt$/ }
+  ],
+  sizes: 'short',
+  single: { link: 'download-github', hide: ['dl-files', 'dl-version'] },
+  locale: 'pl-PL',
+  strings: {
+    notInRelease: 'Nie ma w tym wydaniu',
+    notReleased: 'jeszcze nie wydane',
+    seeGitHub: 'zobacz GitHub',
+    releasesOnGitHub: 'Wydania na GitHubie'
+  }
+});
+</script>
+<script src="../../assets/visits.js" defer></script>
+</body>
+</html>

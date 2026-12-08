@@ -34,10 +34,18 @@
  *   locale: 'pl-PL'
  *   strings: { notInRelease, notReleased, seeGitHub, releasesOnGitHub }
  *
+ * A page may also ask for two things:
+ *   sizes: 'short'                   the size slots show the size alone, not
+ *                                    the file name before it
+ *   single: { link, hide: [ids] }    on failure, rather than relabel every
+ *                                    button, show the one link with id link,
+ *                                    pointed at the latest release, and hide
+ *                                    the elements whose ids hide lists
+ *
  * On any failure, and there are two worth naming, every button turns into a
- * link to the releases page, so the page is never left without a way to
- * download: the API is unreachable, or the unauthenticated rate limit of 60
- * requests per hour per IP address is spent.
+ * link to the releases page, or the single link takes their place, so the page
+ * is never left without a way to download: the API is unreachable, or the
+ * unauthenticated rate limit of 60 requests per hour per IP address is spent.
  */
 const RELEASES_REPO = 'Mysttic/Mysttic';
 const DEFAULT_STRINGS = {
@@ -136,7 +144,7 @@ function fill(release, prefix, files, config) {
     if (!asset) { size.textContent = strings(config).notInRelease; continue; }
     button.href = asset.browser_download_url;
     button.removeAttribute('aria-disabled');
-    size.textContent = asset.name + ' · ' + formatSize(asset.size);
+    size.textContent = (config.sizes === 'short' ? '' : asset.name + ' · ') + formatSize(asset.size);
   }
 }
 
@@ -151,7 +159,21 @@ function notYetReleased(config) {
   }
 }
 
+/* One link to the latest release in place of the buttons, when the page asks. */
+function showSingleLink(config) {
+  const link = config.single && document.getElementById(config.single.link);
+  if (!link) return false;
+  link.href = `https://github.com/${repoOf(config)}/releases/latest`;
+  link.hidden = false;
+  for (const id of config.single.hide || []) {
+    const el = document.getElementById(id);
+    if (el) el.hidden = true;
+  }
+  return true;
+}
+
 function linkToReleasesPage(config) {
+  if (showSingleLink(config)) return;
   const { version } = badge(config);
   if (version) version.textContent = strings(config).seeGitHub;
   const ids = new Set(config.files.map(f => f.id));

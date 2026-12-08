@@ -19,8 +19,8 @@ Projects and their tag prefixes:
 | mysttrainings up to 1.3.0 | `mysttic-trainings/` (a redirect, no tile) | `mysttic-trainings-v`, `mysttic-trainings-baza-v` |
 | mysttic-barcode-scanner | `mysttic-barcode-scanner/` | `mysttic-barcode-scanner-v` |
 | Tunnelbox | `tunnelbox/` (Docker Hub and its own releases) | `tunnelbox-v` (one last release, the bridge for 3.0.0) |
-| simple-rest | `simple-rest/` | `simple-rest-v` |
-| simple-hl7 | `simple-hl7/` | `simple-hl7-v` |
+| simple-rest | `simple-rest/` (its own releases) | `simple-rest-v` (one last release, for copies up to 1.3.0) |
+| simple-hl7 | `simple-hl7/` (its own releases) | `simple-hl7-v` (a copy of each release) |
 | MystticRock | `mystticrock/` (a Microsoft Store link) | `mystticrock-v` (reserved, no releases) |
 
 Chatt is in the Microsoft Store and on Google Play from 1.0.0, and its page
@@ -68,6 +68,20 @@ panel from 3.1.0 asks that repository. Copies of 3.0.0 still read
 time, and `tunnelbox-v3.1.0` stays for good, like the mysttrainings bridge:
 through it those copies reach 3.1.0, which reads the project's own releases
 from then on. The prefix stays reserved.
+
+simple-rest's code is public, so from 1.4.0 on its releases stay in its own
+repository, `Mysttic/simple-rest` (tag `vX.Y.Z`, the same four file names),
+where the updater of 1.4.0 and later reads them; its page and its tile in the
+readme read them there too. Copies up to 1.3.0 read `simple-rest-v` here and
+find nothing newer than `simple-rest-v1.3.0`, which stays: the Download
+section of the page tells their users to replace the file once. The prefix
+stays reserved.
+
+simple-hl7's code is public as well, and its releases are in
+`Mysttic/simple-hl7` (tag `vX.Y.Z`), which its page and its tile read. Its
+release workflow still copies each release here as `simple-hl7-v` and removes
+the one before; the program checks for no updates, so nothing depends on that
+copy.
 
 ## Projects that left the site
 
@@ -463,6 +477,25 @@ initDownloads({
 </script>
 ```
 
+When the API cannot be read, every button turns into a link to the releases
+page. A page that would rather show one way to download than a row of
+identical links passes `single`: the id of one link, hidden until then, and
+the ids of the elements it replaces. `sizes: 'short'` writes the size alone
+next to each button, without the file name. The simple-rest and simple-hl7
+pages use both:
+
+```html
+<script>
+initDownloads({
+  repo: 'Mysttic/simple-hl7',
+  tagPrefix: 'v',
+  files: [ /* win, linux, sums */ ],
+  sizes: 'short',
+  single: { link: 'download-github', hide: ['dl-files', 'dl-version'] }
+});
+</script>
+```
+
 A new project also joins as a card in `index.html` at the root; the shape to
 copy sits there as a comment. And it joins [the apps in the profile
 readme](#the-apps-in-the-profile-readme).
@@ -585,6 +618,7 @@ run scripts, and what they write is committed:
 | `scripts/make_save_link_page.py` | `save-link-to-notion/img/og.jpg`, `og-pl.jpg`, `img/shots/*.webp`, `img/icon.svg` | after changing the headline or a screenshot (needs Pillow with WebP and the save-link-to-notion repository; Segoe UI on Windows, Inter elsewhere) |
 | `scripts/make_page_shots.py` | `mystticrock/img/pl/*.jpg` | when the game's look changes (needs Pillow and the game's repository) |
 | `scripts/make_tunnelbox_shots.py` | `tunnelbox/img/*.png`, `tunnelbox/img/tiles/*.webp`, and the same under `tunnelbox/img/pl/` | when the panel's screenshots change (needs Pillow with WebP and the tunnelbox repository's `docs/img/`) |
+| `scripts/make_simple_pages.py` | `simple-rest/img/*.png`, `simple-hl7/img/*.png`, `img/tiles/*.webp` and `img/og.jpg`, `og-pl.jpg` of both | after a screenshot or a headline changes (needs Pillow with WebP and WOFF2, and the simple-rest and simple-hl7 repositories) |
 
 The sitemap leaves out a page that carries `noindex` and a page whose
 canonical link points elsewhere, so the directories kept for old addresses
@@ -706,6 +740,44 @@ are in English on both. `scripts/make_save_link_page.py` writes the
 screenshots, the icon and the link previews from the extension repository's
 `docs/`. `img/icon.png`, `save-tab.png`, `saved-list.png` and
 `ai-approval.png` stay for `scripts/apps.json` and the privacy policy.
+
+The simple-rest and simple-hl7 pages do not use `assets/style.css` either.
+The two programs are siblings, one file each that serves a page in the
+browser, but they are written for different readers and look nothing alike;
+like every other page, each one links back to the hub in its footer and to
+nothing else here. simple-rest's, in
+`simple-rest/page.css` and `page.js`, is for developers: the app's own dark,
+Cascadia Mono (SIL OFL 1.1, `simple-rest/fonts/`) for headings and code, and
+under the headline a working copy of the app's window, with collections, two
+environments, Send, the route a request takes through the program, cURL and
+history, all on sample answers, nothing sent. Between the headline and the
+window the three things people ask first: no account, the interface in the
+browser, one file to run. Below it why CORS never gets in the way, a
+schedule's token line running thirty times faster than the clock, the TCP
+console with its five framings, the screens with their titles alone and the
+downloads at the end. It is dark only, like the app. simple-hl7's, in `simple-hl7/page.css` and `page.js`, is
+for the people who connect hospital systems and accept integration gateways:
+a test record on white paper in IBM Plex Sans and Mono (SIL OFL 1.1,
+`simple-hl7/fonts/`), dark at night in the app's monitor colours, following
+the system or the choice made elsewhere on the site. Under the headline the
+same three facts and the program's screen drawn in markup, with its own view
+switch: Simple, Standard and Full hide what `public/js/view.js` in the
+program hides, and the parts of the screen turn on and off one by one, as in
+Custom (the screenshot of the Full view stands in without JavaScript). Then
+one ADT^A01 and its ACK, byte by byte with the control bytes boxed, the
+46.8 ms split on a ruler and the verdict stamped; the program on both sides
+of a gateway, a fault picker whose messages are the program's own warnings
+word for word, scenario 08's response times as a chart with a table under
+it, the nine scenarios as a test protocol, the CSV export, the screens and
+the downloads. Every sample uses patient data that belongs to nobody. The Polish
+versions live under `pl/simple-rest/` and `pl/simple-hl7/` and load
+everything from the English directories; the words the scripts write come
+from a JSON block in each page. simple-hl7's Polish page uses the scenario
+names and warnings the Polish interface shows, and its text keeps a
+one-letter word on the line of the word after it. `scripts/make_simple_pages.py`
+copies the screenshots from both repositories, cuts the gallery tiles and
+draws the link previews with the pages' own fonts; `simple-rest/img/tcp.png`
+is kept from 1.2.0, because the 1.4.0 screenshot has its top bar drawn twice.
 
 ## Updating from inside the app
 

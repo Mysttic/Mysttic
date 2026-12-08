@@ -38,14 +38,14 @@
     "name": "simple-rest",
     "icon": "simple-rest/img/icon.svg",
     "shot": ["simple-rest/img/promo.png"],
-    "releases": { "prefix": "simple-rest-v" }
+    "releases": { "repo": "Mysttic/simple-rest", "prefix": "v" }
   },
   {
     "id": "simple-hl7",
     "name": "simple-hl7",
     "icon": "simple-hl7/img/icon.svg",
     "shot": ["simple-hl7/img/promo.png"],
-    "releases": { "prefix": "simple-hl7-v" }
+    "releases": { "repo": "Mysttic/simple-hl7", "prefix": "v" }
   },
   {
     "id": "mystticrock",
