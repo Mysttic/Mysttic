@@ -582,6 +582,7 @@ run scripts, and what they write is committed:
 | `scripts/make_og_tunnelbox.py` | `tunnelbox/img/og.jpg`, `og-pl.jpg` | after changing the headline or the panel screenshot (needs Pillow and Windows fonts; `--fallback` draws with Inter and DejaVu Sans Mono elsewhere) |
 | `scripts/make_mysttrainings_page.py` | `mysttrainings/img/og.jpg`, `og-pl.jpg`, `img/people/*.webp`, `img/shots/*.webp`, `fonts/sora.woff2` | after changing the headline, a screenshot or a background photo (needs Pillow with WebP, fontTools with Brotli, and the mysttrainings repository) |
 | `scripts/make_scanner_page.py` | `mysttic-barcode-scanner/img/og.jpg`, `og-pl.jpg`, `img/shots/*.webp`, `img/device.webp`, `img/datamatrix.svg` | after changing the headline or a screenshot (needs Pillow with WebP and the scanner repository; Segoe UI and Consolas on Windows, Inter and DejaVu Sans Mono elsewhere) |
+| `scripts/make_save_link_page.py` | `save-link-to-notion/img/og.jpg`, `og-pl.jpg`, `img/shots/*.webp`, `img/icon.svg` | after changing the headline or a screenshot (needs Pillow with WebP and the save-link-to-notion repository; Segoe UI on Windows, Inter elsewhere) |
 | `scripts/make_page_shots.py` | `mystticrock/img/pl/*.jpg` | when the game's look changes (needs Pillow and the game's repository) |
 | `scripts/make_tunnelbox_shots.py` | `tunnelbox/img/*.png`, `tunnelbox/img/tiles/*.webp`, and the same under `tunnelbox/img/pl/` | when the panel's screenshots change (needs Pillow with WebP and the tunnelbox repository's `docs/img/`) |
 
@@ -671,6 +672,40 @@ loads everything from `mysttic-barcode-scanner/`.
 the link previews from the scanner repository's `docs/img/`. The demo video
 and its poster stay at `mysttic-barcode-scanner/img/mysttic-barcode-scanner-demo.mp4`
 and `img/demo-poster.jpg`, and `img/device.jpg` stays for the readme's belt.
+
+The Save Link to Notion page does not use `assets/style.css` either. Its
+look is in `save-link-to-notion/page.css` and `save-link-to-notion/page.js`,
+and it is meant not to look like any other page of the hub: it looks like a
+Notion page, because it is for people who keep what they read in Notion
+(articles to read later, sources for a paper, documentation), not for
+developers. A cover made of saved pages, the icon, the headline and the
+extension's facts as Notion properties; Notion's neutrals and tag colours,
+the system's sans, the icon's indigo only on the install button and the
+extension's own popup; dark at night, following the system or the choice
+made elsewhere on the site. Content uses the screen's width: up to 104rem
+for sections, 120rem for the playground. The playground comes first: a
+browser with four sample pages next to a Reading list database with Table,
+Gallery and Board views. Selecting a sentence shows a "Save selection to
+Notion" bubble, the toolbar icon opens a small popup (title, highlight,
+note, tags, Clip full article), Quick save saves in the background, a page
+saved twice updates its row, and a row opens in a side peek with its
+properties and any clipped text. It plays itself once when left alone, not
+when the system asks for less motion; without `page.js` it is a still
+picture with the table filled in. Every word the playground says comes from
+a JSON block in each page, so both languages share `page.js`. Below: the
+properties it fills, next to the settings screenshot; three kinds of list;
+every feature as a Notion table; the popup's screens in a grid that opens in
+a viewer; privacy as callouts and the setup as to-dos; questions as toggles.
+The page links to the Chrome Web Store and to `privacy.html`, the policy the
+store links to, which keeps its own plain look and stays in step with
+`PRIVACY.md` in the extension's repository. It names no licence and links
+nowhere into that repository, which is private. The Polish version lives
+under `pl/save-link-to-notion/` and loads everything from
+`save-link-to-notion/`; its sample pages are Polish, the extension's screens
+are in English on both. `scripts/make_save_link_page.py` writes the
+screenshots, the icon and the link previews from the extension repository's
+`docs/`. `img/icon.png`, `save-tab.png`, `saved-list.png` and
+`ai-approval.png` stay for `scripts/apps.json` and the privacy policy.
 
 ## Updating from inside the app
 
