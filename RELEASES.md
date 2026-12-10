@@ -626,9 +626,9 @@ stay out by themselves.
 
 Visits are counted by Cloudflare Web Analytics, which sets no cookies.
 `assets/visits.js` loads it, and only on the real domain, so a local preview
-counts nothing. Product pages load that script and say so in their footer.
-Privacy policies, terms and licence pages do not: they describe what the apps
-do, and none of the apps counts anything.
+counts nothing. Product pages and the home page load that script and say so
+in their footer. Privacy policies, terms and licence pages do not: they
+describe what the apps do, and none of the apps counts anything.
 
 The MystticRock page does not use `assets/style.css` and `assets/theme.js`.
 It has its own look in `mystticrock/page.css` and `mystticrock/page.js`, built
