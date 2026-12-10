@@ -2,9 +2,9 @@
 // nothing in the browser. It runs only on the real site, so previews and
 // local copies are not counted.
 //
-// Product pages load this file. Privacy policies, terms and licence pages do
-// not: they describe apps that have no analytics, and stay free of any counter
-// themselves.
+// Product pages and the home page load this file. Privacy policies, terms and
+// licence pages do not: they describe apps that have no analytics, and stay
+// free of any counter themselves.
 (function () {
   if (location.hostname !== 'programistticsolutions.com') return;
   var beacon = document.createElement('script');
