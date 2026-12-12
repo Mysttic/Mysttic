@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="108" viewBox="0 0 168 108" role="img" aria-label="Notion ZIP → PDF 1.0.0"><title>Notion ZIP → PDF 1.0.0</title><svg x="56" y="4" width="56" height="56" viewBox="0 0 64 64"><defs>
+    <linearGradient id="nzp-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b7cf0"/>
+      <stop offset="1" stop-color="#1f56c8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#nzp-bg)"/>
+  <rect x="22" y="11" width="27" height="36" rx="3" fill="#fff" fill-opacity=".35"/>
+  <rect x="15" y="15" width="27" height="38" rx="3" fill="#fff"/>
+  <g fill="#1f2f4f">
+    <rect x="20" y="25" width="9" height="3" rx="1.5"/>
+    <rect x="23" y="32" width="7" height="3" rx="1.5"/>
+    <rect x="23" y="39" width="8" height="3" rx="1.5"/>
+  </g>
+  <g fill="#2f6fde">
+    <rect x="34" y="25" width="3" height="3" rx=".8"/>
+    <rect x="34" y="32" width="3" height="3" rx=".8"/>
+    <rect x="34" y="39" width="3" height="3" rx=".8"/>
+  </g></svg><text x="84.0" y="80" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif" font-size="13" font-weight="600" fill="#c9d1d9" text-anchor="middle">Notion ZIP → PDF</text><text x="84.0" y="98" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif" font-size="12" font-weight="400" fill="#8b949e" text-anchor="middle"><tspan fill="#58a6ff" font-weight="600">v1.0.0</tspan><tspan> · Dec 1</tspan></text></svg>

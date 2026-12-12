@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="108" viewBox="0 0 168 108" role="img" aria-label="Chatt 1.0.2"><title>Chatt 1.0.2</title><svg x="56" y="4" width="56" height="56" viewBox="0 0 512 512"><defs>
+    <linearGradient id="tlo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6B45E0"/>
+      <stop offset="1" stop-color="#512BD4"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" ry="112" fill="url(#tlo)"/>
+  <rect x="92.16" y="102.4" width="256" height="174.08" rx="43.52" ry="43.52" fill="#ffffff" fill-opacity="0.549"/>
+  <rect x="163.84" y="225.28" width="256" height="163.84" rx="43.52" ry="43.52" fill="#ffffff"/>
+  <polygon points="204.8,378.88 204.8,450.56 286.72,384" fill="#ffffff"/></svg><text x="84.0" y="80" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif" font-size="13" font-weight="600" fill="#c9d1d9" text-anchor="middle">Chatt</text><text x="84.0" y="98" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif" font-size="12" font-weight="400" fill="#8b949e" text-anchor="middle"><tspan fill="#58a6ff" font-weight="600">v1.0.2</tspan><tspan> · Dec 2</tspan></text></svg>
