@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://programistticsolutions.com/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://programistticsolutions.com/chatt/</loc>
@@ -77,6 +77,13 @@
     <lastmod>2026-11-25</lastmod>
   </url>
   <url>
+    <loc>https://programistticsolutions.com/notion-zip-to-pdf/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/notion-zip-to-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/notion-zip-to-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/notion-zip-to-pdf/"/>
+  </url>
+  <url>
     <loc>https://programistticsolutions.com/pl/chatt/</loc>
     <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/chatt/"/>
@@ -103,6 +110,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/mysttrainings/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/mysttrainings/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/mysttrainings/"/>
+  </url>
+  <url>
+    <loc>https://programistticsolutions.com/pl/notion-zip-to-pdf/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://programistticsolutions.com/notion-zip-to-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/notion-zip-to-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/notion-zip-to-pdf/"/>
   </url>
   <url>
     <loc>https://programistticsolutions.com/pl/save-link-to-notion/</loc>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notion ZIP → PDF: strona Notion ze wszystkimi podstronami w jednym PDF</title>
+<meta name="description" content="Wrzuć eksport HTML strony z Notion i pobierz jeden PDF: każda podstrona to numerowany rozdział, ze spisem treści, numerami stron i zakładkami. Za darmo, bez rejestracji, z otwartym kodem, a na serwerze nic nie zostaje.">
+<link rel="canonical" href="https://programistticsolutions.com/pl/notion-zip-to-pdf/">
+<link rel="alternate" hreflang="en" href="https://programistticsolutions.com/notion-zip-to-pdf/">
+<link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/notion-zip-to-pdf/">
+<link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/notion-zip-to-pdf/">
+<script src="../../assets/lang.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProgramistticSolutions">
+<meta property="og:title" content="Notion ZIP → PDF: strona Notion ze wszystkimi podstronami w jednym PDF">
+<meta property="og:description" content="Wrzuć eksport HTML strony z Notion. Każda podstrona staje się numerowanym rozdziałem jednego PDF, ze spisem treści, numerami stron i zakładkami.">
+<meta property="og:url" content="https://programistticsolutions.com/pl/notion-zip-to-pdf/">
+<meta property="og:image" content="https://programistticsolutions.com/notion-zip-to-pdf/img/og-pl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Strona Notion ze wszystkimi podstronami w jednym PDF: spis treści z numerami stron, rozdział i okładka przekonwertowanego podręcznika">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../notion-zip-to-pdf/img/icon.svg">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../notion-zip-to-pdf/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../notion-zip-to-pdf/fonts/inter-latin-ext-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../notion-zip-to-pdf/page.css">
+<script src="../../assets/theme.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://programistticsolutions.com/pl/notion-zip-to-pdf/#app",
+  "name": "Notion ZIP → PDF",
+  "url": "https://programistticsolutions.com/pl/notion-zip-to-pdf/",
+  "description": "Zamienia eksport HTML strony z Notion razem z podstronami w jeden PDF z numerowanymi rozdziałami, spisem treści z numerami stron i zakładkami.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Dowolny, w przeglądarce",
+  "browserRequirements": "Wymaga JavaScriptu",
+  "image": "https://programistticsolutions.com/notion-zip-to-pdf/img/og-pl.jpg",
+  "license": "https://opensource.org/licenses/MIT",
+  "sameAs": ["https://github.com/Mysttic/notion-zip-to-pdf"],
+  "potentialAction": { "@type": "UseAction", "target": "https://notion-zip-to-pdf.programistticsolutions.com/" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+  "inLanguage": "pl",
+  "author": {
+    "@type": "Organization",
+    "name": "ProgramistticSolutions",
+    "url": "https://programistticsolutions.com/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#cover"><img src="../../notion-zip-to-pdf/img/icon.svg" alt="" width="24" height="24"><span>Notion ZIP → PDF</span></a>
+    <p class="counter" data-counter aria-hidden="true" hidden><span data-now>1</span> <span class="of">/</span> <span data-count>11</span></p>
+    <div class="right">
+      <a class="open" href="https://notion-zip-to-pdf.programistticsolutions.com/">Otwórz konwerter</a>
+      <div class="langs">
+        <a href="../../notion-zip-to-pdf/" hreflang="en" lang="en" data-lang="en" aria-label="English">EN</a>
+        <a href="./" hreflang="pl" lang="pl" data-lang="pl" aria-current="true" aria-label="Polski">PL</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="desk">
+  <nav class="marks" aria-label="Zakładki">
+    <p class="marks-head">Zakładki</p>
+    <ol>
+      <li><a href="#cover"><span class="n"></span>Notion ZIP → PDF</a></li>
+      <li><a href="#contents"><span class="n"></span>Spis treści</a></li>
+      <li><a href="#what"><span class="n">1</span>Co robi</a></li>
+      <li><a href="#try"><span class="n">2</span>Wypróbuj ustawienia</a></li>
+      <li><a href="#use"><span class="n">3</span>Jak go używać</a></li>
+      <li><a href="#sample"><span class="n">4</span>Przekonwertowany podręcznik</a></li>
+      <li><a href="#privacy"><span class="n">5</span>Co dzieje się z Twoimi notatkami</a></li>
+      <li><a href="#how"><span class="n">6</span>Jak to działa</a></li>
+      <li><a href="#limits"><span class="n">7</span>Ograniczenia</a></li>
+      <li><a href="#questions"><span class="n">8</span>Pytania</a></li>
+      <li><a href="#own"><span class="n">9</span>Uruchom własną kopię</a></li>
+    </ol>
+  </nav>
+
+<main id="main" class="pages">
+
+<section class="sheet cover" id="cover" aria-labelledby="cover-h" data-sheet>
+  <div class="cover-grid">
+    <div>
+      <img class="cover-icon" src="../../notion-zip-to-pdf/img/icon.svg" alt="" width="68" height="68">
+      <h1 id="cover-h">Notion ZIP&nbsp;→&nbsp;PDF</h1>
+      <p class="cover-sub">Strona Notion ze wszystkimi podstronami w&nbsp;jednym PDF.</p>
+      <p class="cover-more">Wrzuć eksport HTML strony. Każda podstrona staje się numerowanym rozdziałem, ze spisem treści, numerami stron i&nbsp;zakładkami.</p>
+      <p class="cover-meta">Za darmo · Bez rejestracji · Otwarty kod, MIT</p>
+      <div class="cta">
+        <a class="button" href="https://notion-zip-to-pdf.programistticsolutions.com/">Otwórz konwerter</a>
+        <a class="quiet" href="#sample">Zobacz przekonwertowany podręcznik ↓</a>
+      </div>
+    </div>
+    <figure class="fan" aria-label="Trzy strony przekonwertowanego podręcznika">
+      <img class="f1" src="../../notion-zip-to-pdf/img/pages/pl-05-s.webp" width="480" height="679" alt="Rozdział 2, Jak pracujemy, z obrazkiem, tabelą i rozwiniętymi listami">
+      <img class="f3" src="../../notion-zip-to-pdf/img/pages/pl-01-s.webp" width="480" height="679" alt="Okładka: ikona strony, tytuł i data">
+      <img class="f2" src="../../notion-zip-to-pdf/img/pages/pl-02-s.webp" width="480" height="679" alt="Spis treści: numerowane rozdziały z kropkami prowadzącymi i numerami stron">
+    </figure>
+  </div>
+</section>
+
+<nav class="sheet toc" id="contents" aria-labelledby="contents-h" data-sheet>
+  <h2 class="toc-title" id="contents-h">Spis treści</h2>
+  <ol>
+    <li class="l1"><a href="#what"><span class="tn">1</span><span class="text">Co robi</span><span class="dots"></span><span class="pg">3</span></a></li>
+    <li class="l2"><a href="#sections"><span class="tn">1.1</span><span class="text">Podstrony stają się rozdziałami</span><span class="dots"></span><span class="pg">3</span></a></li>
+    <li class="l2"><a href="#toc-pages"><span class="tn">1.2</span><span class="text">Spis treści z&nbsp;numerami stron</span><span class="dots"></span><span class="pg">3</span></a></li>
+    <li class="l2"><a href="#marks"><span class="tn">1.3</span><span class="text">Zakładki i&nbsp;działające odnośniki</span><span class="dots"></span><span class="pg">3</span></a></li>
+    <li class="l2"><a href="#look"><span class="tn">1.4</span><span class="text">Wygląda jak Notion</span><span class="dots"></span><span class="pg">3</span></a></li>
+    <li class="l2"><a href="#print"><span class="tn">1.5</span><span class="text">Gotowy do druku</span><span class="dots"></span><span class="pg">3</span></a></li>
+    <li class="l2"><a href="#nothing"><span class="tn">1.6</span><span class="text">Nic nie zostaje na serwerze</span><span class="dots"></span><span class="pg">3</span></a></li>
+    <li class="l1"><a href="#try"><span class="tn">2</span><span class="text">Wypróbuj ustawienia</span><span class="dots"></span><span class="pg">4</span></a></li>
+    <li class="l1"><a href="#use"><span class="tn">3</span><span class="text">Jak go używać</span><span class="dots"></span><span class="pg">5</span></a></li>
+    <li class="l2"><a href="#export"><span class="tn">3.1</span><span class="text">Wyeksportuj stronę z&nbsp;Notion</span><span class="dots"></span><span class="pg">5</span></a></li>
+    <li class="l2"><a href="#drop"><span class="tn">3.2</span><span class="text">Wrzuć ZIP do konwertera</span><span class="dots"></span><span class="pg">5</span></a></li>
+    <li class="l2"><a href="#get"><span class="tn">3.3</span><span class="text">Odbierz PDF</span><span class="dots"></span><span class="pg">5</span></a></li>
+    <li class="l1"><a href="#sample"><span class="tn">4</span><span class="text">Przekonwertowany podręcznik</span><span class="dots"></span><span class="pg">6</span></a></li>
+    <li class="l1"><a href="#privacy"><span class="tn">5</span><span class="text">Co dzieje się z&nbsp;Twoimi notatkami</span><span class="dots"></span><span class="pg">7</span></a></li>
+    <li class="l2"><a href="#small"><span class="tn">5.1</span><span class="text">Archiwum do 4&nbsp;MB</span><span class="dots"></span><span class="pg">7</span></a></li>
+    <li class="l2"><a href="#large"><span class="tn">5.2</span><span class="text">Archiwum powyżej 4&nbsp;MB</span><span class="dots"></span><span class="pg">7</span></a></li>
+    <li class="l2"><a href="#pdf"><span class="tn">5.3</span><span class="text">PDF</span><span class="dots"></span><span class="pg">7</span></a></li>
+    <li class="l2"><a href="#hosting"><span class="tn">5.4</span><span class="text">Co widzi hosting</span><span class="dots"></span><span class="pg">7</span></a></li>
+    <li class="l1"><a href="#how"><span class="tn">6</span><span class="text">Jak to działa</span><span class="dots"></span><span class="pg">8</span></a></li>
+    <li class="l1"><a href="#limits"><span class="tn">7</span><span class="text">Ograniczenia</span><span class="dots"></span><span class="pg">9</span></a></li>
+    <li class="l1"><a href="#questions"><span class="tn">8</span><span class="text">Pytania</span><span class="dots"></span><span class="pg">10</span></a></li>
+    <li class="l1"><a href="#own"><span class="tn">9</span><span class="text">Uruchom własną kopię</span><span class="dots"></span><span class="pg">11</span></a></li>
+  </ol>
+  <p class="folio">2</p>
+</nav>
+
+<section class="sheet" id="what" aria-labelledby="what-h" data-sheet>
+  <h2 id="what-h"><span class="num">1</span>Co robi</h2>
+  <p class="lead">Notion sam dobrze eksportuje do PDF pojedynczą stronę. Przy stronie z&nbsp;podstronami zwykle zostaje eksport HTML: folder osobnych plików, których nie da się łatwo wydrukować jako jeden dokument. To narzędzie bierze ten ZIP i&nbsp;składa z&nbsp;niego jeden dokument.</p>
+
+  <div class="tree" data-tree>
+    <figure class="tree-box">
+      <figcaption>ZIP z&nbsp;Notion</figcaption>
+      <ul class="files">
+        <li><i>📦</i><span>Export-2c51….zip</span></li>
+        <li class="d1" data-sec="sec-0"><i>📄</i><span>Podręcznik zespołu <span class="id">26cb…</span>.html</span></li>
+        <li class="d1"><i>📁</i><span>Podręcznik zespołu <span class="id">26cb…</span></span></li>
+        <li class="d2" data-sec="sec-1"><i>📄</i><span>Witamy <span class="id">b77f…</span>.html</span></li>
+        <li class="d2" data-sec="sec-2"><i>📄</i><span>Jak pracujemy <span class="id">9cba…</span>.html</span></li>
+        <li class="d2"><i>📁</i><span>Jak pracujemy <span class="id">9cba…</span></span></li>
+        <li class="d3"><i>🖼️</i><span>cykl.png</span></li>
+        <li class="d3" data-sec="sec-3"><i>📄</i><span>Spotkania <span class="id">b79f…</span>.html</span></li>
+        <li class="d3" data-sec="sec-4"><i>📄</i><span>Zapisujemy ustalenia <span class="id">b81a…</span>.html</span></li>
+        <li class="d3"><i>📁</i><span>Zapisujemy ustalenia <span class="id">b81a…</span></span></li>
+        <li class="d4 skip-file"><i>📊</i><span>Wzory <span class="id">40a6…</span>.csv, pomijany</span></li>
+        <li class="d4"><i>📁</i><span>Wzory <span class="id">40a6…</span></span></li>
+        <li class="d5" data-sec="sec-5"><i>📄</i><span>Notatka z&nbsp;decyzji <span class="id">4d45…</span>.html</span></li>
+        <li class="d5" data-sec="sec-6"><i>📄</i><span>Notatka ze spotkania <span class="id">1707…</span>.html</span></li>
+        <li class="d2" data-sec="sec-7"><i>📄</i><span>Pierwszy tydzień <span class="id">1170…</span>.html</span></li>
+        <li class="d2"><i>📁</i><span>Pierwszy tydzień <span class="id">1170…</span></span></li>
+        <li class="d3" data-sec="sec-8"><i>📄</i><span>Konta i&nbsp;narzędzia <span class="id">2d36…</span>.html</span></li>
+        <li class="d3"><i>📁</i><span>Konta i&nbsp;narzędzia <span class="id">2d36…</span></span></li>
+        <li class="d4" data-sec="sec-9"><i>📄</i><span>Podstawy bezpieczeństwa <span class="id">9a75…</span>.html</span></li>
+        <li class="d2" data-sec="sec-10"><i>📄</i><span>Urlopy <span class="id">a519…</span>.html</span></li>
+      </ul>
+    </figure>
+    <div class="arrow" aria-hidden="true">→</div>
+    <figure class="tree-box">
+      <figcaption>PDF</figcaption>
+      <ol class="outline" data-outline>
+        <li class="o1" data-sec="sec-0"><span>Podręcznik zespołu</span><span class="dots"></span><span class="pg">3</span></li>
+        <li class="o1" data-sec="sec-1"><span class="tn">1</span><span>Witamy</span><span class="dots"></span><span class="pg">4</span></li>
+        <li class="o1" data-sec="sec-2"><span class="tn">2</span><span>Jak pracujemy</span><span class="dots"></span><span class="pg">5</span></li>
+        <li class="o2" data-sec="sec-3"><span class="tn">2.1</span><span>Spotkania</span><span class="dots"></span><span class="pg">5</span></li>
+        <li class="o2" data-sec="sec-4"><span class="tn">2.2</span><span>Zapisujemy ustalenia</span><span class="dots"></span><span class="pg">5</span></li>
+        <li class="o3" data-sec="sec-5"><span class="tn">2.2.1</span><span>Notatka z&nbsp;decyzji</span><span class="dots"></span><span class="pg">6</span></li>
+        <li class="o3" data-sec="sec-6"><span class="tn">2.2.2</span><span>Notatka ze spotkania</span><span class="dots"></span><span class="pg">6</span></li>
+        <li class="o1" data-sec="sec-7"><span class="tn">3</span><span>Pierwszy tydzień</span><span class="dots"></span><span class="pg">7</span></li>
+        <li class="o2" data-sec="sec-8"><span class="tn">3.1</span><span>Konta i&nbsp;narzędzia</span><span class="dots"></span><span class="pg">7</span></li>
+        <li class="o3" data-sec="sec-9"><span class="tn">3.1.1</span><span>Podstawy bezpieczeństwa</span><span class="dots"></span><span class="pg">8</span></li>
+        <li class="o1" data-sec="sec-10"><span class="tn">4</span><span>Urlopy</span><span class="dots"></span><span class="pg">9</span></li>
+      </ol>
+    </figure>
+  </div>
+  <p class="small tree-note">Przykładowy podręcznik z&nbsp;rozdziału 4: trzynaście plików w&nbsp;zagnieżdżonych folderach po lewej, jeden dokument po prawej.</p>
+
+  <div class="facts">
+    <div>
+      <h3 id="sections"><span class="num">1.1</span>Podstrony stają się rozdziałami</h3>
+      <p>Foldery eksportu stają się rozdziałami numerowanymi 1, 1.1, 1.1.1, w&nbsp;kolejności, w&nbsp;jakiej każda strona linkuje do swoich podstron. Wiersze bazy danych osadzonej na stronie idą zaraz po stronie, która ją zawiera.</p>
+    </div>
+    <div>
+      <h3 id="toc-pages"><span class="num">1.2</span>Spis treści z&nbsp;numerami stron</h3>
+      <p>Każda pozycja pokazuje stronę, na której zaczyna się rozdział, i&nbsp;jest do niej odnośnikiem. Wybierasz, ile poziomów obejmuje i&nbsp;jaki ma nagłówek.</p>
+    </div>
+    <div>
+      <h3 id="marks"><span class="num">1.3</span>Zakładki i&nbsp;działające odnośniki</h3>
+      <p>Zakładki PDF odwzorowują drzewo rozdziałów i&nbsp;nagłówki w&nbsp;każdej stronie. Odnośnik z&nbsp;jednej strony Notion do drugiej przenosi do tego rozdziału w&nbsp;PDF.</p>
+    </div>
+    <div>
+      <h3 id="look"><span class="num">1.4</span>Wygląda jak Notion</h3>
+      <p>Drukuje z&nbsp;arkuszem stylów eksportu Notion: wyróżnienia, tabele, kod, listy zadań, kolumny, obrazy, ikony stron i&nbsp;równania zachowują swój wygląd. Listy rozwijane drukują się rozwinięte.</p>
+    </div>
+    <div>
+      <h3 id="print"><span class="num">1.5</span>Gotowy do druku</h3>
+      <p>A4 albo Letter, numery stron w&nbsp;stopce, okładka do wyboru i&nbsp;nowa strona przed każdym rozdziałem, przed każdą podstroną albo dopiero tam, gdzie kończy się treść.</p>
+    </div>
+    <div>
+      <h3 id="nothing"><span class="num">1.6</span>Nic nie zostaje na serwerze</h3>
+      <p>Archiwum jest przetwarzane w&nbsp;pamięci, a&nbsp;PDF wraca prosto do Ciebie. Bez konta, bez ciasteczek, bez analityki. Szczegóły w&nbsp;<a href="#privacy">rozdziale 5</a>.</p>
+    </div>
+  </div>
+  <p class="folio">3</p>
+</section>
+
+<section class="sheet landscape" id="try" aria-labelledby="try-h" data-sheet>
+  <h2 id="try-h"><span class="num">2</span>Wypróbuj ustawienia</h2>
+  <p class="lead">Ustawienia konwertera zastosowane do przykładowego podręcznika. Każdy numer strony poniżej to ten, który konwerter wpisał, gdy dostał właśnie te ustawienia.</p>
+
+  <div class="play">
+    <form data-settings hidden>
+      <fieldset class="settings">
+      <legend>Ustawienia dokumentu</legend>
+      <label class="field wide"><span>Tytuł dokumentu</span><input type="text" name="title" maxlength="200" placeholder="Domyślnie: tytuł strony głównej"></label>
+      <label class="field paper"><span>Rozmiar papieru</span><select name="format"><option value="A4">A4</option><option value="Letter">Letter</option></select></label>
+      <label class="field breaks"><span>Nowa strona</span><select name="pageBreaks"><option value="chapter">Przed każdym rozdziałem</option><option value="all">Przed każdą podstroną</option><option value="none">Tylko tam, gdzie kończy się treść</option></select></label>
+      <label class="check"><input type="checkbox" name="cover" checked><span>Okładka</span></label>
+      <label class="check"><input type="checkbox" name="numbering" checked><span>Numery rozdziałów (1, 1.1, 1.1.1)</span></label>
+      <label class="check"><input type="checkbox" name="toc" checked><span>Spis treści z&nbsp;numerami stron</span></label>
+      <label class="check"><input type="checkbox" name="drop" checked><span>Usuń z&nbsp;tekstu odnośniki do podstron</span></label>
+      <label class="field" data-toc-only><span>Nagłówek spisu treści</span><input type="text" name="tocTitle" maxlength="80" value="Spis treści"></label>
+      <label class="field" data-toc-only><span>Poziomy w&nbsp;spisie treści</span><select name="tocDepth"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <p class="note">Ostatnie z&nbsp;ustawień usuwa bloki „link do strony”, bo każda z&nbsp;tych podstron i&nbsp;tak pojawia się jako osobny rozdział. Konwerter ma interfejs po angielsku; ustawienia są tam w&nbsp;tej samej kolejności.</p>
+      </fieldset>
+    </form>
+
+    <div class="result" data-result>
+      <p class="result-head" data-head><b>Podręcznik zespołu.pdf</b><span>9 stron, A4</span></p>
+      <div class="tabs" role="tablist" aria-label="Co pokazać" data-tabs hidden>
+        <button type="button" role="tab" aria-selected="true" data-tab="toc">Strona spisu treści</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="marks">Zakładki</button>
+      </div>
+      <div class="leaf" data-leaf>
+        <img src="../../notion-zip-to-pdf/img/pages/pl-02.webp" width="1240" height="1754" alt="Strona spisu treści przykładu, wydrukowana przez konwerter z&nbsp;domyślnymi ustawieniami" loading="lazy" decoding="async">
+      </div>
+      <ol class="strip" data-strip aria-label="Strony PDF"></ol>
+    </div>
+  </div>
+  <p class="small play-note" data-js-only hidden>Małe strony pokazują, gdzie zaczyna się każdy rozdział; linie między nimi tylko szkicują tekst.</p>
+  <noscript><p class="small play-note">Bez JavaScriptu ustawień nie da się zmienić: to strona spisu treści wydrukowana przez konwerter z&nbsp;domyślnymi ustawieniami.</p></noscript>
+  <p class="folio">4</p>
+  <script type="application/json" id="play-words">{
+    "pages": { "one": "{n} strona", "few": "{n} strony", "many": "{n} stron", "other": "{n} strony" },
+    "file": "{title}.pdf",
+    "paper": "{pages}, {format}",
+    "noToc": "Bez spisu treści. PDF nadal ma zakładki.",
+    "page": "Strona {n}",
+    "cover": "Okładka"
+  }</script>
+</section>
+
+<section class="sheet" id="use" aria-labelledby="use-h" data-sheet>
+  <h2 id="use-h"><span class="num">3</span>Jak go używać</h2>
+  <div class="how">
+    <div>
+      <h3 id="export"><span class="num">3.1</span>Wyeksportuj stronę z&nbsp;Notion</h3>
+      <p>Otwórz stronę nadrzędną tego, co chcesz przekonwertować, potem <b>•••</b> w&nbsp;prawym górnym rogu i&nbsp;<b>Export</b>. Ustaw format HTML i&nbsp;włącz oba przełączniki dla podstron.</p>
+      <div class="dialog" aria-label="Ustawienia eksportu Notion, które mają znaczenie">
+        <div class="row"><b>Export format</b><span class="val">HTML</span></div>
+        <div class="row"><b>Include subpages</b><span class="switch" role="img" aria-label="Włączone"></span></div>
+        <div class="row"><b>Create folders for subpages</b><span class="switch" role="img" aria-label="Włączone"></span></div>
+        <span class="go" aria-hidden="true">Export</span>
+      </div>
+      <p class="small dialog-note">Pozostałe opcje zostaw bez zmian. Eksport bez folderów też zadziała: kolejność rozdziałów zostanie wtedy odczytana z&nbsp;odnośników do podstron.</p>
+    </div>
+    <div>
+      <h3 id="drop"><span class="num">3.2</span>Wrzuć ZIP do konwertera</h3>
+      <p>Przeciągnij pobrany ZIP na stronę konwertera tak, jak jest, bez rozpakowywania. Zmień ustawienia, jeśli chcesz, i&nbsp;kliknij <b>Convert to PDF</b>.</p>
+      <figure class="shot">
+        <a href="https://notion-zip-to-pdf.programistticsolutions.com/"><img src="../../notion-zip-to-pdf/img/app.webp" width="1320" height="1848" alt="Konwerter: wybrany ZIP, ustawienia dokumentu, przycisk Convert to PDF i&nbsp;gotowy plik" loading="lazy" decoding="async"></a>
+        <figcaption class="small">Konwerter, po angielsku, zaraz po przekonwertowaniu przykładowego podręcznika.</figcaption>
+      </figure>
+    </div>
+    <div class="step3">
+      <h3 id="get"><span class="num">3.3</span>Odbierz PDF</h3>
+      <p>PDF pobiera się sam, zwykle w&nbsp;kilka sekund. Eksport z&nbsp;wieloma dużymi obrazami może potrwać minutę lub dwie. Duże eksporty, które Notion dzieli na pliki <code>Export-…-Part-N.zip</code> w&nbsp;jednym archiwum, też są rozpakowywane.</p>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="button" href="https://notion-zip-to-pdf.programistticsolutions.com/">Otwórz konwerter</a>
+    <span class="quiet">Nie masz pod ręką eksportu z&nbsp;Notion? Weź przykład z&nbsp;rozdziału 4.</span>
+  </div>
+  <p class="folio">5</p>
+</section>
+
+<section class="sheet" id="sample" aria-labelledby="sample-h" data-sheet>
+  <h2 id="sample-h"><span class="num">4</span>Przekonwertowany podręcznik</h2>
+  <p class="lead">Podręcznik zespołu napisany w&nbsp;Notion, z&nbsp;podstronami, bazą danych, obrazkiem, tabelami i&nbsp;listami rozwijanymi, przekonwertowany z&nbsp;domyślnymi ustawieniami. Oto jego strony tak, jak wydrukował je konwerter. Kliknij, żeby zobaczyć całą.</p>
+  <ol class="gallery" data-gallery>
+    <li><a href="../../notion-zip-to-pdf/img/pages/pl-01.webp" data-gallery-item data-caption="Strona 1: okładka"><img src="../../notion-zip-to-pdf/img/pages/pl-01-s.webp" width="480" height="679" alt="Strona 1: okładka z&nbsp;ikoną strony, tytułem i&nbsp;datą" loading="lazy" decoding="async"><span class="cap"><b>1</b>Okładka</span></a></li>
+    <li><a href="../../notion-zip-to-pdf/img/pages/pl-02.webp" data-gallery-item data-caption="Strona 2: spis treści"><img src="../../notion-zip-to-pdf/img/pages/pl-02-s.webp" width="480" height="679" alt="Strona 2: spis treści z&nbsp;numerami rozdziałów, kropkami prowadzącymi i&nbsp;numerami stron" loading="lazy" decoding="async"><span class="cap"><b>2</b>Spis treści</span></a></li>
+    <li><a href="../../notion-zip-to-pdf/img/pages/pl-03.webp" data-gallery-item data-caption="Strona 3: strona główna"><img src="../../notion-zip-to-pdf/img/pages/pl-03-s.webp" width="480" height="679" alt="Strona 3: strona główna z&nbsp;wyróżnieniem i&nbsp;tabelą" loading="lazy" decoding="async"><span class="cap"><b>3</b>Podręcznik zespołu, strona główna</span></a></li>
+    <li><a href="../../notion-zip-to-pdf/img/pages/pl-04.webp" data-gallery-item data-caption="Strona 4: rozdział 1"><img src="../../notion-zip-to-pdf/img/pages/pl-04-s.webp" width="480" height="679" alt="Strona 4: rozdział 1, Witamy, z&nbsp;listą i&nbsp;cytatem" loading="lazy" decoding="async"><span class="cap"><b>4</b>1 Witamy</span></a></li>
+    <li><a href="../../notion-zip-to-pdf/img/pages/pl-05.webp" data-gallery-item data-caption="Strona 5: rozdział 2 i&nbsp;jego podrozdziały"><img src="../../notion-zip-to-pdf/img/pages/pl-05-s.webp" width="480" height="679" alt="Strona 5: rozdział 2 z&nbsp;obrazkiem, podrozdziały 2.1 i&nbsp;2.2, tabela i&nbsp;rozwinięte listy" loading="lazy" decoding="async"><span class="cap"><b>5</b>2 Jak pracujemy, 2.1, 2.2</span></a></li>
+    <li><a href="../../notion-zip-to-pdf/img/pages/pl-06.webp" data-gallery-item data-caption="Strona 6: wiersze bazy danych"><img src="../../notion-zip-to-pdf/img/pages/pl-06-s.webp" width="480" height="679" alt="Strona 6: tabela bazy danych, a&nbsp;po niej jej dwa wiersze jako podrozdziały 2.2.1 i&nbsp;2.2.2" loading="lazy" decoding="async"><span class="cap"><b>6</b>2.2.1, 2.2.2: wiersze bazy danych</span></a></li>
+    <li><a href="../../notion-zip-to-pdf/img/pages/pl-07.webp" data-gallery-item data-caption="Strona 7: rozdział 3 i&nbsp;podrozdział 3.1"><img src="../../notion-zip-to-pdf/img/pages/pl-07-s.webp" width="480" height="679" alt="Strona 7: rozdział 3 z&nbsp;listą zadań, kolumnami, tabelą i&nbsp;blokiem kodu" loading="lazy" decoding="async"><span class="cap"><b>7</b>3 Pierwszy tydzień, 3.1</span></a></li>
+    <li><a href="../../notion-zip-to-pdf/img/pages/pl-08.webp" data-gallery-item data-caption="Strona 8: podrozdział 3.1.1"><img src="../../notion-zip-to-pdf/img/pages/pl-08-s.webp" width="480" height="679" alt="Strona 8: podrozdział 3.1.1, Podstawy bezpieczeństwa" loading="lazy" decoding="async"><span class="cap"><b>8</b>3.1.1 Podstawy bezpieczeństwa</span></a></li>
+    <li><a href="../../notion-zip-to-pdf/img/pages/pl-09.webp" data-gallery-item data-caption="Strona 9: rozdział 4, od nowej strony"><img src="../../notion-zip-to-pdf/img/pages/pl-09-s.webp" width="480" height="679" alt="Strona 9: rozdział 4, Urlopy, od nowej strony" loading="lazy" decoding="async"><span class="cap"><b>9</b>4 Urlopy</span></a></li>
+  </ol>
+  <div class="downloads">
+    <a class="button" href="../../notion-zip-to-pdf/sample/podrecznik-zespolu.pdf" download data-size="pdf">Pobierz PDF <small>9 stron, 152 kB</small></a>
+    <a class="button ghost" href="../../notion-zip-to-pdf/sample/podrecznik-zespolu.zip" download data-size="zip">Pobierz ZIP <small>66 kB</small></a>
+  </div>
+  <p class="small">ZIP to eksport, z&nbsp;którego powstał ten PDF. Wrzuć go do konwertera, żeby zobaczyć, jak to działa, albo otwórz PDF i&nbsp;wypróbuj zakładki i&nbsp;odnośniki.</p>
+  <p class="folio">6</p>
+</section>
+
+<section class="sheet" id="privacy" aria-labelledby="privacy-h" data-sheet>
+  <h2 id="privacy-h"><span class="num">5</span>Co dzieje się z&nbsp;Twoimi notatkami</h2>
+  <p class="lead">Konwerter niczego nie przechowuje po konwersji. Nie ma kont, nie ustawia ciasteczek i&nbsp;niczego nie liczy. Udana konwersja nie zostawia nic w&nbsp;jego logach.</p>
+
+  <div class="route" aria-label="Droga archiwum przez konwerter">
+    <div class="route-row"><b>Do 4&nbsp;MB</b><span class="hop">Twoja przeglądarka</span><span class="to">→</span><span class="hop">Pamięć serwera</span><span class="to">→</span><span class="hop">PDF do Twojej przeglądarki</span></div>
+    <div class="route-row"><b>Powyżej 4&nbsp;MB</b><span class="hop">Twoja przeglądarka</span><span class="to">→</span><span class="hop store">Prywatny magazyn<small>usuwany zaraz potem</small></span><span class="to">→</span><span class="hop">Pamięć serwera</span><span class="to">→</span><span class="hop">PDF do Twojej przeglądarki</span></div>
+  </div>
+
+  <div class="notes-list">
+    <h3 id="small"><span class="num">5.1</span>Archiwum do 4&nbsp;MB</h3>
+    <p>Jedzie w&nbsp;żądaniu konwersji i&nbsp;zostaje w&nbsp;pamięci funkcji serwera. Strony są łączone i&nbsp;drukowane w&nbsp;pamięci, PDF wraca w&nbsp;odpowiedzi, a&nbsp;nic nie trafia na dysk ani do żadnego magazynu. Przeglądarka, która drukuje PDF, ma wyłączoną pamięć podręczną i&nbsp;dostaje każdy plik z&nbsp;pamięci; jej tymczasowy profil jest usuwany, gdy zamyka się po każdej konwersji.</p>
+    <h3 id="large"><span class="num">5.2</span>Archiwum powyżej 4&nbsp;MB</h3>
+    <p>Funkcje Vercel przyjmują najwyżej 4,5&nbsp;MB na żądanie, więc Twoja przeglądarka najpierw wysyła archiwum do prywatnego magazynu Vercel Blob pod losową nazwą. Prywatny oznacza brak publicznego adresu: odczytać go może tylko serwer konwertera. Konwersja odczytuje plik i&nbsp;od razu go usuwa, niezależnie od tego, czy się udała. Jeśli konwersja w&nbsp;ogóle nie ruszy, bo na przykład karta została zamknięta w&nbsp;trakcie wysyłania, plik usuwa się sam, najpóźniej po 2&nbsp;dniach.</p>
+    <h3 id="pdf"><span class="num">5.3</span>PDF</h3>
+    <p>Trafia do Twojej przeglądarki i&nbsp;tylko tam zostaje, w&nbsp;pamięci, dopóki go nie pobierzesz albo nie zamkniesz strony.</p>
+    <h3 id="hosting"><span class="num">5.4</span>Co widzi hosting</h3>
+    <p>Vercel prowadzi standardowe logi żądań, takie jak czas, adres i&nbsp;status odpowiedzi. Konwerter działa w&nbsp;regionie Vercel <code>iad1</code>, w&nbsp;Waszyngtonie, w&nbsp;USA. Obrazek, do którego eksport tylko linkuje, czyli osadzony w&nbsp;Notion z&nbsp;adresu internetowego, serwer pobiera podczas drukowania PDF, więc ta strona widzi żądanie od Vercel, a&nbsp;nie od Ciebie. Nic więcej nie wychodzi: skrypty z&nbsp;archiwum nigdy się nie uruchamiają, a&nbsp;każde inne żądanie jest blokowane.</p>
+  </div>
+  <div class="callout c-blue"><span aria-hidden="true">🔒</span><p>Dla pełnej kontroli uruchom konwerter na własnym komputerze albo wdróż własną kopię. Zobacz <a href="#own">rozdział 9</a>.</p></div>
+  <p class="folio">7</p>
+</section>
+
+<section class="sheet" id="how" aria-labelledby="how-h" data-sheet>
+  <h2 id="how-h"><span class="num">6</span>Jak to działa</h2>
+  <p class="lead">Pięć kroków, wszystkie w&nbsp;pamięci, od ZIP do PDF.</p>
+  <ol class="pipe" aria-hidden="true">
+    <li><b>Rozpakuj</b>ZIP</li>
+    <li><b>Odtwórz</b>drzewo stron</li>
+    <li><b>Złóż</b>jeden dokument</li>
+    <li><b>Wydrukuj</b>w&nbsp;Chromium</li>
+    <li><b>Ponumeruj</b>strony</li>
+  </ol>
+  <ol>
+    <li><b>Rozpakowanie.</b> ZIP jest rozpakowywany w&nbsp;pamięci. Zostają tylko strony i&nbsp;obrazy; załączniki i&nbsp;kopie CSV baz danych są pomijane. Zagnieżdżone części eksportu są otwierane, ścieżki wychodzące poza archiwum odrzucane, a&nbsp;rozmiar i&nbsp;liczba plików sprawdzane.</li>
+    <li><b>Odtworzenie drzewa.</b> Notion trzyma podstrony pliku <code>Strona abc123.html</code> w&nbsp;folderze <code>Strona abc123/</code>, więc rodzicem każdej strony jest najbliższy folder, który ma plik HTML o&nbsp;tej samej nazwie. Eksporty bez folderów korzystają z&nbsp;odnośników do podstron. Podstrony idą w&nbsp;kolejności, w&nbsp;jakiej linkuje do nich rodzic; strony, do których nikt nie linkuje, trafiają na koniec.</li>
+    <li><b>Złożenie.</b> Wszystkie strony trafiają do jednego dokumentu HTML, każda jako rozdział z&nbsp;numerem. Nagłówki w&nbsp;stronie schodzą poniżej poziomu jej tytułu, odnośniki między stronami stają się odnośnikami wewnątrz dokumentu, a&nbsp;skrypty, ramki, formularze i&nbsp;obsługa zdarzeń są usuwane.</li>
+    <li><b>Druk.</b> Chromium bez okna drukuje dokument z&nbsp;wyłączonym JavaScriptem, a&nbsp;każdy plik, o&nbsp;który prosi, dostaje z&nbsp;pamięci. Czcionki są dołączone, Inter i&nbsp;JetBrains Mono, a&nbsp;do ikon stron Twemoji, więc PDF wygląda tak samo, gdziekolwiek powstaje.</li>
+    <li><b>Numeracja stron.</b> Pierwszy wydruk tylko mierzy: mówi, na której stronie zaczyna się każdy rozdział. Te numery trafiają do spisu treści, dokument jest drukowany ponownie, a&nbsp;zakładki dodawane z&nbsp;drzewa rozdziałów.</li>
+  </ol>
+  <p class="folio">8</p>
+</section>
+
+<section class="sheet" id="limits" aria-labelledby="limits-h" data-sheet>
+  <h2 id="limits-h"><span class="num">7</span>Ograniczenia</h2>
+  <ul class="limits">
+    <li><b>Rozmiar</b><span>ZIP do 100&nbsp;MB i&nbsp;do 400&nbsp;MB po rozpakowaniu.</span></li>
+    <li><b>Czas</b><span>Kilka sekund dla większości eksportów. Taki z&nbsp;mnóstwem dużych obrazów może potrwać minutę lub dwie.</span></li>
+    <li><b>Format</b><span>Tylko eksport HTML z&nbsp;Notion. Eksport Markdown &amp; CSV ani własny PDF z&nbsp;Notion nie są odczytywane.</span></li>
+    <li><b>Bloki kodu</b><span>Tracą kolorowanie składni: eksport Notion koloruje je skryptem, a&nbsp;skrypty tu się nie uruchamiają.</span></li>
+    <li><b>Chiński, japoński, koreański</b><span>Publiczny konwerter nie ma do nich czcionek, więc taki tekst może się nie wydrukować. Kopia uruchomiona na Twoim komputerze używa jego czcionek.</span></li>
+    <li><b>Wiele naraz</b><span>Gdy z&nbsp;jednego adresu w&nbsp;krótkim czasie rusza wiele konwersji, konwerter prosi, żeby poczekać kilka minut.</span></li>
+  </ul>
+  <p class="folio">9</p>
+</section>
+
+<section class="sheet" id="questions" aria-labelledby="questions-h" data-sheet>
+  <h2 id="questions-h"><span class="num">8</span>Pytania</h2>
+  <p class="lead">Listy rozwijane z&nbsp;Notion wychodzą z&nbsp;konwertera rozwinięte. Te odpowiedzi też.</p>
+  <div class="qa">
+    <h3>Czy to coś kosztuje?</h3>
+    <p>Nie. Nie trzeba zakładać konta ani niczego płacić, a&nbsp;kod jest otwarty, na licencji MIT.</p>
+    <h3>Czy muszę najpierw rozpakować ZIP?</h3>
+    <p>Nie. Wrzuć go tak, jak dał Ci go Notion. Eksporty, które Notion dzieli na kilka części w&nbsp;jednym ZIP, też są rozpakowywane.</p>
+    <h3>Co dzieje się z&nbsp;bazami danych?</h3>
+    <p>Wiersze bazy osadzonej na stronie idą zaraz po stronie, która ją zawiera, jako jej podrozdziały, w&nbsp;kolejności tabeli z&nbsp;eksportu. Kopie CSV, które dodaje Notion, są pomijane.</p>
+    <h3>Czy odnośniki między moimi stronami nadal działają?</h3>
+    <p>Tak. Odnośnik z&nbsp;jednej strony do drugiej przenosi do tego rozdziału w&nbsp;PDF, a&nbsp;spis treści linkuje do każdego rozdziału, który wymienia. Odnośniki do stron internetowych zostają bez zmian.</p>
+    <h3>Czy nagłówek spisu treści może być po polsku?</h3>
+    <p>Tak. Ustawienie Table of contents heading przyjmuje dowolny tekst, na przykład „Spis treści”, a&nbsp;Document title zastępuje tytuł na okładce.</p>
+    <h3>Czy mogę przekonwertować pojedynczą stronę, bez podstron?</h3>
+    <p>Tak, choć własny eksport PDF z&nbsp;Notion robi to już dobrze. Tutaj strona dostaje okładkę, style druku konwertera i&nbsp;zakładki dla swoich nagłówków.</p>
+    <h3>Czy to narzędzie od Notion?</h3>
+    <p>Nie. To niezależne narzędzie z&nbsp;otwartym kodem. Nie jest powiązane z&nbsp;Notion Labs, Inc. ani przez nią wspierane.</p>
+  </div>
+  <p class="folio">10</p>
+</section>
+
+<section class="sheet" id="own" aria-labelledby="own-h" data-sheet>
+  <h2 id="own-h"><span class="num">9</span>Uruchom własną kopię</h2>
+  <p class="lead">Kod jest na GitHubie, na licencji MIT: przeczytaj go, uruchom u&nbsp;siebie albo wdróż własną kopię.</p>
+  <div class="own-grid">
+    <div>
+      <h3>Na Twoim komputerze</h3>
+      <p>Potrzebny jest Node.js 22 i&nbsp;Google Chrome.</p>
+      <pre class="code">npm install
+npm run dev</pre>
+      <p>Otwórz <code>http://localhost:3000</code>. Lokalnie nie ma limitu 4&nbsp;MB i&nbsp;nie jest potrzebny żaden magazyn. Jeśli Chrome nie zostanie znaleziony, wskaż go zmienną <code>CHROME_PATH</code> w&nbsp;pliku <code>.env.local</code>, albo podaj Edge.</p>
+    </div>
+    <div>
+      <h3>Na Vercel</h3>
+      <p>Zaimportuj repozytorium w&nbsp;Vercel; Next.js zostanie wykryty i&nbsp;nie trzeba nic ustawiać. Archiwa do 4&nbsp;MB działają od razu. Dla większych utwórz prywatny magazyn Blob i&nbsp;podłącz go do projektu:</p>
+      <pre class="code">vercel blob create-store notion-zip-uploads --access private --yes</pre>
+      <p><code>MAX_ZIP_MB</code> i&nbsp;<code>MAX_UNZIPPED_MB</code> zmieniają limity rozmiaru.</p>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="button" href="https://github.com/Mysttic/notion-zip-to-pdf">Kod na GitHubie</a>
+    <a class="button ghost" href="https://notion-zip-to-pdf.programistticsolutions.com/">Otwórz konwerter</a>
+  </div>
+  <p class="folio">11</p>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mysttic</span>
+    <a href="https://github.com/Mysttic/notion-zip-to-pdf">Kod źródłowy, MIT</a>
+    <a href="../../">Więcej od ProgramistticSolutions</a>
+    <span>Ta strona liczy odwiedziny bez ciasteczek. Konwerter niczego nie liczy.</span>
+    <span>Notion jest znakiem towarowym Notion Labs, Inc. To narzędzie nie jest powiązane z&nbsp;Notion.</span>
+  </div>
+</footer>
+
+<dialog class="viewer" aria-label="Strona przykładowego PDF">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="close" type="button" aria-label="Zamknij">×</button>
+  <button class="nav prev" type="button" aria-label="Poprzednia strona">‹</button>
+  <button class="nav next" type="button" aria-label="Następna strona">›</button>
+</dialog>
+
+<script src="../../notion-zip-to-pdf/samples.js"></script>
+<script src="../../notion-zip-to-pdf/page.js"></script>
+<script src="../../assets/visits.js" defer></script>
+</body>
+</html>

@@ -30,6 +30,7 @@
   <a href="https://programistticsolutions.com/simple-hl7/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-simple-hl7-dark.svg"><img alt="simple-hl7, an HL7 gateway tester that is one file" src="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-simple-hl7.svg"></picture></a>
   <a href="https://programistticsolutions.com/mystticrock/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-mystticrock-dark.svg"><img alt="MystticRock, a rhythm game for a real guitar or bass" src="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-mystticrock.svg"></picture></a>
   <a href="https://programistticsolutions.com/save-link-to-notion/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-save-link-to-notion-dark.svg"><img alt="Save Link to Notion, a browser extension that saves pages to your Notion" src="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-save-link-to-notion.svg"></picture></a>
+  <a href="https://programistticsolutions.com/notion-zip-to-pdf/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-notion-zip-to-pdf-dark.svg"><img alt="Notion ZIP → PDF, a Notion page with all its subpages in one PDF" src="https://raw.githubusercontent.com/Mysttic/Mysttic/stats/app-notion-zip-to-pdf.svg"></picture></a>
 </div>
 
 ## 🏁 Contributions
