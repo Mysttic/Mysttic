@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notion ZIP → PDF: a Notion page with all its subpages, in one PDF</title>
+<meta name="description" content="Drop the HTML export of a Notion page and get one PDF: every subpage a numbered section, with a table of contents, page numbers and bookmarks. Free, no sign-up, open source, and nothing is kept on the server.">
+<link rel="canonical" href="https://programistticsolutions.com/notion-zip-to-pdf/">
+<link rel="alternate" hreflang="en" href="https://programistticsolutions.com/notion-zip-to-pdf/">
+<link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/notion-zip-to-pdf/">
+<link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/notion-zip-to-pdf/">
+<script src="../assets/lang.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProgramistticSolutions">
+<meta property="og:title" content="Notion ZIP → PDF: a Notion page with all its subpages, in one PDF">
+<meta property="og:description" content="Drop the HTML export of a Notion page. Every subpage becomes a numbered section of one PDF, with a table of contents, page numbers and bookmarks.">
+<meta property="og:url" content="https://programistticsolutions.com/notion-zip-to-pdf/">
+<meta property="og:image" content="https://programistticsolutions.com/notion-zip-to-pdf/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Notion page with all its subpages, in one PDF: the contents with page numbers, a chapter and the cover of a converted handbook">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css">
+<script src="../assets/theme.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://programistticsolutions.com/notion-zip-to-pdf/#app",
+  "name": "Notion ZIP → PDF",
+  "url": "https://programistticsolutions.com/notion-zip-to-pdf/",
+  "description": "Turns the HTML export of a Notion page with subpages into one PDF with numbered sections, a table of contents with page numbers and bookmarks.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any, in a web browser",
+  "browserRequirements": "Requires JavaScript",
+  "image": "https://programistticsolutions.com/notion-zip-to-pdf/img/og.jpg",
+  "license": "https://opensource.org/licenses/MIT",
+  "sameAs": ["https://github.com/Mysttic/notion-zip-to-pdf"],
+  "potentialAction": { "@type": "UseAction", "target": "https://notion-zip-to-pdf.programistticsolutions.com/" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": {
+    "@type": "Organization",
+    "name": "ProgramistticSolutions",
+    "url": "https://programistticsolutions.com/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#cover"><img src="img/icon.svg" alt="" width="24" height="24"><span>Notion ZIP → PDF</span></a>
+    <p class="counter" data-counter aria-hidden="true" hidden><span data-now>1</span> <span class="of">/</span> <span data-count>11</span></p>
+    <div class="right">
+      <a class="open" href="https://notion-zip-to-pdf.programistticsolutions.com/">Open the converter</a>
+      <div class="langs">
+        <a href="./" hreflang="en" lang="en" data-lang="en" aria-current="true" aria-label="English">EN</a>
+        <a href="../pl/notion-zip-to-pdf/" hreflang="pl" lang="pl" data-lang="pl" aria-label="Polski">PL</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="desk">
+  <nav class="marks" aria-label="Bookmarks">
+    <p class="marks-head">Bookmarks</p>
+    <ol>
+      <li><a href="#cover"><span class="n"></span>Notion ZIP → PDF</a></li>
+      <li><a href="#contents"><span class="n"></span>Contents</a></li>
+      <li><a href="#what"><span class="n">1</span>What it does</a></li>
+      <li><a href="#try"><span class="n">2</span>Try the settings</a></li>
+      <li><a href="#use"><span class="n">3</span>How to use it</a></li>
+      <li><a href="#sample"><span class="n">4</span>A converted handbook</a></li>
+      <li><a href="#privacy"><span class="n">5</span>What happens to your notes</a></li>
+      <li><a href="#how"><span class="n">6</span>How it works</a></li>
+      <li><a href="#limits"><span class="n">7</span>Limits</a></li>
+      <li><a href="#questions"><span class="n">8</span>Questions</a></li>
+      <li><a href="#own"><span class="n">9</span>Run your own copy</a></li>
+    </ol>
+  </nav>
+
+<main id="main" class="pages">
+
+<section class="sheet cover" id="cover" aria-labelledby="cover-h" data-sheet>
+  <div class="cover-grid">
+    <div>
+      <img class="cover-icon" src="img/icon.svg" alt="" width="68" height="68">
+      <h1 id="cover-h">Notion ZIP&nbsp;→&nbsp;PDF</h1>
+      <p class="cover-sub">A Notion page with all its subpages, in one PDF.</p>
+      <p class="cover-more">Drop the HTML export of a page. Every subpage becomes a numbered section, with a table of contents, page numbers and bookmarks.</p>
+      <p class="cover-meta">Free · No sign-up · Open source, MIT</p>
+      <div class="cta">
+        <a class="button" href="https://notion-zip-to-pdf.programistticsolutions.com/">Open the converter</a>
+        <a class="quiet" href="#sample">See a converted handbook ↓</a>
+      </div>
+    </div>
+    <figure class="fan" aria-label="Three pages of a converted handbook">
+      <img class="f1" src="img/pages/en-05-s.webp" width="480" height="679" alt="Chapter 2, How we work, with a picture, a table and toggles printed open">
+      <img class="f3" src="img/pages/en-01-s.webp" width="480" height="679" alt="The cover: the page icon, the title and the date">
+      <img class="f2" src="img/pages/en-02-s.webp" width="480" height="679" alt="The contents: numbered sections with dotted leaders and page numbers">
+    </figure>
+  </div>
+</section>
+
+<nav class="sheet toc" id="contents" aria-labelledby="contents-h" data-sheet>
+  <h2 class="toc-title" id="contents-h">Contents</h2>
+  <ol>
+    <li class="l1"><a href="#what"><span class="tn">1</span><span class="text">What it does</span><span class="dots"></span><span class="pg">3</span></a></li>
+    <li class="l2"><a href="#sections"><span class="tn">1.1</span><span class="text">Subpages become sections</span><span class="dots"></span><span class="pg">3</span></a></li>
+    <li class="l2"><a href="#toc-pages"><span class="tn">1.2</span><span class="text">A table of contents with page numbers</span><span class="dots"></span><span class="pg">3</span></a></li>
+    <li class="l2"><a href="#marks"><span class="tn">1.3</span><span class="text">Bookmarks and working links</span><span class="dots"></span><span class="pg">3</span></a></li>
+    <li class="l2"><a href="#look"><span class="tn">1.4</span><span class="text">Looks like Notion</span><span class="dots"></span><span class="pg">3</span></a></li>
+    <li class="l2"><a href="#print"><span class="tn">1.5</span><span class="text">Ready to print</span><span class="dots"></span><span class="pg">3</span></a></li>
+    <li class="l2"><a href="#nothing"><span class="tn">1.6</span><span class="text">Nothing stays on the server</span><span class="dots"></span><span class="pg">3</span></a></li>
+    <li class="l1"><a href="#try"><span class="tn">2</span><span class="text">Try the settings</span><span class="dots"></span><span class="pg">4</span></a></li>
+    <li class="l1"><a href="#use"><span class="tn">3</span><span class="text">How to use it</span><span class="dots"></span><span class="pg">5</span></a></li>
+    <li class="l2"><a href="#export"><span class="tn">3.1</span><span class="text">Export the page from Notion</span><span class="dots"></span><span class="pg">5</span></a></li>
+    <li class="l2"><a href="#drop"><span class="tn">3.2</span><span class="text">Drop the ZIP on the converter</span><span class="dots"></span><span class="pg">5</span></a></li>
+    <li class="l2"><a href="#get"><span class="tn">3.3</span><span class="text">Get the PDF</span><span class="dots"></span><span class="pg">5</span></a></li>
+    <li class="l1"><a href="#sample"><span class="tn">4</span><span class="text">A converted handbook</span><span class="dots"></span><span class="pg">6</span></a></li>
+    <li class="l1"><a href="#privacy"><span class="tn">5</span><span class="text">What happens to your notes</span><span class="dots"></span><span class="pg">7</span></a></li>
+    <li class="l2"><a href="#small"><span class="tn">5.1</span><span class="text">An archive up to 4 MB</span><span class="dots"></span><span class="pg">7</span></a></li>
+    <li class="l2"><a href="#large"><span class="tn">5.2</span><span class="text">An archive above 4 MB</span><span class="dots"></span><span class="pg">7</span></a></li>
+    <li class="l2"><a href="#pdf"><span class="tn">5.3</span><span class="text">The PDF</span><span class="dots"></span><span class="pg">7</span></a></li>
+    <li class="l2"><a href="#hosting"><span class="tn">5.4</span><span class="text">What the hosting sees</span><span class="dots"></span><span class="pg">7</span></a></li>
+    <li class="l1"><a href="#how"><span class="tn">6</span><span class="text">How it works</span><span class="dots"></span><span class="pg">8</span></a></li>
+    <li class="l1"><a href="#limits"><span class="tn">7</span><span class="text">Limits</span><span class="dots"></span><span class="pg">9</span></a></li>
+    <li class="l1"><a href="#questions"><span class="tn">8</span><span class="text">Questions</span><span class="dots"></span><span class="pg">10</span></a></li>
+    <li class="l1"><a href="#own"><span class="tn">9</span><span class="text">Run your own copy</span><span class="dots"></span><span class="pg">11</span></a></li>
+  </ol>
+  <p class="folio">2</p>
+</nav>
+
+<section class="sheet" id="what" aria-labelledby="what-h" data-sheet>
+  <h2 id="what-h"><span class="num">1</span>What it does</h2>
+  <p class="lead">Notion's own PDF export works well for a single page. For a page with subpages you usually end up with the HTML export: a folder of separate files that is hard to print as one document. This tool takes that ZIP and builds the one document out of it.</p>
+
+  <div class="tree" data-tree>
+    <figure class="tree-box">
+      <figcaption>The ZIP from Notion</figcaption>
+      <ul class="files">
+        <li><i>📦</i><span>Export-2c51….zip</span></li>
+        <li class="d1" data-sec="sec-0"><i>📄</i><span>Team handbook <span class="id">e1d0…</span>.html</span></li>
+        <li class="d1"><i>📁</i><span>Team handbook <span class="id">e1d0…</span></span></li>
+        <li class="d2" data-sec="sec-1"><i>📄</i><span>Welcome <span class="id">8321…</span>.html</span></li>
+        <li class="d2" data-sec="sec-2"><i>📄</i><span>How we work <span class="id">1ef1…</span>.html</span></li>
+        <li class="d2"><i>📁</i><span>How we work <span class="id">1ef1…</span></span></li>
+        <li class="d3"><i>🖼️</i><span>cycle.png</span></li>
+        <li class="d3" data-sec="sec-3"><i>📄</i><span>Meetings <span class="id">2fd5…</span>.html</span></li>
+        <li class="d3" data-sec="sec-4"><i>📄</i><span>Writing things down <span class="id">e8e8…</span>.html</span></li>
+        <li class="d3"><i>📁</i><span>Writing things down <span class="id">e8e8…</span></span></li>
+        <li class="d4 skip-file"><i>📊</i><span>Guides <span class="id">4538…</span>.csv, skipped</span></li>
+        <li class="d4"><i>📁</i><span>Guides <span class="id">4538…</span></span></li>
+        <li class="d5" data-sec="sec-5"><i>📄</i><span>Decision notes <span class="id">38e2…</span>.html</span></li>
+        <li class="d5" data-sec="sec-6"><i>📄</i><span>Meeting notes <span class="id">9c5e…</span>.html</span></li>
+        <li class="d2" data-sec="sec-7"><i>📄</i><span>Your first week <span class="id">a999…</span>.html</span></li>
+        <li class="d2"><i>📁</i><span>Your first week <span class="id">a999…</span></span></li>
+        <li class="d3" data-sec="sec-8"><i>📄</i><span>Accounts and tools <span class="id">2d6c…</span>.html</span></li>
+        <li class="d3"><i>📁</i><span>Accounts and tools <span class="id">2d6c…</span></span></li>
+        <li class="d4" data-sec="sec-9"><i>📄</i><span>Security basics <span class="id">9237…</span>.html</span></li>
+        <li class="d2" data-sec="sec-10"><i>📄</i><span>Time off <span class="id">53ae…</span>.html</span></li>
+      </ul>
+    </figure>
+    <div class="arrow" aria-hidden="true">→</div>
+    <figure class="tree-box">
+      <figcaption>The PDF</figcaption>
+      <ol class="outline" data-outline>
+        <li class="o1" data-sec="sec-0"><span>Team handbook</span><span class="dots"></span><span class="pg">3</span></li>
+        <li class="o1" data-sec="sec-1"><span class="tn">1</span><span>Welcome</span><span class="dots"></span><span class="pg">4</span></li>
+        <li class="o1" data-sec="sec-2"><span class="tn">2</span><span>How we work</span><span class="dots"></span><span class="pg">5</span></li>
+        <li class="o2" data-sec="sec-3"><span class="tn">2.1</span><span>Meetings</span><span class="dots"></span><span class="pg">5</span></li>
+        <li class="o2" data-sec="sec-4"><span class="tn">2.2</span><span>Writing things down</span><span class="dots"></span><span class="pg">5</span></li>
+        <li class="o3" data-sec="sec-5"><span class="tn">2.2.1</span><span>Decision notes</span><span class="dots"></span><span class="pg">6</span></li>
+        <li class="o3" data-sec="sec-6"><span class="tn">2.2.2</span><span>Meeting notes</span><span class="dots"></span><span class="pg">6</span></li>
+        <li class="o1" data-sec="sec-7"><span class="tn">3</span><span>Your first week</span><span class="dots"></span><span class="pg">7</span></li>
+        <li class="o2" data-sec="sec-8"><span class="tn">3.1</span><span>Accounts and tools</span><span class="dots"></span><span class="pg">7</span></li>
+        <li class="o3" data-sec="sec-9"><span class="tn">3.1.1</span><span>Security basics</span><span class="dots"></span><span class="pg">7</span></li>
+        <li class="o1" data-sec="sec-10"><span class="tn">4</span><span>Time off</span><span class="dots"></span><span class="pg">9</span></li>
+      </ol>
+    </figure>
+  </div>
+  <p class="small tree-note">The sample handbook of chapter 4: thirteen files in nested folders on the left, one document on the right.</p>
+
+  <div class="facts">
+    <div>
+      <h3 id="sections"><span class="num">1.1</span>Subpages become sections</h3>
+      <p>The folders of the export become sections numbered 1, 1.1, 1.1.1, in the order in which each page links to its subpages. Rows of an inline database follow the page that holds the database.</p>
+    </div>
+    <div>
+      <h3 id="toc-pages"><span class="num">1.2</span>A table of contents with page numbers</h3>
+      <p>Each entry shows the page its section starts on, and is a link to it. Choose how many levels it lists and what its heading says.</p>
+    </div>
+    <div>
+      <h3 id="marks"><span class="num">1.3</span>Bookmarks and working links</h3>
+      <p>The PDF's bookmarks follow the section tree and the headings inside each page. A link from one Notion page to another jumps to that section of the PDF.</p>
+    </div>
+    <div>
+      <h3 id="look"><span class="num">1.4</span>Looks like Notion</h3>
+      <p>It prints with the stylesheet of Notion's own export: callouts, tables, code, to-do lists, columns, images, page icons and equations keep their look. Toggles are printed open.</p>
+    </div>
+    <div>
+      <h3 id="print"><span class="num">1.5</span>Ready to print</h3>
+      <p>A4 or Letter, page numbers in the footer, an optional cover, and a new page before each chapter, before each subpage, or only where the content ends.</p>
+    </div>
+    <div>
+      <h3 id="nothing"><span class="num">1.6</span>Nothing stays on the server</h3>
+      <p>The archive is processed in memory and the PDF comes straight back to you. No account, no cookies, no analytics. Details in <a href="#privacy">chapter 5</a>.</p>
+    </div>
+  </div>
+  <p class="folio">3</p>
+</section>
+
+<section class="sheet" id="try" aria-labelledby="try-h" data-sheet>
+  <h2 id="try-h"><span class="num">2</span>Try the settings</h2>
+  <p class="lead">The converter's own settings, applied to the sample handbook. Every page number below is one the converter wrote when it was given these settings.</p>
+
+  <div class="play">
+    <form data-settings hidden>
+      <fieldset class="settings">
+      <legend>Document settings</legend>
+      <label class="field wide"><span>Document title</span><input type="text" name="title" maxlength="200" placeholder="Default: title of the top page"></label>
+      <label class="field paper"><span>Paper size</span><select name="format"><option value="A4">A4</option><option value="Letter">Letter</option></select></label>
+      <label class="field breaks"><span>Start a new page</span><select name="pageBreaks"><option value="chapter">Before each chapter</option><option value="all">Before each subpage</option><option value="none">Only where the content ends</option></select></label>
+      <label class="check"><input type="checkbox" name="cover" checked><span>Cover page</span></label>
+      <label class="check"><input type="checkbox" name="numbering" checked><span>Section numbers (1, 1.1, 1.1.1)</span></label>
+      <label class="check"><input type="checkbox" name="toc" checked><span>Table of contents with page numbers</span></label>
+      <label class="check"><input type="checkbox" name="drop" checked><span>Remove links to subpages from the text</span></label>
+      <label class="field" data-toc-only><span>Table of contents heading</span><input type="text" name="tocTitle" maxlength="80" value="Contents"></label>
+      <label class="field" data-toc-only><span>Levels in the table of contents</span><select name="tocDepth"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <p class="note">The last setting drops the “link to page” blocks, since each of those subpages follows as its own section anyway.</p>
+      </fieldset>
+    </form>
+
+    <div class="result" data-result>
+      <p class="result-head" data-head><b>Team handbook.pdf</b><span>9 pages, A4</span></p>
+      <div class="tabs" role="tablist" aria-label="What to show" data-tabs hidden>
+        <button type="button" role="tab" aria-selected="true" data-tab="toc">Contents page</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="marks">Bookmarks</button>
+      </div>
+      <div class="leaf" data-leaf>
+        <img src="img/pages/en-02.webp" width="1240" height="1754" alt="The contents page of the sample, as the converter printed it with the default settings" loading="lazy" decoding="async">
+      </div>
+      <ol class="strip" data-strip aria-label="Pages of the PDF"></ol>
+    </div>
+  </div>
+  <p class="small play-note" data-js-only hidden>The small pages show where each section starts; the lines between them only sketch the text.</p>
+  <noscript><p class="small play-note">Without JavaScript the settings cannot change: this is the contents page the converter printed with its defaults.</p></noscript>
+  <p class="folio">4</p>
+  <script type="application/json" id="play-words">{
+    "pages": { "one": "{n} page", "other": "{n} pages" },
+    "file": "{title}.pdf",
+    "paper": "{pages}, {format}",
+    "noToc": "No table of contents. The PDF still has its bookmarks.",
+    "page": "Page {n}",
+    "cover": "Cover"
+  }</script>
+</section>
+
+<section class="sheet" id="use" aria-labelledby="use-h" data-sheet>
+  <h2 id="use-h"><span class="num">3</span>How to use it</h2>
+  <div class="how">
+    <div>
+      <h3 id="export"><span class="num">3.1</span>Export the page from Notion</h3>
+      <p>Open the top page of what you want to convert, then <b>•••</b> in the top right corner, <b>Export</b>. Set the format to HTML and turn on both switches for subpages.</p>
+      <div class="dialog" aria-label="The settings of Notion's export that matter">
+        <div class="row"><b>Export format</b><span class="val">HTML</span></div>
+        <div class="row"><b>Include subpages</b><span class="switch" role="img" aria-label="On"></span></div>
+        <div class="row"><b>Create folders for subpages</b><span class="switch" role="img" aria-label="On"></span></div>
+        <span class="go" aria-hidden="true">Export</span>
+      </div>
+      <p class="small dialog-note">Leave the other options as they are. An export without folders works too: the order of sections is then read from the links to subpages.</p>
+    </div>
+    <div>
+      <h3 id="drop"><span class="num">3.2</span>Drop the ZIP on the converter</h3>
+      <p>Drop the downloaded ZIP on the page as it is, without unpacking it. Change the settings if you like, and click <b>Convert to PDF</b>.</p>
+      <figure class="shot">
+        <a href="https://notion-zip-to-pdf.programistticsolutions.com/"><img src="img/app.webp" width="1320" height="1848" alt="The converter: the ZIP picked, the document settings, the Convert to PDF button and the finished file" loading="lazy" decoding="async"></a>
+        <figcaption class="small">The converter, with the sample handbook just converted.</figcaption>
+      </figure>
+    </div>
+    <div class="step3">
+      <h3 id="get"><span class="num">3.3</span>Get the PDF</h3>
+      <p>The PDF downloads on its own, usually within a few seconds. An export with many large images can take a minute or two. Large exports that Notion splits into <code>Export-…-Part-N.zip</code> files inside one archive are unpacked as well.</p>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="button" href="https://notion-zip-to-pdf.programistticsolutions.com/">Open the converter</a>
+    <span class="quiet">No Notion export at hand? Take the sample from chapter 4.</span>
+  </div>
+  <p class="folio">5</p>
+</section>
+
+<section class="sheet" id="sample" aria-labelledby="sample-h" data-sheet>
+  <h2 id="sample-h"><span class="num">4</span>A converted handbook</h2>
+  <p class="lead">A team handbook written in Notion, with subpages, a database, a picture, tables and toggles, converted with the default settings. These are its pages as the converter printed them. Tap one to see it whole.</p>
+  <ol class="gallery" data-gallery>
+    <li><a href="img/pages/en-01.webp" data-gallery-item data-caption="Page 1: the cover"><img src="img/pages/en-01-s.webp" width="480" height="679" alt="Page 1: the cover with the page icon, the title and the date" loading="lazy" decoding="async"><span class="cap"><b>1</b>Cover</span></a></li>
+    <li><a href="img/pages/en-02.webp" data-gallery-item data-caption="Page 2: the contents"><img src="img/pages/en-02-s.webp" width="480" height="679" alt="Page 2: the contents with section numbers, dotted leaders and page numbers" loading="lazy" decoding="async"><span class="cap"><b>2</b>Contents</span></a></li>
+    <li><a href="img/pages/en-03.webp" data-gallery-item data-caption="Page 3: the top page"><img src="img/pages/en-03-s.webp" width="480" height="679" alt="Page 3: the top page with a callout and a table" loading="lazy" decoding="async"><span class="cap"><b>3</b>Team handbook, the top page</span></a></li>
+    <li><a href="img/pages/en-04.webp" data-gallery-item data-caption="Page 4: chapter 1"><img src="img/pages/en-04-s.webp" width="480" height="679" alt="Page 4: chapter 1, Welcome, with a list and a quote" loading="lazy" decoding="async"><span class="cap"><b>4</b>1 Welcome</span></a></li>
+    <li><a href="img/pages/en-05.webp" data-gallery-item data-caption="Page 5: chapter 2 and its sections"><img src="img/pages/en-05-s.webp" width="480" height="679" alt="Page 5: chapter 2 with a picture, sections 2.1 and 2.2, a table and toggles printed open" loading="lazy" decoding="async"><span class="cap"><b>5</b>2 How we work, 2.1, 2.2</span></a></li>
+    <li><a href="img/pages/en-06.webp" data-gallery-item data-caption="Page 6: the rows of a database"><img src="img/pages/en-06-s.webp" width="480" height="679" alt="Page 6: the database table, then its two rows as sections 2.2.1 and 2.2.2" loading="lazy" decoding="async"><span class="cap"><b>6</b>2.2.1, 2.2.2: rows of a database</span></a></li>
+    <li><a href="img/pages/en-07.webp" data-gallery-item data-caption="Page 7: chapter 3 and its sections"><img src="img/pages/en-07-s.webp" width="480" height="679" alt="Page 7: chapter 3 with a to-do list, columns, a table and a code block" loading="lazy" decoding="async"><span class="cap"><b>7</b>3 Your first week, 3.1, 3.1.1</span></a></li>
+    <li><a href="img/pages/en-08.webp" data-gallery-item data-caption="Page 8: section 3.1.1, continued"><img src="img/pages/en-08-s.webp" width="480" height="679" alt="Page 8: the end of section 3.1.1" loading="lazy" decoding="async"><span class="cap"><b>8</b>3.1.1, continued</span></a></li>
+    <li><a href="img/pages/en-09.webp" data-gallery-item data-caption="Page 9: chapter 4, on a new page"><img src="img/pages/en-09-s.webp" width="480" height="679" alt="Page 9: chapter 4, Time off, starting on a new page" loading="lazy" decoding="async"><span class="cap"><b>9</b>4 Time off</span></a></li>
+  </ol>
+  <div class="downloads">
+    <a class="button" href="sample/team-handbook.pdf" download data-size="pdf">Download the PDF <small>9 pages, 130 kB</small></a>
+    <a class="button ghost" href="sample/team-handbook.zip" download data-size="zip">Download the ZIP <small>54 kB</small></a>
+  </div>
+  <p class="small">The ZIP is the export the PDF was made from. Drop it on the converter to see it happen, or open the PDF to try its bookmarks and links.</p>
+  <p class="folio">6</p>
+</section>
+
+<section class="sheet" id="privacy" aria-labelledby="privacy-h" data-sheet>
+  <h2 id="privacy-h"><span class="num">5</span>What happens to your notes</h2>
+  <p class="lead">The converter keeps nothing after a conversion. It has no accounts, sets no cookies and counts nothing. A conversion that works writes nothing to its logs.</p>
+
+  <div class="route" aria-label="The way of an archive through the converter">
+    <div class="route-row"><b>Up to 4 MB</b><span class="hop">Your browser</span><span class="to">→</span><span class="hop">Server memory</span><span class="to">→</span><span class="hop">PDF to your browser</span></div>
+    <div class="route-row"><b>Above 4 MB</b><span class="hop">Your browser</span><span class="to">→</span><span class="hop store">Private storage<small>deleted right after</small></span><span class="to">→</span><span class="hop">Server memory</span><span class="to">→</span><span class="hop">PDF to your browser</span></div>
+  </div>
+
+  <div class="notes-list">
+    <h3 id="small"><span class="num">5.1</span>An archive up to 4 MB</h3>
+    <p>It travels inside the conversion request and stays in the memory of the server function. The pages are merged and printed in memory, the PDF goes back in the response, and nothing is written to disk or to any storage. The browser that prints the PDF has its cache off and gets every file from memory; its temporary profile is deleted when it closes after each conversion.</p>
+    <h3 id="large"><span class="num">5.2</span>An archive above 4 MB</h3>
+    <p>Vercel Functions accept at most 4.5 MB per request, so your browser first uploads the archive to a private Vercel Blob store under a random name. Private means no public address: only the converter's server can read it. The conversion reads it and deletes it right after, whether it worked or not. If the conversion never runs, because the tab was closed during the upload for instance, the file deletes itself within 2 days at most.</p>
+    <h3 id="pdf"><span class="num">5.3</span>The PDF</h3>
+    <p>It is sent to your browser and kept only there, in memory, until you download it or close the page.</p>
+    <h3 id="hosting"><span class="num">5.4</span>What the hosting sees</h3>
+    <p>Vercel keeps its standard request logs, such as time, address and response status. The converter runs in Vercel's <code>iad1</code> region, in Washington, D.C., USA. A picture the export only links to, one embedded in Notion from a web address, is fetched by the server while the PDF is printed, so that site sees a request from Vercel, not from you. Nothing else leaves: scripts in the archive never run, and every other request is blocked.</p>
+  </div>
+  <div class="callout c-blue"><span aria-hidden="true">🔒</span><p>For full control, run the converter on your own computer or deploy your own copy. See <a href="#own">chapter 9</a>.</p></div>
+  <p class="folio">7</p>
+</section>
+
+<section class="sheet" id="how" aria-labelledby="how-h" data-sheet>
+  <h2 id="how-h"><span class="num">6</span>How it works</h2>
+  <p class="lead">Five steps, all in memory, from the ZIP to the PDF.</p>
+  <ol class="pipe" aria-hidden="true">
+    <li><b>Unpack</b>the ZIP</li>
+    <li><b>Rebuild</b>the page tree</li>
+    <li><b>Merge</b>into one document</li>
+    <li><b>Print</b>with Chromium</li>
+    <li><b>Number</b>the pages</li>
+  </ol>
+  <ol>
+    <li><b>Unpack.</b> The ZIP is unpacked in memory. Only pages and pictures are kept; attachments and the CSV copies of databases are skipped. Nested export parts are opened, paths that leave the archive are rejected, and the size and the number of files are checked.</li>
+    <li><b>Rebuild the tree.</b> Notion keeps the subpages of <code>Page abc123.html</code> in the folder <code>Page abc123/</code>, so the parent of each page is the nearest folder that has an HTML file of the same name. Exports without folders fall back to the links to subpages. Subpages follow the order in which their parent links to them; pages nobody links to go last.</li>
+    <li><b>Merge.</b> All pages go into one HTML document, each page a section with a number. Headings inside a page move below the level of its title, links between pages become links within the document, and scripts, frames, forms and event handlers are removed.</li>
+    <li><b>Print.</b> Headless Chromium prints the document with JavaScript off, and every file it asks for comes from memory. The fonts are bundled, Inter and JetBrains Mono, with Twemoji for page icons, so the PDF looks the same wherever it is made.</li>
+    <li><b>Number the pages.</b> The first print only measures: it tells on which page each section starts. Those numbers go into the table of contents, the document is printed again, and the bookmarks are added from the section tree.</li>
+  </ol>
+  <p class="folio">8</p>
+</section>
+
+<section class="sheet" id="limits" aria-labelledby="limits-h" data-sheet>
+  <h2 id="limits-h"><span class="num">7</span>Limits</h2>
+  <ul class="limits">
+    <li><b>Size</b><span>A ZIP of up to 100 MB, and up to 400 MB once unpacked.</span></li>
+    <li><b>Time</b><span>A few seconds for most exports. One full of large images can take a minute or two.</span></li>
+    <li><b>Format</b><span>Only Notion's HTML export. The Markdown &amp; CSV export and Notion's own PDF export are not read.</span></li>
+    <li><b>Code blocks</b><span>They lose their syntax colours: Notion's export colours them with a script, and scripts do not run here.</span></li>
+    <li><b>Chinese, Japanese, Korean</b><span>The public converter has no fonts for them, so such text may not print. A copy run on your own computer uses its fonts.</span></li>
+    <li><b>Many at once</b><span>When many conversions start from one address in a short time, the converter asks you to wait a few minutes.</span></li>
+  </ul>
+  <p class="folio">9</p>
+</section>
+
+<section class="sheet" id="questions" aria-labelledby="questions-h" data-sheet>
+  <h2 id="questions-h"><span class="num">8</span>Questions</h2>
+  <p class="lead">Notion's toggles come out of the converter printed open. These answers do too.</p>
+  <div class="qa">
+    <h3>Does it cost anything?</h3>
+    <p>No. There is no account to make and nothing to pay, and the code is open source under the MIT licence.</p>
+    <h3>Do I have to unpack the ZIP first?</h3>
+    <p>No. Drop it as Notion gave it to you. Exports that Notion splits into several parts inside one ZIP are unpacked as well.</p>
+    <h3>What happens to databases?</h3>
+    <p>The rows of an inline database follow the page that holds the database, as its subsections, in the order of the table in the export. The CSV copies Notion adds are skipped.</p>
+    <h3>Do links between my pages still work?</h3>
+    <p>Yes. A link from one page to another jumps to that section of the PDF, and the table of contents links to every section it lists. Links to websites stay as they are.</p>
+    <h3>Can the contents heading be in my language?</h3>
+    <p>Yes. The Table of contents heading setting takes any text, “Spis treści” for a Polish document for instance, and the Document title setting replaces the title on the cover.</p>
+    <h3>Can I convert a single page, without subpages?</h3>
+    <p>Yes, though Notion's own PDF export already does that well. Here the page gets a cover, the converter's print styles and bookmarks for its headings.</p>
+    <h3>Is it made by Notion?</h3>
+    <p>No. It is an independent open-source tool, not affiliated with or endorsed by Notion Labs, Inc.</p>
+  </div>
+  <p class="folio">10</p>
+</section>
+
+<section class="sheet" id="own" aria-labelledby="own-h" data-sheet>
+  <h2 id="own-h"><span class="num">9</span>Run your own copy</h2>
+  <p class="lead">The code is on GitHub under the MIT licence: read it, run it on your computer, or deploy your own copy.</p>
+  <div class="own-grid">
+    <div>
+      <h3>On your computer</h3>
+      <p>Needs Node.js 22 and Google Chrome.</p>
+      <pre class="code">npm install
+npm run dev</pre>
+      <p>Open <code>http://localhost:3000</code>. Locally there is no 4 MB limit and no storage is needed. If Chrome is not found, point <code>CHROME_PATH</code> in <code>.env.local</code> to Chrome or Edge.</p>
+    </div>
+    <div>
+      <h3>On Vercel</h3>
+      <p>Import the repository in Vercel; Next.js is detected and no settings are needed. Archives up to 4 MB work right away. For larger ones, create a private Blob store and connect it to the project:</p>
+      <pre class="code">vercel blob create-store notion-zip-uploads --access private --yes</pre>
+      <p><code>MAX_ZIP_MB</code> and <code>MAX_UNZIPPED_MB</code> change the size limits.</p>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="button" href="https://github.com/Mysttic/notion-zip-to-pdf">Code on GitHub</a>
+    <a class="button ghost" href="https://notion-zip-to-pdf.programistticsolutions.com/">Open the converter</a>
+  </div>
+  <p class="folio">11</p>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mysttic</span>
+    <a href="https://github.com/Mysttic/notion-zip-to-pdf">Source code, MIT</a>
+    <a href="../">More from ProgramistticSolutions</a>
+    <span>This page counts visits without cookies. The converter counts nothing.</span>
+    <span>Notion is a trademark of Notion Labs, Inc. This tool is not affiliated with Notion.</span>
+  </div>
+</footer>
+
+<dialog class="viewer" aria-label="A page of the sample PDF">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="close" type="button" aria-label="Close">×</button>
+  <button class="nav prev" type="button" aria-label="Previous page">‹</button>
+  <button class="nav next" type="button" aria-label="Next page">›</button>
+</dialog>
+
+<script src="samples.js"></script>
+<script src="page.js"></script>
+<script src="../assets/visits.js" defer></script>
+</body>
+</html>

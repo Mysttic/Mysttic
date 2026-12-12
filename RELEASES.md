@@ -543,7 +543,10 @@ The site lives at `programistticsolutions.com`, a custom domain on GitHub
 Pages. The `CNAME` file at the root names it; GitHub writes that file when the
 domain is set in the repository's Pages settings, and deleting it takes the
 site off the domain. The DNS records are at Cloudflare, all "DNS only", so
-GitHub serves the pages and keeps the certificate. The old address still
+GitHub serves the pages and keeps the certificate. One subdomain points
+elsewhere: `notion-zip-to-pdf.programistticsolutions.com` is a CNAME to Vercel,
+where the Notion ZIP → PDF converter runs, "DNS only" as well, so Vercel keeps
+that certificate. The old address still
 works: `mysttic.github.io/Mysttic/<path>` answers with a redirect to the same
 path on the domain, which is what keeps the links inside released apps and old
 posts alive. Mail to `contact@` and `kontakt@` is forwarded by Cloudflare
@@ -618,6 +621,7 @@ run scripts, and what they write is committed:
 | `scripts/make_save_link_page.py` | `save-link-to-notion/img/og.jpg`, `og-pl.jpg`, `img/shots/*.webp`, `img/icon.svg` | after changing the headline or a screenshot (needs Pillow with WebP and the save-link-to-notion repository; Segoe UI on Windows, Inter elsewhere) |
 | `scripts/make_page_shots.py` | `mystticrock/img/pl/*.jpg` | when the game's look changes (needs Pillow and the game's repository) |
 | `scripts/make_tunnelbox_shots.py` | `tunnelbox/img/*.png`, `tunnelbox/img/tiles/*.webp`, and the same under `tunnelbox/img/pl/` | when the panel's screenshots change (needs Pillow with WebP and the tunnelbox repository's `docs/img/`) |
+| `scripts/make_notion_zip_to_pdf_page.py` | `notion-zip-to-pdf/sample/*`, `img/pages/*.webp`, `samples.js`, `img/app.webp`, `fonts/*`, `img/og.jpg`, `og-pl.jpg`, `img/promo.png` | after the converter's look, the sample or the headline changes (needs Pillow with WebP, pypdfium2 and pypdf, the notion-zip-to-pdf repository after `npm install`, and the converter running there, `npm run dev`) |
 | `scripts/make_simple_pages.py` | `simple-rest/img/*.png`, `simple-hl7/img/*.png`, `img/tiles/*.webp` and `img/og.jpg`, `og-pl.jpg` of both | after a screenshot or a headline changes (needs Pillow with WebP and WOFF2, and the simple-rest and simple-hl7 repositories) |
 
 The sitemap leaves out a page that carries `noindex` and a page whose
@@ -778,6 +782,41 @@ one-letter word on the line of the word after it. `scripts/make_simple_pages.py`
 copies the screenshots from both repositories, cuts the gallery tiles and
 draws the link previews with the pages' own fonts; `simple-rest/img/tcp.png`
 is kept from 1.2.0, because the 1.4.0 screenshot has its top bar drawn twice.
+
+The Notion ZIP → PDF page does not use `assets/style.css` either. Its look is
+in `notion-zip-to-pdf/page.css` and `page.js`, and the page is the PDF the
+converter makes: a cover, a table of contents with dotted leaders and page
+numbers, then numbered chapters, each on a sheet of paper with its page number
+in the footer. The sheets lie on a grey desk, as in a PDF viewer: a dark bar
+on top counts the sheet in view and, on wide screens, the bookmarks on the
+left mark it. Numbered headings stand for subpages and plain ones for headings
+inside a page, as in the converter's output, and the questions are toggles
+printed open. It is meant for people who keep a handbook, documentation or
+notes in Notion and have to hand them over as one document, not for
+developers; they get the last chapter, Run your own copy. Inter and JetBrains
+Mono, the typefaces the converter prints with, come from
+`notion-zip-to-pdf/fonts/` (SIL OFL 1.1). Dark at night with dark paper,
+following the system or the choice made elsewhere on the site, with no switch
+of its own; the pages printed by the converter stay white. Everything the page
+shows is the converter's real output. Chapter 2 applies the converter's
+settings to a sample handbook: its page numbers and the places where the small
+pages put each section come from `samples.js`, written from 48 conversions per
+language, one for every combination of the settings that move pages (paper
+size, where a new page starts, cover, table of contents, links to subpages);
+the other settings only change words. Chapter 4 shows the nine pages of that
+handbook in a viewer and offers the ZIP and the PDF themselves,
+`notion-zip-to-pdf/sample/`. The converter is not on this site and has no
+releases here: it is a Next.js app on Vercel, at
+`notion-zip-to-pdf.programistticsolutions.com`, built from the public
+repository `Mysttic/notion-zip-to-pdf`, and the page links to it and to that
+repository. The Polish version lives under `pl/notion-zip-to-pdf/`, loads
+everything from `notion-zip-to-pdf/` and shows the Polish sample, with "Spis
+treści" as its contents heading; the converter itself speaks only English,
+which the Polish text says where it names a setting.
+`scripts/make_notion_zip_to_pdf_page.py` writes the samples, the pages,
+`samples.js`, the fonts and the link previews. It needs a running copy of the
+converter, `npm run dev` in its repository: the public one would refuse that
+many conversions in a short time.
 
 ## Updating from inside the app
 

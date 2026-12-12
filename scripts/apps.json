@@ -70,5 +70,14 @@
     "releases": { "repo": "Mysttic/save-link-to-notion", "prefix": "v" },
     "version": "1.2.0",
     "published": "2026-11-25"
+  },
+  {
+    "id": "notion-zip-to-pdf",
+    "name": "Notion ZIP → PDF",
+    "icon": "notion-zip-to-pdf/img/icon.svg",
+    "shot": ["notion-zip-to-pdf/img/promo.png"],
+    "releases": { "repo": "Mysttic/notion-zip-to-pdf", "prefix": "v" },
+    "version": "1.0.0",
+    "published": "2026-12-01"
   }
 ]
