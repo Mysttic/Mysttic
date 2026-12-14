@@ -608,8 +608,12 @@ the versions is the `hreflang` links, and it shows each reader theirs.
 
 What a search engine or a link preview needs sits in the head of a product
 page: the canonical address, a description, the Open Graph tags with a
-1200x630 picture, and a JSON-LD block that says what the product is. Two files
-at the root go with it: `robots.txt`, which keeps `scripts/` and the two
+1200x630 picture, and a JSON-LD block that says what the product is. An app
+is a `SoftwareApplication` (or a subtype) with a free `Offer`. A page with no
+price, like the scanner's, never says `Product`: Google reports a `Product`
+without `offers`, `review` or `aggregateRating` as a critical error, so the
+scanner's page is a `WebPage` about a `Thing`. Two files at the root go with
+it: `robots.txt`, which keeps `scripts/` and the two
 Markdown files out of search results, and `sitemap.xml`, the list of pages
 with their language versions. Both pictures and the list are written by hand
 run scripts, and what they write is committed:
