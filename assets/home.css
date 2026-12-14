@@ -1,0 +1,173 @@
+/* The front page, in English (index.html) and Polish (pl/index.html).
+ * Project pages keep assets/style.css.
+ *
+ * The header and the hero are one brand field, deep ultraviolet in both
+ * themes, the way the banner and the logo are. Everything under it follows
+ * the theme. As in style.css, the palette below is the light one and the two
+ * blocks after it restate only what differs in the dark one; themes are
+ * picked in assets/theme.js. --bar is the colour theme.js gives the browser's
+ * bars, the field, so a phone's status bar runs into the header.
+ *
+ * Fonts are served from assets/fonts/, so the page asks no other site for
+ * anything: Chakra Petch (headings, its clipped corners after the spikes of
+ * the M) and Hanken Grotesk (text, variable 400-600), both SIL OFL 1.1, each
+ * in Latin and Latin Extended for the Polish letters.
+ */
+
+@font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url(fonts/chakra-petch-latin-ext-600.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url(fonts/chakra-petch-latin-600.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(fonts/chakra-petch-latin-ext-700.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(fonts/chakra-petch-latin-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url(fonts/hanken-grotesk-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url(fonts/hanken-grotesk-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  color-scheme: light;
+
+  --field: #24154f;          /* header + hero + closing band, both themes */
+  --field-deep: #1a0f3b;
+  --on-field: #ffffff;
+  --on-field-quiet: #c9bdf2;
+  --and: #9b7bff;            /* the "and" of the motto, as on the banner */
+  --bar: #24154f;
+
+  --bg: #f6f3ff;
+  --ink: #1a1433;
+  --quiet: #585174;
+  --line: #ddd4f6;
+  --accent: #512bd4;
+
+  --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --text: "Hanken Grotesk", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --width: 1200px;
+  --cut: 18px;               /* the clipped corner of a poster */
+}
+
+/* No stored choice: follow the operating system. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #110c20;
+    --ink: #ece8f8;
+    --quiet: #a9a1c6;
+    --line: #2b2347;
+    --accent: #b9a5ff;
+  }
+}
+
+/* Visitor overrode the system setting: these win in both directions. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #110c20;
+  --ink: #ece8f8;
+  --quiet: #a9a1c6;
+  --line: #2b2347;
+  --accent: #b9a5ff;
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 80px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.6 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--and); outline-offset: 3px; }
+.wrap { max-width: var(--width); margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Header: part of the field, so it never changes colour with the theme. */
+header.top { position: sticky; top: 0; z-index: 10; background: var(--field); color: var(--on-field); }
+header.top .wrap { display: flex; align-items: center; gap: 12px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+.brand img { width: 34px; height: 34px; }
+.brand b { font: 600 19px/1 var(--display); letter-spacing: .01em; }
+header.top nav { margin-left: auto; display: flex; align-items: center; gap: 22px; font-size: 15px; flex-wrap: wrap; }
+header.top nav a { color: var(--on-field-quiet); text-decoration: none; }
+header.top nav a:hover { color: var(--on-field); }
+/* EN / PL: the page in each language lives at its own address. */
+.langs { display: flex; gap: 2px; padding: 3px; border: 1px solid rgb(255 255 255 / .22); border-radius: 999px; }
+header.top nav .langs a { padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--on-field-quiet); }
+header.top nav .langs a[aria-current="true"] { background: var(--on-field); color: var(--field); }
+.theme {
+  font: inherit; font-size: 14px; color: var(--on-field-quiet); background: transparent;
+  border: 1px solid rgb(255 255 255 / .22); border-radius: 999px; padding: 6px 14px; min-width: 70px; cursor: pointer;
+}
+.theme:hover { color: var(--on-field); border-color: rgb(255 255 255 / .5); }
+
+/* Hero */
+.hero {
+  position: relative; overflow: hidden; color: var(--on-field);
+  background:
+    radial-gradient(rgb(255 255 255 / .07) 1.2px, transparent 1.6px) 0 0 / 28px 28px,
+    linear-gradient(180deg, var(--field) 0%, var(--field-deep) 100%);
+  padding: clamp(48px, 9vw, 112px) 0 clamp(40px, 6vw, 72px);
+}
+.hero .mark {
+  position: absolute; right: max(-60px, calc((100vw - var(--width)) / 2 - 60px)); top: 50%;
+  translate: 0 -46%; width: min(40vw, 540px);
+  height: auto; pointer-events: none; /* assets/mark.svg: the M, tone on tone */
+}
+.hero .wrap { position: relative; }
+.seek {
+  font: 700 clamp(42px, 7vw, 84px)/1.04 var(--display); letter-spacing: -.01em; margin: 0;
+}
+.seek .line { display: block; }
+.seek .and { color: var(--and); }
+.hero h1 {
+  font: 500 clamp(19px, 2.1vw, 23px)/1.45 var(--text); color: var(--on-field-quiet);
+  margin: clamp(22px, 3vw, 34px) 0 0; max-width: 34em;
+}
+
+/* Projects */
+.projects { padding-top: clamp(40px, 5vw, 64px); padding-bottom: 72px; }
+.grid {
+  display: grid; gap: clamp(28px, 3.4vw, 44px) clamp(20px, 2.4vw, 32px);
+  grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
+}
+.card { display: flex; flex-direction: column; gap: 14px; color: inherit; text-decoration: none; }
+.shot {
+  background: var(--line); padding: 1px;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+.shot img {
+  display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+.card:hover .shot, .card:focus-visible .shot { background: var(--accent); }
+.card:focus-visible { outline: none; }
+.card:focus-visible h2 { text-decoration: underline; text-underline-offset: 4px; }
+.card h2 {
+  display: flex; align-items: center; gap: 10px; margin: 0;
+  font: 600 23px/1.15 var(--display); letter-spacing: -.005em;
+}
+.card h2 img { width: 28px; height: 28px; border-radius: 7px; flex: none; }
+.card p { margin: 0; color: var(--quiet); font-size: 16px; line-height: 1.55; }
+.card .pf { color: var(--accent); font-size: 14.5px; font-weight: 600; margin-top: -4px; }
+
+/* Closing band: where new releases appear first. */
+.follow { background: var(--field); color: var(--on-field); padding: clamp(36px, 5vw, 56px) 0; }
+.follow .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+.follow p { margin: 0; font: 600 20px/1.3 var(--display); }
+.follow a { color: var(--on-field); text-underline-offset: 4px; }
+
+footer { padding: 34px 0 52px; color: var(--quiet); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; }
+footer a { color: var(--quiet); }
+
+@media (max-width: 640px) {
+  header.top nav { gap: 14px; font-size: 14px; }
+  header.top nav a.wide { display: none; } /* both are in the band at the bottom */
+  .brand b { font-size: 17px; }
+  .hero .mark { width: 70vw; right: -22vw; top: 30%; opacity: .7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
