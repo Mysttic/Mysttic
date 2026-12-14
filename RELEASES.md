@@ -496,9 +496,12 @@ initDownloads({
 </script>
 ```
 
-A new project also joins as a card in `index.html` at the root; the shape to
-copy sits there as a comment. And it joins [the apps in the profile
-readme](#the-apps-in-the-profile-readme).
+A new project also joins as a card on the front page, in English in
+`index.html` at the root and in Polish in `pl/index.html`; the shape to copy
+sits in each as a comment. A card shows the project's link preview picture,
+made small by `python scripts/make_home_cards.py` (`img/card.webp` from
+`og.jpg`, `img/card-pl.webp` from `og-pl.jpg`). And it joins [the apps in the
+profile readme](#the-apps-in-the-profile-readme).
 
 ## The site on a phone's home screen
 
@@ -962,7 +965,8 @@ workflow by hand.
       `manifest.webmanifest`, `assets/apple-touch-icon.png`,
       `assets/style.css`, `assets/theme.js` and `assets/releases.js`, and one
       `initDownloads()` call per prefix;
-- [ ] a project card in the root `index.html`;
+- [ ] a project card in `index.html` and `pl/index.html`, and
+      `python scripts/make_home_cards.py` for its pictures;
 - [ ] `python scripts/make_sitemap.py`, so the new page is in `sitemap.xml`;
 - [ ] for a page in two languages: the `hreflang` links and `assets/lang.js`
       in the head of both, and the switch in the header;

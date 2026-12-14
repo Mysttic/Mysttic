@@ -36,7 +36,9 @@
   document.head.appendChild(bar);
 
   function paintBar() {
-    var bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    var style = getComputedStyle(document.documentElement);
+    // A page whose header is a fixed colour names it --bar (the front page).
+    var bg = (style.getPropertyValue('--bar') || style.getPropertyValue('--bg')).trim();
     if (bg) bar.content = bg;
   }
 

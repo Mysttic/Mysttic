@@ -6,6 +6,9 @@
 <title>Mysttic apps: Chatt, mysttrainings, Tunnelbox and more</title>
 <meta name="description" content="Free apps by ProgramistticSolutions: Chatt for your PC and phone, mysttrainings workouts, the MystticRock guitar game, Tunnelbox and developer tools.">
 <link rel="canonical" href="https://programistticsolutions.com/">
+<link rel="alternate" hreflang="en" href="https://programistticsolutions.com/">
+<link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/">
+<link rel="alternate" hreflang="x-default" href="https://programistticsolutions.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ProgramistticSolutions">
 <meta property="og:title" content="Mysttic apps: Chatt, mysttrainings, Tunnelbox and more">
@@ -61,213 +64,129 @@
 <link rel="icon" href="assets/icon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css">
+<script src="assets/lang.js"></script>
+<link rel="stylesheet" href="assets/home.css">
 <script src="assets/theme.js"></script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <img src="assets/icon.svg" alt="">
-    <b>Mysttic</b>
+    <a class="brand" href="./"><img src="assets/logo.svg" alt=""><b>ProgramistticSolutions</b></a>
     <nav>
-      <a href="https://github.com/Mysttic">GitHub</a>
-      <a href="https://github.com/Mysttic/Mysttic/releases">Releases</a>
+      <a href="#projects">Projects</a>
+      <a class="wide" href="https://github.com/Mysttic">GitHub</a>
+      <a class="wide" href="https://github.com/Mysttic/Mysttic/releases">Releases</a>
+      <span class="langs">
+        <a href="./" hreflang="en" lang="en" data-lang="en" aria-current="true" aria-label="English">EN</a>
+        <a href="pl/" hreflang="pl" lang="pl" data-lang="pl" aria-label="Polski">PL</a>
+      </span>
       <button class="theme" type="button" data-theme-toggle hidden></button>
     </nav>
   </div>
 </header>
 
-<div class="hero wrap">
-  <h1>Apps</h1>
-  <p class="lead">
-    Ready-made files to download, one page per project. Every page asks GitHub
-    for its newest release as you open it, so none of them goes stale.
-  </p>
+<div class="hero">
+  <img class="mark" src="assets/mark.svg" alt="">
+  <div class="wrap">
+    <p class="seek" lang="en">
+      <span class="line">seek</span>
+      <span class="line"><span class="and">and</span> optimize</span>
+      <span class="line"><span class="and">and</span> automate.</span>
+    </p>
+    <h1>Free apps and tools, built after hours by Mysttic.</h1>
+  </div>
 </div>
 
-<section class="wrap">
-  <div class="projects">
-
-    <a class="project" href="chatt/">
-      <div class="head">
-        <img src="chatt/img/icon.svg" alt="">
-        <h2>Chatt</h2>
-      </div>
-      <p>
-        A messenger for your local network. Messages and files go straight from
-        device to device over your own Wi-Fi, with no server and no account,
-        always encrypted.
-      </p>
-      <div class="platforms">
-        <span>Windows</span>
-        <span>Android</span>
-      </div>
-      <span class="go">See it and download →</span>
+<main class="projects wrap" id="projects">
+  <h2 class="sr">Projects</h2>
+  <div class="grid">
+    <a class="card" href="chatt/">
+      <div class="shot"><img src="chatt/img/card.webp" alt="Your PC and your phone, one conversation" width="760" height="399" loading="lazy"></div>
+      <h2><img src="chatt/img/icon.svg" alt="">Chatt</h2>
+      <p>A messenger for your local network. Messages and files go straight from device to device over your own Wi-Fi, with no server and no account, always encrypted.</p>
+      <p class="pf">Windows, Android</p>
     </a>
-
-    <a class="project" href="mysttrainings/">
-      <div class="head">
-        <img src="mysttrainings/img/icon.svg" alt="">
-        <h2>mysttrainings</h2>
-      </div>
-      <p>
-        Workout plans for home or a gym with machines, in Polish and English.
-        A plan builder or eighteen ready-made programmes, then one screen with
-        today's workout. No subscription, no account.
-      </p>
-      <div class="platforms">
-        <span>Android</span>
-      </div>
-      <span class="go">See it and install →</span>
+    <a class="card" href="mysttrainings/">
+      <div class="shot"><img src="mysttrainings/img/card.webp" alt="Today&#x27;s workout, already planned" width="760" height="399" loading="lazy"></div>
+      <h2><img src="mysttrainings/img/icon.svg" alt="">mysttrainings</h2>
+      <p>Workout plans for home or a gym with machines, in Polish and English. A plan builder or eighteen ready-made programmes, then one screen with today&#x27;s workout.</p>
+      <p class="pf">Android</p>
     </a>
-
-    <a class="project" href="mysttic-barcode-scanner/">
-      <div class="head">
-        <img src="mysttic-barcode-scanner/img/icon.svg" alt="">
-        <h2>mysttic-barcode-scanner</h2>
-      </div>
-      <p>
-        Batch and expiry date in one scan. A USB barcode scanner on an RP2040
-        that splits the code on a label into fields and types each value into
-        its own box of a form, ready the moment it is plugged in.
-      </p>
-      <div class="platforms">
-        <span>Any USB host</span>
-      </div>
-      <span class="go">See how it works →</span>
+    <a class="card" href="mysttic-barcode-scanner/">
+      <div class="shot"><img src="mysttic-barcode-scanner/img/card.webp" alt="Batch and expiry date in one scan" width="760" height="399" loading="lazy"></div>
+      <h2><img src="mysttic-barcode-scanner/img/icon.svg" alt="">mysttic-barcode-scanner</h2>
+      <p>A USB barcode scanner that splits the code on a label into fields and types each value into its own box of a form, ready the moment it is plugged in.</p>
+      <p class="pf">Any USB host</p>
     </a>
-
-    <a class="project" href="tunnelbox/">
-      <div class="head">
-        <img src="tunnelbox/img/icon.svg" alt="">
-        <h2>Tunnelbox</h2>
-      </div>
-      <p>
-        Fortinet SSL-VPN and IPsec tunnels in a Docker container, driven from a
-        page in your browser. Machines behind the VPN answer at a local address,
-        so your own network stays out of it.
-      </p>
-      <div class="platforms">
-        <span>Windows</span>
-        <span>macOS</span>
-        <span>Linux</span>
-      </div>
-      <span class="go">See it and download →</span>
+    <a class="card" href="tunnelbox/">
+      <div class="shot"><img src="tunnelbox/img/card.webp" alt="Fortinet VPN tunnels in a Docker container" width="760" height="399" loading="lazy"></div>
+      <h2><img src="tunnelbox/img/icon.svg" alt="">Tunnelbox</h2>
+      <p>Fortinet SSL-VPN and IPsec tunnels in a Docker container, driven from a page in your browser. Machines behind the VPN answer at a local address.</p>
+      <p class="pf">Windows, macOS, Linux</p>
     </a>
-
-    <a class="project" href="simple-rest/">
-      <div class="head">
-        <img src="simple-rest/img/icon.svg" alt="">
-        <h2>simple-rest</h2>
-      </div>
-      <p>
-        A REST client that is one file. Collections, environments, history and
-        a response viewer in your browser, requests sent by the program, so
-        CORS never gets in the way, schedules that keep a token fresh, and
-        a TCP console for devices on your network. No installer, no account.
-      </p>
-      <div class="platforms">
-        <span>Windows</span>
-        <span>Linux</span>
-        <span>Raspberry Pi</span>
-      </div>
-      <span class="go">See it and download →</span>
+    <a class="card" href="simple-rest/">
+      <div class="shot"><img src="simple-rest/img/card.webp" alt="A REST client that is one file" width="760" height="399" loading="lazy"></div>
+      <h2><img src="simple-rest/img/icon.svg" alt="">simple-rest</h2>
+      <p>A REST client that is one file. Collections, environments, history and a response viewer in your browser, schedules that keep a token fresh, and a TCP console.</p>
+      <p class="pf">Windows, Linux, Raspberry Pi</p>
     </a>
-
-    <a class="project" href="simple-hl7/">
-      <div class="head">
-        <img src="simple-hl7/img/icon.svg" alt="">
-        <h2>simple-hl7</h2>
-      </div>
-      <p>
-        An HL7 gateway tester that is one file. Receive and send HL7 v2 over
-        MLLP, check every frame byte by byte and see each message and ACK with
-        millisecond timestamps and the gateway's response times.
-      </p>
-      <div class="platforms">
-        <span>Windows</span>
-        <span>Linux</span>
-      </div>
-      <span class="go">See it and download →</span>
+    <a class="card" href="simple-hl7/">
+      <div class="shot"><img src="simple-hl7/img/card.webp" alt="Every HL7 message, to the byte and the millisecond" width="760" height="399" loading="lazy"></div>
+      <h2><img src="simple-hl7/img/icon.svg" alt="">simple-hl7</h2>
+      <p>An HL7 gateway tester that is one file. Receive and send HL7 v2 over MLLP, check every frame byte by byte, and see each ACK with the gateway&#x27;s response times.</p>
+      <p class="pf">Windows, Linux</p>
     </a>
-
-    <a class="project" href="mystticrock/">
-      <div class="head">
-        <img src="mystticrock/img/icon.svg" alt="">
-        <h2>MystticRock</h2>
-      </div>
-      <p>
-        A rhythm game for a real guitar or bass: notes fly down a 3D neck, the
-        game listens to your instrument and scores every note. Bring your own
-        songs from Guitar Pro.
-      </p>
-      <div class="platforms">
-        <span>Windows</span>
-      </div>
-      <span class="go">See it and install →</span>
+    <a class="card" href="mystticrock/">
+      <div class="shot"><img src="mystticrock/img/card.webp" alt="Learn guitar and bass on the real instrument" width="760" height="399" loading="lazy"></div>
+      <h2><img src="mystticrock/img/icon.svg" alt="">MystticRock</h2>
+      <p>A rhythm game for a real guitar or bass: notes fly down a 3D neck, the game listens to your instrument and scores every note. Bring your own songs.</p>
+      <p class="pf">Windows</p>
     </a>
-
-    <a class="project" href="save-link-to-notion/">
-      <div class="head">
-        <img src="save-link-to-notion/img/icon.png" alt="">
-        <h2>Save Link to Notion</h2>
-      </div>
-      <p>
-        A Chrome and Brave extension that saves the page you are reading to your
-        own Notion database: the link, your note, tags and the selected text, in
-        one click. Your keys stay in your browser.
-      </p>
-      <div class="platforms">
-        <span>Chrome</span>
-        <span>Brave</span>
-      </div>
-      <span class="go">See it and install →</span>
+    <a class="card" href="save-link-to-notion/">
+      <div class="shot"><img src="save-link-to-notion/img/card.webp" alt="Save the web into your Notion" width="760" height="399" loading="lazy"></div>
+      <h2><img src="save-link-to-notion/img/icon.png" alt="">Save Link to Notion</h2>
+      <p>A browser extension that saves the page you are reading to your own Notion database: the link, your note, tags and the selected text, in one click.</p>
+      <p class="pf">Chrome, Brave</p>
     </a>
-
-    <a class="project" href="notion-zip-to-pdf/">
-      <div class="head">
-        <img src="notion-zip-to-pdf/img/icon.svg" alt="">
-        <h2>Notion ZIP → PDF</h2>
-      </div>
-      <p>
-        A Notion page with all its subpages, in one PDF: every subpage a
-        numbered section, with a table of contents, page numbers and
-        bookmarks. Free, in your browser, and nothing is kept.
-      </p>
-      <div class="platforms">
-        <span>Web</span>
-      </div>
-      <span class="go">See it and try it →</span>
+    <a class="card" href="notion-zip-to-pdf/">
+      <div class="shot"><img src="notion-zip-to-pdf/img/card.webp" alt="A Notion page with all its subpages, in one PDF" width="760" height="399" loading="lazy"></div>
+      <h2><img src="notion-zip-to-pdf/img/icon.svg" alt="">Notion ZIP → PDF</h2>
+      <p>A Notion page with all its subpages, in one PDF: every subpage a numbered section, with a table of contents, page numbers and bookmarks. Free, in your browser.</p>
+      <p class="pf">Web</p>
     </a>
-
-    <!-- A new project is one more card in this shape, next to its own
-         directory. See RELEASES.md for the rest of the checklist.
-    <a class="project" href="<project>/">
-      <div class="head">
-        <img src="<project>/img/icon.svg" alt="">
-        <h2>Name</h2>
-      </div>
-      <p>Two or three sentences on what it does.</p>
-      <div class="platforms">
-        <span>Windows</span>
-      </div>
-      <span class="go">See it and download →</span>
+    <!-- A new project is one more card in this shape, here and in
+         pl/index.html with its Polish text, card-pl.webp and the /pl/ link.
+         scripts/make_home_cards.py makes both pictures from img/og.jpg and
+         img/og-pl.jpg. See RELEASES.md for the rest of the checklist.
+    <a class="card" href="<project>/">
+      <div class="shot"><img src="<project>/img/card.webp" alt="The headline on the picture" width="760" height="399" loading="lazy"></div>
+      <h2><img src="<project>/img/icon.svg" alt="">Name</h2>
+      <p>Two sentences on what it does.</p>
+      <p class="pf">Windows, Android</p>
     </a>
     -->
+  </div>
+</main>
 
+<section class="follow">
+  <div class="wrap">
+    <p>New releases land here first:</p>
+    <a href="https://www.linkedin.com/company/programistticsolutions">LinkedIn</a>
+    <a href="https://x.com/programisttic">X</a>
+    <a href="https://github.com/Mysttic/Mysttic/releases">GitHub releases</a>
+    <a href="https://buymeacoffee.com/mysttic">Buy Me a Coffee</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>Mysttic</span>
+    <span>© ProgramistticSolutions</span>
     <a href="https://github.com/Mysttic">GitHub profile</a>
-    <a href="https://github.com/Mysttic/Mysttic/releases">All releases</a>
+    <a href="mailto:contact@programistticsolutions.com">contact@programistticsolutions.com</a>
     <span>This page counts visits without cookies.</span>
   </div>
 </footer>
-
 <script src="assets/visits.js" defer></script>
 </body>
 </html>
