@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tunnelbox: Fortinet VPN tunnels in a Docker container</title>
-<meta name="description" content="Fortinet SSL-VPN and IPsec tunnels in a Docker container, managed from your browser. Machines behind the VPN get a local address, so you connect with the RDP or SSH client you already use.">
+<title>Tunnelbox: Fortinet VPN in Docker, SSL-VPN and IPsec</title>
+<meta name="description" content="Several FortiGate SSL-VPN and IPsec tunnels at once in one Docker container, managed from your browser. An alternative to FortiClient for RDP and SSH.">
 <link rel="canonical" href="https://programistticsolutions.com/tunnelbox/">
 <link rel="alternate" hreflang="en" href="https://programistticsolutions.com/tunnelbox/">
 <link rel="alternate" hreflang="pl" href="https://programistticsolutions.com/pl/tunnelbox/">
@@ -250,7 +250,45 @@
   </div>
 </section>
 
-<section class="section soft" id="screens">
+<section class="section soft" id="compare">
+  <div class="wrap">
+    <div class="head">
+      <h2>An alternative to FortiClient and openfortivpn</h2>
+      <p class="intro">Tunnelbox connects to the same FortiGate gateways, but keeps the VPN in Docker and puts a panel in your browser over it.</p>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+        <h3>Compared with FortiClient</h3>
+        <p>
+          FortiClient is installed in your system and joins your computer to the client's
+          network. Tunnelbox needs only Docker: no drivers and no VPN profiles in the
+          system, and your routes and DNS stay as they were.
+        </p>
+      </div>
+      <div class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span>
+        <h3>Compared with openfortivpn</h3>
+        <p>
+          openfortivpn is a command-line client for SSL-VPN. Tunnelbox runs it for you
+          inside the container and adds IPsec through strongSwan, encrypted saved
+          connections and a prompt for the one-time code.
+        </p>
+      </div>
+      <div class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span>
+        <h3>Compared with your own VPN container</h3>
+        <p>
+          One container holds the tunnels to all your clients. You add a client and its
+          machines in the browser, without writing a compose file for each VPN or mapping
+          its ports by hand.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="screens">
   <div class="wrap">
     <div class="head">
       <h2>Screenshots</h2>
